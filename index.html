@@ -2444,775 +2444,507 @@ SELECT name FROM eee_students;</pre>`
 
     const buildMarketingQuestions = () => {
       const SVGS = {
-      swot: `
+      env: `
         <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
-          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: SWOT Analysis Matrix</p>
-          <svg viewBox="0 0 500 170" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
-            <rect x="15" y="10" width="225" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="127" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">S - Strengths (শক্তি)</text>
-            <text x="127" y="56" text-anchor="middle" font-size="10" fill="#166534">অভ্যন্তরীণ ইতিবাচক দিক (যেমন: ভালো Brand)</text>
-            <rect x="260" y="10" width="225" height="70" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-            <text x="372" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">W - Weaknesses (দুর্বলতা)</text>
-            <text x="372" y="56" text-anchor="middle" font-size="10" fill="#991b1b">অভ্যন্তরীণ নেতিবাচক দিক (যেমন: কম বাজেট)</text>
-            <rect x="15" y="92" width="225" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="127" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">O - Opportunities (সুযোগ)</text>
-            <text x="127" y="138" text-anchor="middle" font-size="10" fill="#1e40af">বাহ্যিক সুযোগ (যেমন: নতুন বাজার বৃদ্ধি)</text>
-            <rect x="260" y="92" width="225" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-            <text x="372" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">T - Threats (হুমকি)</text>
-            <text x="372" y="138" text-anchor="middle" font-size="10" fill="#92400e">বাহ্যিক ঝুঁকি (যেমন: তীব্র প্রতিযোগিতা)</text>
+          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: মার্কেটিং পরিবেশ (Micro ও Macro Environment)</p>
+          <svg viewBox="0 0 540 230" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="270" cy="115" rx="250" ry="102" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="270" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Macro Environment (নিয়ন্ত্রণের বাইরে)</text>
+            <text x="72" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">জনসংখ্যা</text>
+            <text x="72" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">অর্থনীতি</text>
+            <text x="468" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">প্রযুক্তি</text>
+            <text x="468" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">প্রকৃতি</text>
+            <text x="270" y="203" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">রাজনীতি ও আইন · সমাজ ও সংস্কৃতি</text>
+
+            <ellipse cx="270" cy="115" rx="155" ry="66" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="270" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Micro Environment</text>
+            <text x="270" y="84" text-anchor="middle" font-size="10" fill="#1e40af">সরবরাহকারী · মধ্যস্থ · গ্রাহক</text>
+            <text x="270" y="160" text-anchor="middle" font-size="10" fill="#1e40af">প্রতিযোগী · জনগোষ্ঠী</text>
+
+            <ellipse cx="270" cy="115" rx="68" ry="26" fill="#0f4c6c"/>
+            <text x="270" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">প্রতিষ্ঠান</text>
           </svg>
         </div>`,
       plc: `
         <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
-          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: Product Life Cycle (PLC)-এর ৪টি ধাপ</p>
-          <svg viewBox="0 0 520 175" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
-            <line x1="45" y1="20" x2="45" y2="145" stroke="#475569" stroke-width="2"/>
-            <line x1="45" y1="145" x2="500" y2="145" stroke="#475569" stroke-width="2"/>
-            <text x="20" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 20 85)">Sales / Profit</text>
-            <text x="270" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Time (সময়)</text>
-            <line x1="155" y1="20" x2="155" y2="145" stroke="#cbd5e1" stroke-dasharray="4,3"/>
-            <line x1="275" y1="20" x2="275" y2="145" stroke="#cbd5e1" stroke-dasharray="4,3"/>
-            <line x1="395" y1="20" x2="395" y2="145" stroke="#cbd5e1" stroke-dasharray="4,3"/>
-            <path d="M45,140 Q105,130 155,105 T275,45 T395,40 T495,95" fill="none" stroke="#2563eb" stroke-width="3"/>
-            <text x="100" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">১. Introduction</text>
-            <text x="215" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">২. Growth</text>
-            <text x="335" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">৩. Maturity</text>
-            <text x="448" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">৪. Decline</text>
+          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: পণ্যের জীবনচক্র (Product Life Cycle) — নীল রেখা বিক্রয়, কমলা ভাঙা রেখা মুনাফা</p>
+          <svg viewBox="0 0 540 205" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="55" y="15" width="110" height="150" fill="#f1f5f9"/>
+            <rect x="165" y="15" width="110" height="150" fill="#e2e8f0" fill-opacity="0.45"/>
+            <rect x="275" y="15" width="120" height="150" fill="#f1f5f9"/>
+            <rect x="395" y="15" width="110" height="150" fill="#e2e8f0" fill-opacity="0.45"/>
+
+            <line x1="55" y1="15" x2="55" y2="165" stroke="#475569" stroke-width="1.8"/>
+            <line x1="55" y1="140" x2="505" y2="140" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="45" y="144" text-anchor="end" font-size="10" fill="#475569">০</text>
+            <text x="22" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" transform="rotate(-90 22 90)">বিক্রয় ও মুনাফা (টাকা)</text>
+            <text x="495" y="134" text-anchor="end" font-size="10" fill="#475569">সময় →</text>
+
+            <!-- Sales curve -->
+            <path d="M55,138 C110,136 140,120 165,98 C210,60 250,35 320,30 C375,27 420,65 495,125" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="330" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">বিক্রয়</text>
+
+            <!-- Profit curve -->
+            <path d="M55,142 C95,158 145,158 175,138 C215,110 255,60 305,58 C360,57 415,108 495,138" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <text x="295" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">মুনাফা</text>
+            <text x="115" y="159" text-anchor="middle" font-size="9" fill="#64748b">(লোকসান)</text>
+
+            <text x="110" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">প্রবর্তন</text>
+            <text x="220" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">বৃদ্ধি</text>
+            <text x="335" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">পরিপক্বতা</text>
+            <text x="450" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">পতন</text>
           </svg>
         </div>`,
-      channels: `
+      intl: `
         <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
-          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: বিভিন্ন ধরনের Distribution Channel</p>
-          <svg viewBox="0 0 540 165" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
-            <text x="10" y="28" font-size="11" font-weight="700" fill="#1e3a8a">০-স্তর (প্রত্যক্ষ):</text>
-            <rect x="130" y="12" width="100" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-            <text x="180" y="29" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Producer</text>
-            <line x1="230" y1="25" x2="430" y2="25" stroke="#475569" stroke-width="1.5"/>
-            <rect x="430" y="12" width="95" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-            <text x="477" y="29" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Consumer</text>
+          <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">চিত্র: আন্তর্জাতিক মার্কেটিংয়ে প্রবেশের পদ্ধতি (বাম থেকে ডানে গেলে বিনিয়োগ, ঝুঁকি ও নিয়ন্ত্রণ — তিনটিই বাড়ে)</p>
+          <svg viewBox="0 0 540 90" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="20" width="72" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="44" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">রপ্তানি</text>
+            <line x1="80" y1="42" x2="96" y2="42" stroke="#475569" stroke-width="1.5"/>
 
-            <text x="10" y="68" font-size="11" font-weight="700" fill="#78350f">১-স্তর (পরোক্ষ):</text>
-            <rect x="130" y="52" width="90" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-            <text x="175" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Producer</text>
-            <line x1="220" y1="65" x2="270" y2="65" stroke="#475569" stroke-width="1.5"/>
-            <rect x="270" y="52" width="100" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
-            <text x="320" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Retailer</text>
-            <line x1="370" y1="65" x2="430" y2="65" stroke="#475569" stroke-width="1.5"/>
-            <rect x="430" y="52" width="95" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-            <text x="477" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Consumer</text>
+            <rect x="96" y="20" width="102" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="147" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">লাইসেন্সিং ও</text>
+            <text x="147" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">ফ্র্যাঞ্চাইজিং</text>
+            <line x1="198" y1="42" x2="214" y2="42" stroke="#475569" stroke-width="1.5"/>
 
-            <text x="10" y="108" font-size="11" font-weight="700" fill="#581c87">২-স্তর (পরোক্ষ):</text>
-            <rect x="130" y="92" width="75" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-            <text x="167" y="109" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Producer</text>
-            <line x1="205" y1="105" x2="225" y2="105" stroke="#475569" stroke-width="1.5"/>
-            <rect x="225" y="92" width="85" height="26" rx="5" fill="#f3e8ff" stroke="#9333ea"/>
-            <text x="267" y="109" text-anchor="middle" font-size="10" font-weight="600" fill="#581c87">Wholesaler</text>
-            <line x1="310" y1="105" x2="330" y2="105" stroke="#475569" stroke-width="1.5"/>
-            <rect x="330" y="92" width="80" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
-            <text x="370" y="109" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">Retailer</text>
-            <line x1="410" y1="105" x2="430" y2="105" stroke="#475569" stroke-width="1.5"/>
-            <rect x="430" y="92" width="95" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-            <text x="477" y="109" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">Consumer</text>
+            <rect x="214" y="20" width="96" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="262" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">চুক্তিভিত্তিক</text>
+            <text x="262" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">উৎপাদন</text>
+            <line x1="310" y1="42" x2="326" y2="42" stroke="#475569" stroke-width="1.5"/>
 
-            <text x="10" y="148" font-size="11" font-weight="700" fill="#7f1d1d">৩-স্তর (পরোক্ষ):</text>
-            <rect x="130" y="132" width="60" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-            <text x="160" y="149" text-anchor="middle" font-size="9" font-weight="600" fill="#1e3a8a">Producer</text>
-            <line x1="190" y1="145" x2="205" y2="145" stroke="#475569" stroke-width="1.5"/>
-            <rect x="205" y="132" width="60" height="26" rx="5" fill="#fee2e2" stroke="#dc2626"/>
-            <text x="235" y="149" text-anchor="middle" font-size="9" font-weight="600" fill="#7f1d1d">Agent</text>
-            <line x1="265" y1="145" x2="280" y2="145" stroke="#475569" stroke-width="1.5"/>
-            <rect x="280" y="132" width="68" height="26" rx="5" fill="#f3e8ff" stroke="#9333ea"/>
-            <text x="314" y="149" text-anchor="middle" font-size="9" font-weight="600" fill="#581c87">Wholesaler</text>
-            <line x1="348" y1="145" x2="363" y2="145" stroke="#475569" stroke-width="1.5"/>
-            <rect x="363" y="132" width="60" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
-            <text x="393" y="149" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f">Retailer</text>
-            <line x1="423" y1="145" x2="435" y2="145" stroke="#475569" stroke-width="1.5"/>
-            <rect x="435" y="132" width="90" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
-            <text x="480" y="149" text-anchor="middle" font-size="9" font-weight="600" fill="#14532d">Consumer</text>
+            <rect x="326" y="20" width="90" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="371" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">যৌথ উদ্যোগ</text>
+            <line x1="416" y1="42" x2="432" y2="42" stroke="#475569" stroke-width="1.5"/>
+
+            <rect x="432" y="20" width="98" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="481" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">প্রত্যক্ষ</text>
+            <text x="481" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">বিনিয়োগ</text>
           </svg>
         </div>`
     };
       return [
-      // ================= ক. অতি সংক্ষিপ্ত প্রশ্ন (২৫টি) =================
+      // ==================== ক. অতি সংক্ষিপ্ত প্রশ্ন (১ – ২২) ====================
       {
         id: 'VS-1', section: 'VS', num: '০১',
-        question: 'মার্কেটিং (Marketing) কী?',
-        answer: oneLiner('ক্রেতাদের প্রয়োজন ও চাহিদা বুঝে তাদের জন্য মূল্যবান Product বা Service তৈরি, প্রচার ও পৌঁছে দিয়ে দীর্ঘমেয়াদি সম্পর্ক গড়ার প্রক্রিয়াকে Marketing বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Philip Kotler-এর মতে, Marketing হলো ক্রেতাদের জন্য Value তৈরি করা এবং বিনিময়ে ক্রেতাদের কাছ থেকে মুনাফা ও আস্থা অর্জন করা।</li>
-          <li>এটি কেবল পণ্য বিক্রি নয়, বরং উৎপাদন শুরুর আগে বাজার গবেষণা থেকে শুরু করে বিক্রয়-পরবর্তী সেবা পর্যন্ত বিস্তৃত।</li>
-          <li>Marketing-এর মূল লক্ষ্য হলো ক্রেতাকে সন্তুষ্ট করে ব্যবসার স্থায়ী প্রবৃদ্ধি নিশ্চিত করা।</li>
-        </ul>`
+        question: 'মার্কেটিং কী?',
+        answer: oneLiner('যে সামাজিক ও ব্যবস্থাপকীয় প্রক্রিয়ায় ক্রেতার অভাব ও চাহিদা চিহ্নিত করে মূল্যবান পণ্য বা সেবা সৃষ্টি ও বিনিময়ের মাধ্যমে তা পূরণ করা হয়, তাকে মার্কেটিং বলে।') +
+        `<p>ফিলিপ কটলারের ভাষায়, মার্কেটিং হলো “লাভজনকভাবে চাহিদা পূরণ করা” (Meeting needs profitably)।</p>`
       },
       {
         id: 'VS-2', section: 'VS', num: '০২',
         question: 'মার্কেটিংয়ের প্রধান উদ্দেশ্য কী?',
-        answer: oneLiner('ক্রেতাদের সর্বোচ্চ সন্তুষ্টি অর্জনের মাধ্যমে প্রতিষ্ঠানের জন্য দীর্ঘমেয়াদি মুনাফা ও বাজার দখল নিশ্চিত করাই Marketing-এর প্রধান উদ্দেশ্য।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>সঠিক ক্রেতার চাহিদা খুঁজে বের করে মানসম্মত Product বা Service সরবরাহ করা।</li>
-          <li>নতুন ক্রেতা আকর্ষণ করা এবং পুরোনো ক্রেতাদের ধরে রেখে Brand loyalty তৈরি করা।</li>
-          <li>প্রতিষ্ঠানের বিক্রয় ও সুনাম বাড়িয়ে প্রতিযোগিতামূলক বাজারে টিকে থাকা।</li>
-        </ul>`
+        answer: oneLiner('মার্কেটিংয়ের প্রধান উদ্দেশ্য হলো ক্রেতার অভাব ও চাহিদা পূরণ করে গ্রাহকসন্তুষ্টি (Customer Satisfaction) নিশ্চিত করা এবং এর মাধ্যমে প্রতিষ্ঠানের দীর্ঘমেয়াদি মুনাফা অর্জন করা।')
       },
       {
         id: 'VS-3', section: 'VS', num: '০৩',
         question: 'বিক্রয় (Selling) বলতে কী বোঝায়?',
-        answer: oneLiner('অর্থের বিনিময়ে উৎপাদিত Product বা Service-এর মালিকানা ক্রেতার কাছে হস্তান্তর করার প্রক্রিয়াকে Selling বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Selling মূলত কারখানায় তৈরি হওয়া পণ্যকে কীভাবে দ্রুত বিক্রি করে নগদ টাকা আনা যায় তার ওপর জোর দেয়।</li>
-          <li>এটি স্বল্পমেয়াদি লক্ষ্য নিয়ে কাজ করে এবং এখানে ক্রেতার দীর্ঘমেয়াদি সন্তুষ্টির চেয়ে বিক্রয় পরিমাণ বেশি গুরুত্বপূর্ণ।</li>
-          <li>Selling হলো সম্পূর্ণ Marketing প্রক্রিয়ার একটি ছোট অংশ মাত্র।</li>
-        </ul>`
+        answer: oneLiner('অর্থ বা মূল্যের বিনিময়ে পণ্য বা সেবার মালিকানা বিক্রেতার কাছ থেকে ক্রেতার কাছে হস্তান্তর করাকে বিক্রয় বলে।') +
+        `<p>এটি বিক্রেতার প্রয়োজন (পণ্য বিক্রি করে অর্থ পাওয়া) কেন্দ্রিক।</p>`
       },
       {
         id: 'VS-4', section: 'VS', num: '০৪',
-        question: 'মার্কেটিং মিক্স (Marketing Mix) কী?',
-        answer: oneLiner('Target market-এ ক্রেতাদের আকৃষ্ট ও সন্তুষ্ট করতে প্রতিষ্ঠান যে নিয়ন্ত্রণযোগ্য Marketing উপাদানগুলোর সমন্বয় ঘটায়, তাকে Marketing Mix বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>প্রথাগত পণ্যের ক্ষেত্রে এটি 4P (Product, Price, Place, Promotion) নিয়ে গঠিত।</li>
-          <li>সেবা বা Service-এর ক্ষেত্রে এটি 7P (আরও ৩টি: People, Process, Physical Evidence) নিয়ে গঠিত হয়।</li>
-          <li>সঠিক Marketing Mix ছাড়া কোনো পণ্যের বাজারে সফল হওয়া কঠিন।</li>
-        </ul>`
+        question: 'মার্কেটিং মিক্স কী?',
+        answer: oneLiner('লক্ষ্য বাজারে কাঙ্ক্ষিত সাড়া পেতে প্রতিষ্ঠান যে নিয়ন্ত্রণযোগ্য উপাদানগুলোর সমন্বয় ব্যবহার করে, তাকে মার্কেটিং মিক্স বলে।') +
+        `<p>এর মূল উপাদান চারটি (4P) — পণ্য, মূল্য, স্থান ও প্রমোশন।</p>`
       },
       {
         id: 'VS-5', section: 'VS', num: '০৫',
         question: 'মার্কেটিংয়ের ৭টি P-এর নাম লিখুন।',
-        answer: oneLiner('Marketing-এর 7P হলো: Product, Price, Place, Promotion, People, Process এবং Physical Evidence।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>প্রাথমিক 4P:</strong> Product (পণ্য), Price (মূল্য), Place (বিতরণ স্থান) ও Promotion (প্রচার)।</li>
-          <li><strong>বর্ধিত ৩টি P (Service-এর জন্য):</strong> People (কর্মী ও ক্রেতা), Process (সেবা প্রদানের ধাপ) ও Physical Evidence (দৃশ্যমান পরিবেশ)।</li>
-          <li>মূলত 4P-এর সাথে এই ৩টি যোগ করে Service Marketing-এর জন্য 7P তৈরি করা হয়েছে।</li>
-        </ul>`
+        answer: oneLiner('১. Product (পণ্য), ২. Price (মূল্য), ৩. Place (স্থান/বিতরণ), ৪. Promotion (প্রমোশন), ৫. People (মানুষ), ৬. Process (প্রক্রিয়া), ৭. Physical Evidence (ভৌত প্রমাণ)।')
       },
       {
         id: 'VS-6', section: 'VS', num: '০৬',
         question: 'SWOT বিশ্লেষণের পূর্ণরূপ কী?',
-        answer: oneLiner('SWOT-এর পূর্ণরূপ হলো: S = Strengths, W = Weaknesses, O = Opportunities এবং T = Threats।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>অভ্যন্তরীণ উপাদান:</strong> Strengths (নিজস্ব শক্তি) ও Weaknesses (নিজস্ব দুর্বলতা)।</li>
-          <li><strong>বাহ্যিক উপাদান:</strong> Opportunities (বাজারের সুযোগ) ও Threats (বাজারের ঝুঁকি বা হুমকি)।</li>
-          <li>যেকোনো ব্যবসার Marketing পরিকল্পনা তৈরির আগে নিজেদের অবস্থান বুঝতে SWOT Analysis করা হয়।</li>
-        </ul>`
+        answer: oneLiner('SWOT-এর পূর্ণরূপ হলো — Strengths (শক্তি), Weaknesses (দুর্বলতা), Opportunities (সুযোগ) ও Threats (হুমকি)।')
       },
       {
         id: 'VS-7', section: 'VS', num: '০৭',
-        question: 'মাইক্রো পরিবেশ (Micro Environment) কী?',
-        answer: oneLiner('প্রতিষ্ঠানের একদম কাছাকাছি থাকা যেসব শক্তি বা পক্ষ সরাসরি প্রতিষ্ঠানের Marketing কাজে প্রভাব ফেলে, তাদের সমষ্টিকে Micro Environment বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এর উপাদানগুলো হলো: Company (প্রতিষ্ঠান), Suppliers (সরবরাহকারী), Marketing Intermediaries, Customers, Competitors এবং Publics।</li>
-          <li>প্রতিষ্ঠান চাইলে কিছুটা হলেও এই উপাদানগুলোকে নিয়ন্ত্রণ বা প্রভাবিত করতে পারে।</li>
-          <li>সফল Marketing-এর জন্য Micro Environment-এর সাথে ভালো সম্পর্ক রাখা জরুরি।</li>
-        </ul>`
+        question: 'মাইক্রো পরিবেশ কী?',
+        answer: oneLiner('প্রতিষ্ঠানের কাছাকাছি থাকা যেসব শক্তি গ্রাহককে সেবা দেওয়ার সক্ষমতাকে সরাসরি প্রভাবিত করে, তাদের মাইক্রো পরিবেশ বলে।') +
+        `<p>যেমন — প্রতিষ্ঠান নিজে, সরবরাহকারী, মধ্যস্থ ব্যবসায়ী, গ্রাহক, প্রতিযোগী ও জনগোষ্ঠী।</p>`
       },
       {
         id: 'VS-8', section: 'VS', num: '০৮',
-        question: 'ম্যাক্রো পরিবেশ (Macro Environment) কী?',
-        answer: oneLiner('বাইরের যে বৃহত্তর সামাজিক, অর্থনৈতিক ও প্রাকৃতিক শক্তিগুলো পুরো সমাজ ও প্রতিষ্ঠানের ওপর প্রভাব ফেলে, তাকে Macro Environment বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এর প্রধান ৬টি উপাদান হলো: Demographic, Economic, Natural, Technological, Political ও Cultural পরিবেশ।</li>
-          <li>প্রতিষ্ঠান এগুলোকে নিয়ন্ত্রণ করতে পারে না, বরং এদের সাথে মানিয়ে নিয়ে ব্যবসা পরিচালনা করতে হয়।</li>
-          <li>এগুলো প্রতিষ্ঠানের জন্য নতুন সুযোগ (Opportunity) বা হুমকি (Threat) তৈরি করে।</li>
-        </ul>`
+        question: 'ম্যাক্রো পরিবেশ কী?',
+        answer: oneLiner('যেসব বৃহত্তর সামাজিক শক্তি প্রতিষ্ঠানের নিয়ন্ত্রণের বাইরে থেকে পুরো মাইক্রো পরিবেশকে প্রভাবিত করে, তাদের ম্যাক্রো পরিবেশ বলে।') +
+        `<p>যেমন — জনসংখ্যাতাত্ত্বিক, অর্থনৈতিক, প্রাকৃতিক, প্রযুক্তিগত, রাজনৈতিক-আইনগত ও সাংস্কৃতিক পরিবেশ।</p>`
       },
       {
         id: 'VS-9', section: 'VS', num: '০৯',
-        question: 'আন্তর্জাতিক মার্কেটিং (International Marketing) কী?',
-        answer: oneLiner('নিজ দেশের ভৌগোলিক সীমানা পেরিয়ে এক বা একাধিক বিদেশি রাষ্ট্রে Product বা Service বাজারজাত করার প্রক্রিয়াকে International Marketing বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এতে বিদেশের ক্রেতাদের সংস্কৃতি, আইন, মুদ্রা ও চাহিদা অনুযায়ী Marketing কৌশল সাজাতে হয়।</li>
-          <li>Exporting, Licensing, Joint Venture বা Direct Investment-এর মাধ্যমে আন্তর্জাতিক বাজারে প্রবেশ করা যায়।</li>
-          <li>উদাহরণ: বাংলাদেশের তৈরি পোশাক বা Walton-এর ইলেকট্রনিক্স পণ্য বিদেশে রপ্তানি ও বিক্রি করা।</li>
-        </ul>`
+        question: 'আন্তর্জাতিক মার্কেটিং কী?',
+        answer: oneLiner('দেশের সীমানার বাইরে এক বা একাধিক দেশে পণ্য ও সেবার পরিকল্পনা, মূল্য নির্ধারণ, প্রমোশন ও বিতরণের কার্যক্রমকে আন্তর্জাতিক মার্কেটিং বলে।') +
+        `<p>যেমন — বাংলাদেশের তৈরি পোশাক ইউরোপ ও আমেরিকায় বাজারজাত করা।</p>`
       },
       {
         id: 'VS-10', section: 'VS', num: '১০',
         question: 'পণ্য (Product) বলতে কী বোঝায়?',
-        answer: oneLiner('ক্রেতার অভাব বা চাহিদা মেটানোর জন্য বাজারে উপস্থাপন করা যায় এমন যেকোনো দৃশ্যমান বা অদৃশ্যমান বস্তু ও সুবিধাকে Product বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Product স্পর্শ করা যায় (যেমন: মোবাইল, বই, কলম) অথবা স্পর্শ করা যায় না এমন Service বা ধারণাও হতে পারে।</li>
-          <li>ব্যবহারের উদ্দেশ্য অনুযায়ী Product প্রধানত ২ প্রকার: Consumer Product (ভোগ্যপণ্য) ও Industrial Product (শিল্পপণ্য)।</li>
-          <li>Marketing Mix-এর ৪টি P-এর মধ্যে Product হলো সবচেয়ে মূল উপাদান।</li>
-        </ul>`
+        answer: oneLiner('অভাব বা চাহিদা পূরণের জন্য বাজারে মনোযোগ আকর্ষণ, ক্রয়, ব্যবহার বা ভোগের উদ্দেশ্যে যা কিছু উপস্থাপন করা যায়, তাকে পণ্য বলে (কটলার)।') +
+        `<p>এতে দৃশ্যমান বস্তু, সেবা, ব্যক্তি, স্থান, প্রতিষ্ঠান ও ধারণা অন্তর্ভুক্ত।</p>`
       },
       {
         id: 'VS-11', section: 'VS', num: '১১',
         question: 'সেবা (Service) কী?',
-        answer: oneLiner('যেসব অদৃশ্যমান (Intangible) কাজ বা সুবিধা এক পক্ষ অন্য পক্ষকে অর্থের বিনিময়ে প্রদান করে কিন্তু কোনো বস্তুর মালিকানা হস্তান্তর হয় না, তাকে Service বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Service চোখে দেখা বা স্পর্শ করা যায় না এবং তা ভবিষ্যতের জন্য গুদামে সংরক্ষণ করা যায় না।</li>
-          <li>এর ৪টি মূল বৈশিষ্ট্য: Intangibility, Inseparability, Variability এবং Perishability।</li>
-          <li>উদাহরণ: ডাক্তারের চিকিৎসা, শিক্ষকের পাঠদান, ব্যাংকিং সেবা ও মোবাইল ইন্টারনেট সেবা।</li>
-        </ul>`
+        answer: oneLiner('এক পক্ষ অন্য পক্ষকে যে অস্পৃশ্য (Intangible) কাজ বা সুবিধা দেয় এবং যার ফলে কোনো কিছুর মালিকানা হস্তান্তর হয় না, তাকে সেবা বলে।') +
+        `<p>যেমন — ব্যাংকিং, চিকিৎসা, শিক্ষা, পরিবহন।</p>`
       },
       {
         id: 'VS-12', section: 'VS', num: '১২',
-        question: 'পণ্যের জীবনচক্র (Product Life Cycle) কী?',
-        answer: oneLiner('একটি Product প্রথম বাজারে আসার পর থেকে বাজার থেকে বিদায় নেওয়া পর্যন্ত যে কয়েকটি ধারাবাহিক ধাপ অতিক্রম করে, তাকে Product Life Cycle (PLC) বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>মানুষের জীবনের মতোই প্রতিটি পণ্যের একটি নির্দিষ্ট জীবনকাল থাকে।</li>
-          <li>এর ৪টি প্রধান ধাপ হলো: Introduction (সূচনা), Growth (প্রবৃদ্ধি), Maturity (পূর্ণতা) এবং Decline (পতন)।</li>
-          <li>প্রতিটি ধাপে পণ্যের Sales ও Profit-এর পরিমাণ ভিন্ন হয় এবং সেই অনুযায়ী Marketing কৌশল বদলাতে হয়।</li>
-        </ul>`
+        question: 'পণ্যের জীবনচক্র কী?',
+        answer: oneLiner('বাজারে আসা থেকে বাজার থেকে বিদায় নেওয়া পর্যন্ত একটি পণ্যের বিক্রয় ও মুনাফা যে ধাপগুলোর মধ্য দিয়ে যায়, তাকে পণ্যের জীবনচক্র (Product Life Cycle — PLC) বলে।') +
+        `<p>ধাপ চারটি — প্রবর্তন, বৃদ্ধি, পরিপক্বতা ও পতন।</p>`
       },
       {
         id: 'VS-13', section: 'VS', num: '১৩',
         question: 'বিতরণ (Distribution) কী?',
-        answer: oneLiner('উৎপাদকের কারখানা থেকে তৈরি হওয়া Product সঠিক সময়ে, সঠিক স্থানে ও সঠিক অবস্থায় চূড়ান্ত ক্রেতার হাতে পৌঁছে দেওয়ার প্রক্রিয়াকে Distribution বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Marketing Mix-এ এটি "Place" নামে পরিচিত।</li>
-          <li>এর মধ্যে পরিবহন (Transportation), গুদামজাতকরণ (Warehousing) এবং Inventory management অন্তর্ভুক্ত।</li>
-          <li>সঠিক Distribution ব্যবস্থা ক্রেতার জন্য পণ্য কেনা সহজ ও সুবিধাজনক করে তোলে।</li>
-        </ul>`
+        answer: oneLiner('উৎপাদনকারীর কাছ থেকে পণ্য বা সেবা সঠিক সময়ে, সঠিক স্থানে ও সঠিক পরিমাণে ভোক্তার কাছে পৌঁছে দেওয়ার কার্যক্রমকে বিতরণ বলে।')
       },
       {
         id: 'VS-14', section: 'VS', num: '১৪',
-        question: 'বিতরণ চ্যানেল (Distribution Channel) বলতে কী বোঝায়?',
-        answer: oneLiner('উৎপাদকের কাছ থেকে চূড়ান্ত ক্রেতার কাছে পণ্য পৌঁছে দেওয়ার পথে যেসব প্রতিষ্ঠান বা মধ্যস্থতাকারী (যেমন Wholesaler, Retailer) যুক্ত থাকে, তাদের সমষ্টিকে Distribution Channel বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এটি প্রত্যক্ষ (Direct: উৎপাদক → ক্রেতা) বা পরোক্ষ (Indirect: Wholesaler/Retailer-এর মাধ্যমে) হতে পারে।</li>
-          <li>এটি পণ্য স্থানান্তরের সময় ও খরচ কমিয়ে বাজারকে বিস্তৃত করে।</li>
-          <li>উদাহরণ: কারখানা → পরিবেশক (Distributor) → খুচরা দোকান → ক্রেতা।</li>
-        </ul>`
+        question: 'বিতরণ চ্যানেল বলতে কী বোঝায়?',
+        answer: oneLiner('যেসব পরস্পর নির্ভরশীল প্রতিষ্ঠান বা মধ্যস্থ ব্যবসায়ীর (পাইকার, খুচরা বিক্রেতা, এজেন্ট) মাধ্যমে পণ্য উৎপাদনকারী থেকে ভোক্তার কাছে পৌঁছায়, তাদের সমষ্টিকে বিতরণ চ্যানেল (Distribution Channel) বলে।')
       },
       {
         id: 'VS-15', section: 'VS', num: '১৫',
         question: 'বাজার বিভক্তিকরণ (Market Segmentation) কী?',
-        answer: oneLiner('একটি বড় ও অসম (Heterogeneous) বাজারকে ক্রেতাদের বয়স, আয়, পছন্দ বা অবস্থানের ভিত্তিতে ছোট ছোট সমজাতীয় (Homogeneous) অংশে ভাগ করাকে Market Segmentation বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এর ফলে প্রতিটি দলের ক্রেতাদের আলাদা চাহিদা সহজে বোঝা যায়।</li>
-          <li>ভোক্তা বাজার বিভক্তিকরণের ৪টি ভিত্তি হলো: Geographic, Demographic, Psychographic এবং Behavioral।</li>
-          <li>উদাহরণ: শিশু, তরুণ ও বয়স্কদের জন্য আলাদা আলাদা পোশাক বা জুতা তৈরি করা।</li>
-        </ul>`
+        answer: oneLiner('একটি বড় ও ভিন্ন ভিন্ন ধরনের ক্রেতার বাজারকে অভাব, বৈশিষ্ট্য বা আচরণের ভিত্তিতে কয়েকটি সমজাতীয় ছোট ক্রেতাগোষ্ঠীতে ভাগ করার প্রক্রিয়াকে বাজার বিভক্তিকরণ বলে।')
       },
       {
         id: 'VS-16', section: 'VS', num: '১৬',
-        question: 'টার্গেট মার্কেট (Target Market) কী?',
-        answer: oneLiner('Market Segmentation করার পর একটি প্রতিষ্ঠান যে নির্দিষ্ট এক বা একাধিক ক্রেতাগোষ্ঠীকে সেবা দেওয়ার জন্য বেছে নেয়, তাকে Target Market বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>একটি প্রতিষ্ঠানের পক্ষে পুরো বাজারের সবার চাহিদা পূরণ করা সম্ভব নয় বলে Target Market ঠিক করা হয়।</li>
-          <li>প্রতিষ্ঠানের সক্ষমতা ও মুনাফার সম্ভাবনা দেখে সবচেয়ে লাভজনক অংশটিকে বেছে নেওয়া হয়।</li>
-          <li>উদাহরণ: Gaming Laptop কোম্পানির Target Market হলো তরুণ Gamer ও Graphic Designer-রা।</li>
-        </ul>`
+        question: 'টার্গেট মার্কেট কী?',
+        answer: oneLiner('বিভক্ত বাজারগুলোর মধ্য থেকে প্রতিষ্ঠান যে এক বা একাধিক ক্রেতাগোষ্ঠীকে সেবা দেওয়ার জন্য বেছে নেয়, তাকে টার্গেট মার্কেট বা লক্ষ্য বাজার বলে।')
       },
       {
         id: 'VS-17', section: 'VS', num: '১৭',
         question: 'পজিশনিং (Positioning) কী?',
-        answer: oneLiner('প্রতিযোগী পণ্যের তুলনায় ক্রেতার মনের মধ্যে নিজ Product বা Brand সম্পর্কে একটি স্পষ্ট, স্বতন্ত্র ও ইতিবাচক ধারণা তৈরি করাকে Positioning বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>ক্রেতা যেন পণ্যটির নাম শুনলেই একটি বিশেষ গুণ বা সুবিধার কথা মনে করে, সেটাই Positioning-এর কাজ।</li>
-          <li>উদাহরণ: Volvo গাড়ির Positioning হলো "নিরাপত্তা (Safety)" এবং Dettol-এর Positioning হলো "জীবাণু সুরক্ষা"।</li>
-          <li>STP (Segmentation, Targeting, Positioning) মডেলের এটি শেষ ও অত্যন্ত গুরুত্বপূর্ণ ধাপ।</li>
-        </ul>`
+        answer: oneLiner('লক্ষ্য ক্রেতার মনে প্রতিযোগী পণ্যের তুলনায় নিজের পণ্যের একটি স্পষ্ট, আলাদা ও কাঙ্ক্ষিত অবস্থান তৈরি করাকে পজিশনিং বলে।') +
+        `<p>যেমন — “ভলভো মানে নিরাপদ গাড়ি”।</p>`
       },
       {
         id: 'VS-18', section: 'VS', num: '১৮',
-        question: 'প্রমোশন (Promotion) কী?',
-        answer: oneLiner('ক্রেতাদের কাছে Product বা Service-এর গুণাগুণ ও উপকারিতা জানিয়ে তাদের পণ্যটি কিনতে উদ্বুদ্ধ করার যোগাযোগ প্রক্রিয়াকে Promotion বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এর মাধ্যমে নতুন পণ্যের পরিচিতি বাড়ানো হয় এবং বিক্রয় বৃদ্ধি করা হয়।</li>
-          <li>Promotion Mix-এর ৫টি প্রধান মাধ্যম হলো: Advertising, Sales Promotion, Personal Selling, Public Relations এবং Direct Marketing।</li>
-          <li>সঠিক Promotion ছাড়া ভালো মানের পণ্যও ক্রেতার নজরে আসে না।</li>
-        </ul>`
+        question: 'প্রমোশন কী?',
+        answer: oneLiner('পণ্য বা সেবা সম্পর্কে ক্রেতাকে জানানো, বোঝানো ও কিনতে উৎসাহিত করার জন্য যে যোগাযোগ কার্যক্রম চালানো হয় (বিজ্ঞাপন, ব্যক্তিগত বিক্রয়, বিক্রয় প্রসার, জনসংযোগ), তাকে প্রমোশন বলে।')
       },
       {
         id: 'VS-19', section: 'VS', num: '১৯',
         question: 'মূল্য (Price) কী?',
-        answer: oneLiner('একটি Product বা Service পাওয়ার বিনিময়ে ক্রেতা যে পরিমাণ অর্থ বা মূল্যমান প্রদান করে, তাকে Price বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Marketing Mix-এর ৪টি P-এর মধ্যে একমাত্র Price-ই প্রতিষ্ঠানের জন্য সরাসরি আয় (Revenue) নিয়ে আসে, বাকিগুলো খরচ করে।</li>
-          <li>পণ্যের উৎপাদন খরচ, ক্রেতার ক্রয়ক্ষমতা ও প্রতিযোগীদের দাম দেখে Price নির্ধারণ করা হয়।</li>
-          <li>ভুল Price নির্ধারণ করলে পণ্য বিক্রি কমে যেতে পারে অথবা প্রতিষ্ঠানের লোকসান হতে পারে।</li>
-        </ul>`
+        answer: oneLiner('কোনো পণ্য বা সেবা পাওয়ার বিনিময়ে ক্রেতা যে পরিমাণ অর্থ দেয়, তাকে মূল্য বলে।') +
+        `<p>মার্কেটিং মিক্সের উপাদানগুলোর মধ্যে একমাত্র মূল্যই প্রতিষ্ঠানের আয় সৃষ্টি করে।</p>`
       },
       {
         id: 'VS-20', section: 'VS', num: '২০',
-        question: 'ব্র্যান্ড (Brand) কী?',
-        answer: oneLiner('একটি প্রতিষ্ঠানের পণ্যকে প্রতিযোগীদের পণ্য থেকে আলাদাভাবে চেনার জন্য ব্যবহৃত নাম, চিহ্ন, Logo, ডিজাইন বা তাদের সমন্বয়কে Brand বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Brand শুধু একটি নাম নয়, এটি ক্রেতার কাছে পণ্যের মান ও আস্থার প্রতীক।</li>
-          <li>এর প্রধান উপাদানগুলো হলো Brand Name, Brand Mark (Logo/Symbol), Slogan এবং Trademark।</li>
-          <li>উদাহরণ: Apple, Samsung, Walton, Aarong—এগুলো এক একটি শক্তিশালী Brand।</li>
-        </ul>`
+        question: 'ব্র্যান্ড কী?',
+        answer: oneLiner('একটি নাম, শব্দ, প্রতীক, চিহ্ন, নকশা বা এগুলোর সমন্বয়, যা দিয়ে কোনো বিক্রেতার পণ্য চেনা যায় এবং প্রতিযোগীদের পণ্য থেকে আলাদা করা যায়, তাকে ব্র্যান্ড বলে।') +
+        `<p>যেমন — প্রাণ, ওয়ালটন।</p>`
       },
       {
         id: 'VS-21', section: 'VS', num: '২১',
-        question: 'ব্র্যান্ডিং (Branding) কী?',
-        answer: oneLiner('কোনো Product বা প্রতিষ্ঠানের জন্য স্বতন্ত্র নাম, Logo, রঙ ও বার্তা তৈরি করে ক্রেতার মনে স্থায়ী পরিচিতি ও আস্থা গড়ার প্রক্রিয়াকে Branding বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Branding-এর ফলে ক্রেতারা নকল বা সাধারণ পণ্যের ভিড়ে আসল পণ্যটি সহজে চিনতে পারে।</li>
-          <li>শক্তিশালী Branding পণ্যের দাম বেশি রাখার ক্ষমতা এবং ক্রেতার আনুগত্য (Brand Loyalty) বাড়ায়।</li>
-          <li>উদাহরণ: প্রতিটি পণ্যে নিজস্ব লোগো, বিশেষ প্যাকেজিং ও মানসম্মত সেবা বজায় রাখা।</li>
-        </ul>`
+        question: 'ব্র্যান্ডিং কী?',
+        answer: oneLiner('কোনো পণ্য বা প্রতিষ্ঠানের জন্য নাম, লোগো, নকশা ও আলাদা পরিচিতি তৈরি করে ক্রেতার মনে তার একটি অনন্য ভাবমূর্তি গড়ে তোলার প্রক্রিয়াকে ব্র্যান্ডিং বলে।')
       },
       {
         id: 'VS-22', section: 'VS', num: '২২',
         question: 'ভোক্তার আচরণ (Consumer Behaviour) কী?',
-        answer: oneLiner('একজন চূড়ান্ত ভোক্তা তার প্রয়োজন মেটাতে কীভাবে Product বা Service খোঁজে, বাছাই করে, কেনে ও ব্যবহার করে—তার সামগ্রিক আচরণকে Consumer Behaviour বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>ভোক্তার আচরণ সাংস্কৃতিক, সামাজিক, ব্যক্তিগত ও মনস্তাত্ত্বিক উপাদান দ্বারা প্রভাবিত হয়।</li>
-          <li>ক্রেতা কখন, কেন, কোথা থেকে এবং কোন ব্র্যান্ডের পণ্য কিনবে তা Consumer Behaviour-এর মাধ্যমে জানা যায়।</li>
-          <li>সঠিক Marketing পরিকল্পনা তৈরির জন্য ভোক্তার আচরণ বোঝা অপরিহার্য।</li>
-        </ul>`
-      },
-      {
-        id: 'VS-23', section: 'VS', num: '২৩',
-        question: 'ক্রয় সিদ্ধান্ত গ্রহণ প্রক্রিয়া কী?',
-        answer: oneLiner('একজন ক্রেতা কোনো পণ্য কেনার প্রয়োজন অনুভব করা থেকে শুরু করে কেনার পরের অনুভূতি পর্যন্ত যে ধারাবাহিক ধাপগুলো পার করে, তাকে Buying Decision Process বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>Philip Kotler-এর মতে এর ৫টি ধাপ হলো: ১. Need Recognition, ২. Information Search, ৩. Evaluation of Alternatives, ৪. Purchase Decision এবং ৫. Post-purchase Behaviour।</li>
-          <li>দামি বা নতুন পণ্য (যেমন মোবাইল বা বাইক) কেনার সময় ক্রেতা সবগুলো ধাপ গুরুত্বের সাথে অনুসরণ করে।</li>
-          <li>এই প্রক্রিয়া বুঝলে Marketer-রা প্রতিটি ধাপে ক্রেতাকে সঠিক তথ্য দিয়ে সাহায্য করতে পারে।</li>
-        </ul>`
-      },
-      {
-        id: 'VS-24', section: 'VS', num: '২৪',
-        question: 'মার্কেটিং নৈতিকতা (Marketing Ethics) কী?',
-        answer: oneLiner('সততা, স্বচ্ছতা ও নৈতিক মূল্যবোধ বজায় রেখে ক্রেতা ও সমাজের কোনো ক্ষতি না করে Marketing কার্যক্রম পরিচালনা করাকে Marketing Ethics বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>মিথ্যা বিজ্ঞাপন না দেওয়া, পণ্যে ভেজাল না মেশানো এবং সঠিক ওজন ও দাম রাখা নৈতিক Marketing-এর অংশ।</li>
-          <li>এতে ক্রেতাদের সাথে দীর্ঘমেয়াদি বিশ্বাস ও সুনাম গড়ে ওঠে।</li>
-          <li>অনৈতিক Marketing স্বল্পমেয়াদে লাভ আনলেও দীর্ঘমেয়াদে ব্যবসার ধ্বংস ডেকে আনে।</li>
-        </ul>`
-      },
-      {
-        id: 'VS-25', section: 'VS', num: '২৫',
-        question: 'করপোরেট সামাজিক দায়বদ্ধতা (CSR) কী?',
-        answer: oneLiner('একটি ব্যবসায়িক প্রতিষ্ঠান কেবল নিজের মুনাফার কথা না ভেবে সমাজ, পরিবেশ ও মানুষের কল্যাণে স্বেচ্ছায় যে দায়িত্ব পালন করে, তাকে CSR (Corporate Social Responsibility) বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li>এর মধ্যে পরিবেশ রক্ষা, বৃক্ষরোপণ, বৃত্তি প্রদান, দরিদ্রদের চিকিৎসা ও নিরাপদ কর্মপরিবেশ তৈরি অন্তর্ভুক্ত।</li>
-          <li>CSR কার্যক্রমের ফলে সমাজে প্রতিষ্ঠানের ইতিবাচক ভাবমূর্তি ও ক্রেতাদের ভালোবাসা বাড়ে।</li>
-          <li>আধুনিক বিশ্বে টেকসই উন্নয়নের জন্য CSR অত্যন্ত গুরুত্বপূর্ণ।</li>
-        </ul>`
+        answer: oneLiner('ব্যক্তিগত বা পারিবারিক ভোগের জন্য পণ্য বা সেবা খোঁজা, কেনা, ব্যবহার, মূল্যায়ন ও নিষ্পত্তি করার সময় ভোক্তা যে আচরণ করে ও সিদ্ধান্ত নেয়, তাকে ভোক্তার আচরণ বলে।')
       },
 
-      // ================= খ. সংক্ষিপ্ত প্রশ্ন (২৫টি) =================
+      // ==================== খ. সংক্ষিপ্ত প্রশ্ন (১ – ১৩) ====================
       {
         id: 'S-1', section: 'S', num: '০১',
         question: 'মার্কেটিংয়ের যেকোনো পাঁচটি কার্যাবলি সংক্ষেপে লিখুন।',
-        answer: oneLiner('Marketing-এর প্রধান ৫টি কাজ হলো: Market Research, ক্রয় ও সংগ্রহ, Product Planning, Packaging ও Branding এবং Distribution।') +
+        answer: oneLiner('উৎপাদনকারী থেকে ভোক্তার কাছে পণ্য পৌঁছানোর প্রধান ৫টি কাজ নিচে দেওয়া হলো:') +
         `<ol class="list-decimal pl-5 space-y-1">
-          <li><strong>Market Research:</strong> ক্রেতাদের চাহিদা, পছন্দ ও বাজারের অবস্থা সম্পর্কে তথ্য সংগ্রহ করা।</li>
-          <li><strong>Product Planning ও মানোন্নয়ন:</strong> ক্রেতার চাহিদামতো পণ্যের ডিজাইন ও গুণগত মান ঠিক করা।</li>
-          <li><strong>Standardization ও Grading:</strong> পণ্যের আকার, ওজন ও মান অনুযায়ী শ্রেণিবিভাগ করা।</li>
-          <li><strong>Packaging ও Branding:</strong> পণ্য সুরক্ষিত রাখতে সুন্দর মোড়ক দেওয়া ও স্বতন্ত্র Brand নাম দেওয়া।</li>
-          <li><strong>Distribution ও Promotion:</strong> বিজ্ঞাপন ও প্রচার চালানো এবং পরিবহনের মাধ্যমে ক্রেতার কাছে পণ্য পৌঁছে দেওয়া।</li>
+          <li><strong>ক্রয়:</strong> উৎপাদন বা বিক্রয়ের জন্য পণ্য ও কাঁচামাল সংগ্রহ।</li>
+          <li><strong>বিক্রয়:</strong> অর্থের বিনিময়ে মালিকানা হস্তান্তর।</li>
+          <li><strong>পরিবহন:</strong> পণ্য ভোক্তার কাছে পৌঁছানো (স্থানগত উপযোগ)।</li>
+          <li><strong>গুদামজাতকরণ:</strong> বিক্রি পর্যন্ত পণ্য সংরক্ষণ (সময়গত উপযোগ)।</li>
+          <li><strong>প্রমিতকরণ ও পর্যায়িতকরণ:</strong> পণ্যের মান নির্ধারণ ও শ্রেণিবিভাগ।</li>
         </ol>`
       },
       {
         id: 'S-2', section: 'S', num: '০২',
-        question: 'বিক্রয় (Selling) ও মার্কেটিংয়ের (Marketing) মধ্যে চারটি পার্থক্য লিখুন।',
-        answer: oneLiner('Selling-এর মূল লক্ষ্য হলো উৎপাদিত পণ্য বিক্রি করে দ্রুত মুনাফা করা, আর Marketing-এর লক্ষ্য হলো ক্রেতার চাহিদা বুঝে তাদের সন্তুষ্ট করা।') +
-        `<div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>Selling (বিক্রয়)</th><th>Marketing (মার্কেটিং)</th></tr></thead>
+        question: 'বিক্রয় ও মার্কেটিংয়ের মধ্যে চারটি পার্থক্য লিখুন।',
+        answer: oneLiner('বিক্রয় পণ্যকেন্দ্রিক ও স্বল্পমেয়াদি; মার্কেটিং ক্রেতাকেন্দ্রিক ও দীর্ঘমেয়াদি।') +
+        `<table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>বিক্রয় (Selling)</th><th>মার্কেটিং (Marketing)</th></tr></thead>
           <tbody>
-            <tr><td><strong>শুরু ও কেন্দ্রবিন্দু</strong></td><td>কারখানা থেকে শুরু হয়; পণ্যই এর মূল কেন্দ্র।</td><td>বাজার ও ক্রেতার চাহিদা থেকে শুরু হয়; ক্রেতাই মূল কেন্দ্র।</td></tr>
-            <tr><td><strong>উদ্দেশ্য</strong></td><td>বিক্রির পরিমাণ বাড়িয়ে স্বল্পমেয়াদি মুনাফা অর্জন।</td><td>ক্রেতার সন্তুষ্টি অর্জনের মাধ্যমে দীর্ঘমেয়াদি মুনাফা।</td></tr>
-            <tr><td><strong>কাজের পরিধি</strong></td><td>সংকীর্ণ (মূলত পণ্য হস্তান্তর পর্যন্ত)।</td><td>ব্যাপক (গবেষণা থেকে বিক্রয়-পরবর্তী সেবা পর্যন্ত)।</td></tr>
-            <tr><td><strong>দৃষ্টিভঙ্গি</strong></td><td>"যা তৈরি হয়েছে তা-ই বিক্রি করো"।</td><td>"ক্রেতা যা চায় তা-ই তৈরি ও সরবরাহ করো"।</td></tr>
+            <tr><td><strong>১. কেন্দ্রবিন্দু</strong></td><td>পণ্য ও বিক্রেতা।</td><td>ক্রেতা ও চাহিদা।</td></tr>
+            <tr><td><strong>২. উদ্দেশ্য</strong></td><td>বিক্রি বাড়িয়ে মুনাফা।</td><td>ক্রেতাসন্তুষ্টির মাধ্যমে মুনাফা।</td></tr>
+            <tr><td><strong>৩. পরিধি</strong></td><td>সংকীর্ণ (মার্কেটিংয়ের অংশ)।</td><td>ব্যাপক (গবেষণা থেকে বিক্রয়-পরবর্তী সেবা)।</td></tr>
+            <tr><td><strong>৪. সময়কাল</strong></td><td>স্বল্পমেয়াদি (উৎপাদনের পর)।</td><td>দীর্ঘমেয়াদি (উৎপাদনের আগে থেকে)।</td></tr>
           </tbody>
-        </table></div>`
+        </table>`
       },
       {
         id: 'S-3', section: 'S', num: '০৩',
         question: 'চতুর্থ শিল্পবিপ্লবের ফলে মার্কেটিংয়ে কী কী পরিবর্তন এসেছে?',
-        answer: oneLiner('চতুর্থ শিল্পবিপ্লবের (4IR) ফলে Marketing প্রথাগত মাধ্যম ছেড়ে Digital Marketing, AI, Big Data ও E-commerce নির্ভর হয়ে উঠেছে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Digital ও Social Media Marketing:</strong> টিভি বা পত্রিকার বদলে Facebook, YouTube, Google ও Influencer-এর মাধ্যমে লক্ষ্যভিত্তিক প্রচার হচ্ছে।</li>
-          <li><strong>AI ও Big Data:</strong> ক্রেতার পছন্দ বিশ্লেষণ করে প্রতিটি ক্রেতাকে আলাদা (Personalized) অফার দেওয়া হচ্ছে এবং Chatbot দিয়ে ২৪ ঘণ্টা সেবা দেওয়া হচ্ছে।</li>
-          <li><strong>E-commerce ও Online Payment:</strong> ঘরে বসেই মোবাইল অ্যাপে পণ্য অর্ডার ও ডিজিটাল পেমেন্ট করা যাচ্ছে।</li>
-        </ul>`
+        answer: oneLiner('AI, IoT, বিগ ডেটা ও ক্লাউড মার্কেটিংকে ডিজিটাল ও তথ্যনির্ভর করেছে:') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>ডিজিটাল মার্কেটিং:</strong> ফেসবুক, ইউটিউব ও গুগলে লক্ষ্যভিত্তিক বিজ্ঞাপন।</li>
+          <li><strong>ই-কমার্স ও পেমেন্ট:</strong> অনলাইন কেনাবেচা ও মোবাইল ব্যাংকিং (দারাজ, বিকাশ)।</li>
+          <li><strong>AI ও বিগ ডেটা:</strong> Personalized অফার ও চ্যাটবটে তাৎক্ষণিক সেবা।</li>
+          <li><strong>অটোমেশন ও IoT:</strong> স্বয়ংক্রিয় ইমেইল/বিজ্ঞাপন ও স্মার্ট ডিভাইস থেকে ডেটা সংগ্রহ।</li>
+        </ol>`
       },
       {
         id: 'S-4', section: 'S', num: '০৪',
         question: 'মার্কেটিংয়ের মূল ধারণাগুলো সংক্ষেপে ব্যাখ্যা করুন।',
-        answer: oneLiner('Marketing-এর ৫টি মূল ধারণা হলো: Needs/Wants/Demands, Market Offerings, Value & Satisfaction, Exchange & Relationships এবং Markets।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Needs, Wants ও Demands:</strong> মানুষের মৌলিক অভাব হলো Need (খাদ্য), সংস্কৃতি অনুযায়ী পছন্দ হলো Want (বিরিয়ানি), আর ক্রয়ক্ষমতা থাকলে তা Demand হয়।</li>
-          <li><strong>Market Offerings:</strong> অভাব মেটানোর জন্য বাজারে দেওয়া Product, Service ও অভিজ্ঞতার সমন্বয়।</li>
-          <li><strong>Value, Satisfaction ও Exchange:</strong> ক্রেতা পণ্যের দাম অনুযায়ী উপকার পেলে সন্তুষ্ট হয় এবং বিনিময় (Exchange)-এর মাধ্যমে দীর্ঘমেয়াদি সম্পর্ক গড়ে ওঠে।</li>
-        </ul>`
+        answer: oneLiner('কটলারের মতে মার্কেটিংয়ের ৫টি মূল ধারণা (Core Concepts) হলো:') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>অভাব, চাহিদা ও প্রত্যাশা:</strong> অভাব (Needs) → ইচ্ছা (Wants) → ক্রয়ক্ষমতাসহ ইচ্ছাই চাহিদা (Demand)।</li>
+          <li><strong>বাজার অফার:</strong> চাহিদা পূরণে দেওয়া পণ্য, সেবা বা অভিজ্ঞতা।</li>
+          <li><strong>মূল্য ও সন্তুষ্টি:</strong> সুবিধা ও খরচের তুলনাই মূল্য; প্রত্যাশা পূরণে সন্তুষ্টি আসে।</li>
+          <li><strong>বিনিময় ও সম্পর্ক:</strong> বিনিময়ের মাধ্যমে দীর্ঘমেয়াদি ক্রেতা-সম্পর্ক গড়ে ওঠে।</li>
+          <li><strong>বাজার:</strong> কোনো পণ্যের বর্তমান ও সম্ভাব্য ক্রেতার সমষ্টি।</li>
+        </ol>`
       },
       {
         id: 'S-5', section: 'S', num: '০৫',
         question: 'SWOT বিশ্লেষণের চারটি উপাদান উদাহরণসহ লিখুন।',
-        answer: oneLiner('SWOT Analysis-এর ৪টি উপাদান হলো: Strengths (শক্তি), Weaknesses (দুর্বলতা), Opportunities (সুযোগ) ও Threats (হুমকি)।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Strengths (অভ্যন্তরীণ শক্তি):</strong> প্রতিষ্ঠানের বিশেষ দক্ষতা বা সুনাম। যেমন: Walton-এর নিজস্ব বড় কারখানা ও শক্তিশালী ডিলার নেটওয়ার্ক।</li>
-          <li><strong>Weaknesses (অভ্যন্তরীণ দুর্বলতা):</strong> প্রতিষ্ঠানের সীমাবদ্ধতা। যেমন: নতুন কোম্পানির কম প্রচার বাজেট।</li>
-          <li><strong>Opportunities (বাহ্যিক সুযোগ):</strong> বাইরের অনুকূল অবস্থা। যেমন: দেশে দ্রুত ইন্টারনেট ও অনলাইন কেনাকাটার প্রসার।</li>
-          <li><strong>Threats (বাহ্যিক হুমকি):</strong> বাইরের ঝুঁকি। যেমন: বিদেশি পণ্যের সাথে তীব্র প্রতিযোগিতা বা কাঁচামালের দাম বৃদ্ধি।</li>
-        </ul>`
+        answer: oneLiner('অভ্যন্তরীণ শক্তি-দুর্বলতা ও বাহ্যিক সুযোগ-হুমকি মূল্যায়নই SWOT (উদাহরণ: দেশীয় ইলেকট্রনিক্স কোম্পানি):') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Strengths (শক্তি — অভ্যন্তরীণ):</strong> নিজস্ব শোরুম ও কম উৎপাদন খরচ।</li>
+          <li><strong>Weaknesses (দুর্বলতা — অভ্যন্তরীণ):</strong> বিদেশে কম পরিচিতি ও গবেষণায় কম বিনিয়োগ।</li>
+          <li><strong>Opportunities (সুযোগ — বাহ্যিক):</strong> গ্রামে বিদ্যুৎ বাড়ায় ফ্রিজ-টিভির চাহিদা বৃদ্ধি।</li>
+          <li><strong>Threats (হুমকি — বাহ্যিক):</strong> বিদেশি ব্র্যান্ডের প্রতিযোগিতা ও কাঁচামালের দাম বৃদ্ধি।</li>
+        </ol>`
       },
       {
         id: 'S-6', section: 'S', num: '০৬',
         question: '৪P ও ৭P মার্কেটিং মিক্সের মধ্যে পার্থক্য লিখুন।',
-        answer: oneLiner('4P Marketing Mix মূলত দৃশ্যমান পণ্যের (Goods) জন্য ব্যবহৃত হয়, আর 7P Marketing Mix অদৃশ্যমান সেবা (Service)-র জন্য ব্যবহৃত হয়।') +
-        `<div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>4P Marketing Mix</th><th>7P Marketing Mix</th></tr></thead>
+        answer: oneLiner('৪P দৃশ্যমান পণ্যের জন্য ৪টি উপাদান; ৭P সেবার জন্য ৭টি উপাদান।') +
+        `<table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>৪P মিক্স</th><th>৭P মিক্স</th></tr></thead>
           <tbody>
-            <tr><td><strong>উপাদান</strong></td><td>Product, Price, Place, Promotion।</td><td>4P + People, Process, Physical Evidence।</td></tr>
-            <tr><td><strong>প্রয়োগ ক্ষেত্র</strong></td><td>দৃশ্যমান ভোগ্য ও শিল্পপণ্যে (যেমন: সাবান, মোবাইল)।</td><td>ব্যাংক, হাসপাতাল, হোটেল ও শিক্ষা প্রতিষ্ঠানের সেবায়।</td></tr>
-            <tr><td><strong>মানবিক ও পরিবেশ গুরুত্ব</strong></td><td>কর্মী বা সেবার পরিবেশকে আলাদাভাবে ধরা হয় না।</td><td>কর্মীর আচরণ (People) ও পরিবেশ (Physical Evidence) খুব গুরুত্বপূর্ণ।</td></tr>
+            <tr><td><strong>১. উপাদান</strong></td><td>Product, Price, Place, Promotion।</td><td>৪P + People, Process, Physical Evidence।</td></tr>
+            <tr><td><strong>২. প্রয়োগ</strong></td><td>দৃশ্যমান পণ্যে (Goods)।</td><td>সেবা (Service) মার্কেটিংয়ে।</td></tr>
+            <tr><td><strong>৩. প্রবর্তক</strong></td><td>ম্যাককার্থি (১৯৬০)।</td><td>বুমস ও বিটনার (১৯৮১)।</td></tr>
+            <tr><td><strong>৪. পরিধি</strong></td><td>সংকীর্ণ, পণ্যকেন্দ্রিক।</td><td>ব্যাপক, কর্মী ও গ্রাহক অভিজ্ঞতাকেন্দ্রিক।</td></tr>
           </tbody>
-        </table></div>`
+        </table>`
       },
       {
         id: 'S-7', section: 'S', num: '০৭',
         question: '৪C ও ৪P মার্কেটিং মিক্সের সম্পর্ক সংক্ষেপে ব্যাখ্যা করুন।',
-        answer: oneLiner('4P হলো বিক্রেতা বা প্রতিষ্ঠানের দৃষ্টিভঙ্গি, আর 4C হলো ক্রেতার দৃষ্টিভঙ্গি; প্রতিটি P-এর বিপরীতে ক্রেতার জন্য একটি C কাজ করে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Product ↔ Customer Solution (Value):</strong> প্রতিষ্ঠান কী বানাচ্ছে তা নয়, ক্রেতার সমস্যার কী সমাধান হচ্ছে তা দেখা।</li>
-          <li><strong>Price ↔ Customer Cost:</strong> শুধু পণ্যের দাম নয়, ক্রেতার মোট খরচ (সময়, যাতায়াত, দাম) বিবেচনা করা।</li>
-          <li><strong>Place ↔ Convenience এবং Promotion ↔ Communication:</strong> ক্রেতা কত সহজে পণ্য পায় (Convenience) এবং ক্রেতার সাথে দ্বিমুখী যোগাযোগ (Communication) কেমন হচ্ছে তা দেখা।</li>
-        </ul>`
+        answer: oneLiner('৪P হলো বিক্রেতার দিক, আর ৪C (লটারবর্ন, ১৯৯০) হলো ক্রেতার দিক:') +
+        `<table class="answer-table">
+          <thead><tr><th>৪P (বিক্রেতা)</th><th>৪C (ক্রেতা)</th><th>মূল অর্থ</th></tr></thead>
+          <tbody>
+            <tr><td>Product</td><td>Customer Solution</td><td>ক্রেতার সমস্যার সমাধান।</td></tr>
+            <tr><td>Price</td><td>Customer Cost</td><td>দাম, সময় ও শ্রমসহ মোট খরচ।</td></tr>
+            <tr><td>Place</td><td>Convenience</td><td>সহজলভ্যতা ও কেনার সুবিধা।</td></tr>
+            <tr><td>Promotion</td><td>Communication</td><td>দ্বিমুখী যোগাযোগ।</td></tr>
+          </tbody>
+        </table>`
       },
       {
         id: 'S-8', section: 'S', num: '০৮',
-        question: 'মার্কেটিংয়ের মাইক্রো পরিবেশের (Micro Environment) উপাদানগুলো উল্লেখ করুন।',
-        answer: oneLiner('Marketing-এর Micro Environment প্রধানত ৬টি উপাদান নিয়ে গঠিত: Company, Suppliers, Marketing Intermediaries, Customers, Competitors এবং Publics।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Company ও Suppliers:</strong> প্রতিষ্ঠানের নিজস্ব বিভাগসমূহ এবং কাঁচামাল সরবরাহকারী প্রতিষ্ঠান।</li>
-          <li><strong>Marketing Intermediaries ও Competitors:</strong> পরিবেশক, পাইকার, খুচরা বিক্রেতা এবং বাজারে থাকা সমজাতীয় প্রতিযোগী কোম্পানি।</li>
-          <li><strong>Customers ও Publics:</strong> ক্রেতাগোষ্ঠী এবং প্রতিষ্ঠানের ওপর প্রভাব বিস্তারকারী গণমাধ্যম, সরকার ও সাধারণ জনগণ।</li>
-        </ul>`
+        question: 'মার্কেটিংয়ের মাইক্রো পরিবেশের উপাদানগুলো উল্লেখ করুন।',
+        answer: oneLiner('প্রতিষ্ঠানের কাছাকাছি থাকা সরাসরি প্রভাবশালী ৬টি উপাদান হলো মাইক্রো পরিবেশ:') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>প্রতিষ্ঠান নিজে:</strong> উৎপাদন, অর্থ ও গবেষণা বিভাগ।</li>
+          <li><strong>সরবরাহকারী:</strong> কাঁচামাল ও উপকরণ জোগানদাতা।</li>
+          <li><strong>মার্কেটিং মধ্যস্থ:</strong> পাইকার, খুচরা বিক্রেতা, পরিবহন ও ব্যাংক।</li>
+          <li><strong>গ্রাহক:</strong> ভোক্তা, শিল্প ও সরকারি ক্রেতা।</li>
+          <li><strong>প্রতিযোগী:</strong> একই বা বিকল্প পণ্য বিক্রেতা।</li>
+          <li><strong>জনগোষ্ঠী:</strong> গণমাধ্যম, সরকার ও স্থানীয় জনগণ।</li>
+        </ol>`
       },
       {
         id: 'S-9', section: 'S', num: '০৯',
-        question: 'ম্যাক্রো পরিবেশের (Macro Environment) প্রধান উপাদানগুলো সংক্ষেপে বর্ণনা করুন।',
-        answer: oneLiner('Macro Environment-এর প্রধান ৬টি উপাদান হলো: Demographic, Economic, Natural, Technological, Political এবং Cultural পরিবেশ।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Demographic ও Economic:</strong> জনসংখ্যার বয়স, লিঙ্গ, শিক্ষা এবং মানুষের আয় ও ক্রয়ক্ষমতা।</li>
-          <li><strong>Natural ও Technological:</strong> প্রাকৃতিক সম্পদ, আবহাওয়া এবং নতুন প্রযুক্তি ও ইন্টারনেটের উন্নয়ন।</li>
-          <li><strong>Political ও Cultural:</strong> সরকারি আইনকানুন, কর নীতি এবং সমাজের মানুষের বিশ্বাস, রুচি ও সংস্কৃতি।</li>
-        </ul>`
+        question: 'ম্যাক্রো পরিবেশের প্রধান উপাদানগুলো সংক্ষেপে বর্ণনা করুন।',
+        answer: oneLiner('প্রতিষ্ঠানের নিয়ন্ত্রণের বাইরের বৃহত্তর ৬টি শক্তি হলো ম্যাক্রো পরিবেশ:') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>জনসংখ্যাতাত্ত্বিক:</strong> জনসংখ্যার আকার, বয়স, শিক্ষা ও পেশা।</li>
+          <li><strong>অর্থনৈতিক:</strong> আয়, ক্রয়ক্ষমতা ও মূল্যস্ফীতি।</li>
+          <li><strong>প্রাকৃতিক:</strong> কাঁচামাল, জলবায়ু ও পরিবেশদূষণ।</li>
+          <li><strong>প্রযুক্তিগত:</strong> নতুন প্রযুক্তি ও উদ্ভাবন।</li>
+          <li><strong>রাজনৈতিক ও আইনগত:</strong> সরকারি নীতি, আইন ও কর।</li>
+          <li><strong>সামাজিক ও সাংস্কৃতিক:</strong> মূল্যবোধ, ধর্ম ও রুচি।</li>
+        </ol>`
       },
       {
         id: 'S-10', section: 'S', num: '১০',
         question: 'আন্তর্জাতিক বাজারে প্রবেশের যেকোনো চারটি পদ্ধতি লিখুন।',
-        answer: oneLiner('আন্তর্জাতিক বাজারে প্রবেশের ৪টি প্রধান পদ্ধতি হলো: Exporting, Licensing/Franchising, Joint Venture এবং Direct Investment।') +
+        answer: oneLiner('বিদেশি বাজারে প্রবেশের ৪টি প্রধান পদ্ধতি হলো:') +
         `<ol class="list-decimal pl-5 space-y-1">
-          <li><strong>Exporting (রপ্তানি):</strong> নিজ দেশে পণ্য উৎপাদন করে সরাসরি বা এজেন্টের মাধ্যমে বিদেশে বিক্রি করা (সবচেয়ে কম ঝুঁকিপূর্ণ)।</li>
-          <li><strong>Licensing ও Franchising:</strong> নির্দিষ্ট ফি-র বিনিময়ে বিদেশি কোম্পানিকে নিজের Brand নাম ও প্রযুক্তি ব্যবহারের অনুমতি দেওয়া (যেমন: KFC, Domino's)।</li>
-          <li><strong>Joint Venture (যৌথ উদ্যোগ):</strong> বিদেশি কোনো কোম্পানির সাথে অংশীদারিত্বে নতুন ব্যবসা শুরু করা।</li>
-          <li><strong>Direct Investment (সরাসরি বিনিয়োগ):</strong> বিদেশে নিজস্ব কারখানা বা অফিস স্থাপন করে সম্পূর্ণ মালিকানায় ব্যবসা করা।</li>
+          <li><strong>রপ্তানি (Exporting):</strong> দেশে উৎপাদন করে বিদেশে বিক্রি (সবচেয়ে সহজ ও কম ঝুঁকি)।</li>
+          <li><strong>লাইসেন্সিং (Licensing):</strong> ফি-এর বিনিময়ে ব্র্যান্ড বা প্রযুক্তি ব্যবহারের অধিকার দেওয়া।</li>
+          <li><strong>যৌথ উদ্যোগ (Joint Venture):</strong> বিদেশি প্রতিষ্ঠানের সঙ্গে মালিকানা ও ঝুঁকি ভাগাভাগি।</li>
+          <li><strong>প্রত্যক্ষ বিনিয়োগ (Direct Investment):</strong> বিদেশে নিজস্ব কারখানা বা শাখা স্থাপন (সর্বোচ্চ ঝুঁকি ও নিয়ন্ত্রণ)।</li>
         </ol>`
       },
       {
         id: 'S-11', section: 'S', num: '১১',
-        question: 'ভোগ্যপণ্য (Consumer Product) ও শিল্পপণ্যের (Industrial Product) মধ্যে পার্থক্য লিখুন।',
-        answer: oneLiner('ভোগ্যপণ্য ব্যক্তিগত ব্যবহারের জন্য কেনা হয়, আর শিল্পপণ্য অন্য পণ্য তৈরি বা ব্যবসায়িক কাজে ব্যবহারের জন্য কেনা হয়।') +
-        `<div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>ভোগ্যপণ্য (Consumer Product)</th><th>শিল্পপণ্য (Industrial Product)</th></tr></thead>
+        question: 'ভোগ্যপণ্য ও শিল্পপণ্যের মধ্যে পার্থক্য লিখুন।',
+        answer: oneLiner('ভোগ্যপণ্য ব্যক্তিগত ভোগের জন্য; শিল্পপণ্য উৎপাদন বা ব্যবসায় ব্যবহারের জন্য।') +
+        `<table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>ভোগ্যপণ্য</th><th>শিল্পপণ্য</th></tr></thead>
           <tbody>
-            <tr><td><strong>ব্যবহারের উদ্দেশ্য</strong></td><td>ব্যক্তিগত বা পারিবারিক ভোগের জন্য।</td><td>পুনরায় উৎপাদন বা ব্যবসায়িক কাজের জন্য।</td></tr>
-            <tr><td><strong>ক্রেতার ধরন</strong></td><td>সাধারণ ভোক্তা (অনেক বেশি ক্রেতা)।</td><td>প্রতিষ্ঠান বা কারখানা (ক্রেতা সংখ্যা কম)।</td></tr>
-            <tr><td><strong>উদাহরণ</strong></td><td>চাল, সাবান, জামা, মোবাইল ফোন।</td><td>তুলা, মেশিনারি, জেনারেটর, কাঁচামাল।</td></tr>
+            <tr><td><strong>১. উদ্দেশ্য</strong></td><td>ব্যক্তিগত/পারিবারিক ভোগ।</td><td>উৎপাদন বা ব্যবসা।</td></tr>
+            <tr><td><strong>২. ক্রেতা</strong></td><td>সংখ্যায় অনেক, ছড়িয়ে আছে।</td><td>সংখ্যায় কম, নির্দিষ্ট এলাকায়।</td></tr>
+            <tr><td><strong>৩. পরিমাণ ও চ্যানেল</strong></td><td>অল্প ক্রয়; দীর্ঘ চ্যানেল।</td><td>বেশি ক্রয়; সংক্ষিপ্ত/প্রত্যক্ষ চ্যানেল।</td></tr>
+            <tr><td><strong>৪. উদাহরণ</strong></td><td>সাবান, মোবাইল ফোন।</td><td>কাঁচামাল, মেশিন।</td></tr>
           </tbody>
-        </table></div>`
+        </table>`
       },
       {
         id: 'S-12', section: 'S', num: '১২',
-        question: 'পণ্যের জীবনচক্রের (Product Life Cycle) চারটি ধাপ সংক্ষেপে ব্যাখ্যা করুন।',
-        answer: oneLiner('Product Life Cycle-এর ৪টি ধাপ হলো: Introduction (সূচনা), Growth (প্রবৃদ্ধি), Maturity (পূর্ণতা) এবং Decline (পতন)।') +
+        question: 'পণ্যের জীবনচক্রের চারটি ধাপ সংক্ষেপে ব্যাখ্যা করুন।',
+        answer: oneLiner('বাজারে আসা থেকে বিদায় পর্যন্ত পণ্যের জীবনচক্রের ৪টি ধাপ:') +
         `<ol class="list-decimal pl-5 space-y-1">
-          <li><strong>Introduction (সূচনা স্তর):</strong> পণ্য প্রথম বাজারে আসে; বিক্রি খুব ধীর ও প্রচার খরচ বেশি হওয়ায় লাভ প্রায় থাকে না।</li>
-          <li><strong>Growth (প্রবৃদ্ধি স্তর):</strong> ক্রেতারা পণ্য পছন্দ করে; বিক্রি ও মুনাফা দ্রুত বাড়ে এবং প্রতিযোগী বাজারে ঢোকে।</li>
-          <li><strong>Maturity (পূর্ণতা স্তর):</strong> বিক্রি সর্বোচ্চ পর্যায়ে পৌঁছে স্থির হয়; প্রতিযোগিতা তীব্র থাকে এবং Discount দিতে হয়।</li>
-          <li><strong>Decline (পতন স্তর):</strong> নতুন প্রযুক্তির কারণে বা রুচি বদলে পণ্যের বিক্রি ও লাভ কমতে থাকে।</li>
+          <li><strong>প্রবর্তন (Introduction):</strong> নতুন পণ্য, বিক্রি কম, প্রচার খরচ বেশি, মুনাফা প্রায় নেই।</li>
+          <li><strong>বৃদ্ধি (Growth):</strong> বিক্রি ও মুনাফা দ্রুত বাড়ে, নতুন প্রতিযোগী আসে।</li>
+          <li><strong>পরিপক্বতা (Maturity):</strong> বিক্রি সর্বোচ্চ ও স্থির; তীব্র প্রতিযোগিতা, দাম কমাতে হয়।</li>
+          <li><strong>পতন (Decline):</strong> বিক্রি ও মুনাফা কমতে থাকে; পণ্য বাজার থেকে তুলে নেওয়া হয়।</li>
         </ol>`
       },
       {
         id: 'S-13', section: 'S', num: '১৩',
-        question: 'পণ্য (Product) ও সেবার (Service) মধ্যে প্রধান পার্থক্যগুলো লিখুন।',
-        answer: oneLiner('পণ্য হলো দৃশ্যমান ও সংরক্ষণযোগ্য বস্তু যার মালিকানা হস্তান্তর হয়, আর সেবা হলো অদৃশ্যমান ও ক্ষণস্থায়ী কাজ যার মালিকানা হস্তান্তর হয় না।') +
-        `<div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>পণ্য (Product)</th><th>সেবা (Service)</th></tr></thead>
+        question: 'পণ্য ও সেবার মধ্যে প্রধান পার্থক্যগুলো লিখুন।',
+        answer: oneLiner('পণ্য স্পৃশ্য ও মজুতযোগ্য; সেবা অস্পৃশ্য ও মালিকানা হস্তান্তরহীন।') +
+        `<table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>পণ্য (Goods)</th><th>সেবা (Service)</th></tr></thead>
           <tbody>
-            <tr><td><strong>দৃশ্যমানতা</strong></td><td>চোখে দেখা ও স্পর্শ করা যায় (Tangible)।</td><td>দেখা বা স্পর্শ করা যায় না (Intangible)।</td></tr>
-            <tr><td><strong>সংরক্ষণ</strong></td><td>গুদামে জমা রাখা যায়।</td><td>জমা বা গুদামজাত করা যায় না (Perishable)।</td></tr>
-            <tr><td><strong>মালিকানা</strong></td><td>কেনার পর ক্রেতা পূর্ণ মালিকানা পায়।</td><td>মালিকানা হস্তান্তর হয় না, শুধু সুবিধা ভোগ করে।</td></tr>
+            <tr><td><strong>১. স্পৃশ্যতা</strong></td><td>দেখা ও ছোঁয়া যায়।</td><td>দেখা ও ছোঁয়া যায় না।</td></tr>
+            <tr><td><strong>২. উৎপাদন ও ভোগ</strong></td><td>আগে উৎপাদন, পরে ভোগ।</td><td>একই সঙ্গে উৎপাদন ও ভোগ।</td></tr>
+            <tr><td><strong>৩. মান ও সংরক্ষণ</strong></td><td>মান এক; মজুত রাখা যায়।</td><td>মান বদলায়; মজুত রাখা যায় না।</td></tr>
+            <tr><td><strong>৪. মালিকানা</strong></td><td>ক্রেতা মালিক হয়।</td><td>মালিকানা হস্তান্তর হয় না।</td></tr>
           </tbody>
-        </table></div>`
-      },
-      {
-        id: 'S-14', section: 'S', num: '১৪',
-        question: 'মার্কেটিংয়ে বিতরণের (Distribution) প্রয়োজনীয়তা ব্যাখ্যা করুন।',
-        answer: oneLiner('উৎপাদনকারী থেকে সঠিক সময়ে, সঠিক স্থানে ও কম খরচে ক্রেতার হাতের নাগালে পণ্য পৌঁছে দেওয়ার জন্য Marketing-এ Distribution অপরিহার্য।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>স্থানগত ও সময়গত উপযোগ সৃষ্টি:</strong> কারখানা এক শহরে হলেও Distribution-এর মাধ্যমে সারাদেশের ক্রেতারা পণ্য পায় এবং মৌসুমি পণ্য সারা বছর পাওয়া যায়।</li>
-          <li><strong>সহজলভ্যতা ও বিক্রয় বৃদ্ধি:</strong> পণ্য হাতের কাছে থাকলে ক্রেতারা সহজে কেনে, ফলে প্রতিষ্ঠানের বিক্রি বাড়ে।</li>
-          <li><strong>খরচ ও ঝুঁকি হ্রাস:</strong> দক্ষ মধ্যস্থতাকারীদের মাধ্যমে কাজ করলে উৎপাদকের পরিবহন ও বিক্রয়ের ঝামেলা কমে।</li>
-        </ul>`
-      },
-      {
-        id: 'S-15', section: 'S', num: '১৫',
-        question: 'প্রত্যক্ষ (Direct) ও পরোক্ষ (Indirect) বিতরণ চ্যানেলের মধ্যে পার্থক্য লিখুন।',
-        answer: oneLiner('Direct Channel-এ কোনো মধ্যস্থতাকারী ছাড়াই উৎপাদক সরাসরি ক্রেতার কাছে বিক্রি করে, আর Indirect Channel-এ Wholesaler বা Retailer যুক্ত থাকে।') +
-        `<div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>Direct Channel (প্রত্যক্ষ)</th><th>Indirect Channel (পরোক্ষ)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>মধ্যস্থতাকারী</strong></td><td>কোনো মধ্যস্থতাকারী থাকে না (০-স্তর)।</td><td>Agent, Wholesaler ও Retailer থাকে (১, ২ বা ৩-স্তর)।</td></tr>
-            <tr><td><strong>নিয়ন্ত্রণ ও যোগাযোগ</strong></td><td>ক্রেতার সাথে সরাসরি যোগাযোগ ও পূর্ণ নিয়ন্ত্রণ থাকে।</td><td>মধ্যস্থতাকারীদের ওপর নির্ভর করতে হয়।</td></tr>
-            <tr><td><strong>উদাহরণ</strong></td><td>Online website, নিজস্ব Showroom থেকে বিক্রি।</td><td>মুদি দোকান বা সুপারশপের মাধ্যমে পণ্য বিক্রি।</td></tr>
-          </tbody>
-        </table></div>`
-      },
-      {
-        id: 'S-16', section: 'S', num: '১৬',
-        question: 'ভোক্তা বাজার বিভক্তিকরণের (Market Segmentation) ভিত্তিগুলো উল্লেখ করুন।',
-        answer: oneLiner('ভোক্তা বাজার বিভক্তিকরণের প্রধান ৪টি ভিত্তি হলো: Geographic, Demographic, Psychographic এবং Behavioral।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Geographic (ভৌগোলিক):</strong> দেশ, বিভাগ, শহর বা গ্রাম, আবহাওয়া অনুযায়ী ভাগ করা।</li>
-          <li><strong>Demographic (জনমিতিক):</strong> বয়স, লিঙ্গ, আয়, পেশা, শিক্ষা ও পরিবার আকারের ভিত্তিতে ভাগ করা।</li>
-          <li><strong>Psychographic ও Behavioral:</strong> মানুষের জীবনধারা ও ব্যক্তিত্ব (Psychographic) এবং পণ্য ব্যবহারের পরিমাণ, ব্র্যান্ড আনুগত্য ও প্রত্যাশিত সুবিধা (Behavioral) অনুযায়ী ভাগ করা।</li>
-        </ul>`
-      },
-      {
-        id: 'S-17', section: 'S', num: '১৭',
-        question: 'টার্গেটিং (Targeting) কৌশলগুলোর নাম লিখে সংক্ষেপে ব্যাখ্যা করুন।',
-        answer: oneLiner('Target Market নির্বাচনের প্রধান ৪টি কৌশল হলো: Undifferentiated, Differentiated, Concentrated এবং Micromarketing।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Undifferentiated (Mass) Marketing:</strong> পুরো বাজারকে এক ধরে সবার জন্য একই পণ্য ও প্রচার চালানো (যেমন: লবণ বা চিনি)।</li>
-          <li><strong>Differentiated Marketing:</strong> একাধিক বাজার অংশের জন্য আলাদা আলাদা পণ্য তৈরি করা (যেমন: বিভিন্ন বয়সের জন্য আলাদা শ্যাম্পু)।</li>
-          <li><strong>Concentrated (Niche) ও Micromarketing:</strong> একটি মাত্র ছোট বিশেষ অংশে মনোযোগ দেওয়া (Concentrated) অথবা ব্যক্তি/স্থানীয় চাহিদামতো কাস্টমাইজ করা (Micromarketing)।</li>
-        </ul>`
-      },
-      {
-        id: 'S-18', section: 'S', num: '১৮',
-        question: 'পজিশনিং (Positioning), রিপজিশনিং (Repositioning) ও ডি-পজিশনিংয়ের (De-positioning) ধারণা ব্যাখ্যা করুন।',
-        answer: oneLiner('Positioning হলো ক্রেতার মনে নিজ ব্র্যান্ডের স্বতন্ত্র স্থান গড়া, Repositioning হলো পুরোনো ধারণা বদলে নতুন রূপ দেওয়া এবং De-positioning হলো প্রতিযোগীর অবস্থান দুর্বল করা।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Positioning:</strong> প্রথমবার ক্রেতার মনে একটি বিশেষ গুণ প্রতিষ্ঠা করা (যেমন: Lux মানেই সৌন্দর্য সাবান)।</li>
-          <li><strong>Repositioning:</strong> সময় বা বাজার বদলালে পণ্যের পুরোনো পরিচয় বদলে নতুনভাবে উপস্থাপন করা (যেমন: Horlicks-কে শুধু বাচ্চাদের থেকে বড়দের ও পরিবারের পানীয় হিসেবে প্রচার)।</li>
-          <li><strong>De-positioning:</strong> তুলনামূলক বিজ্ঞাপন বা কৌশলের মাধ্যমে প্রতিযোগী ব্র্যান্ডের প্রতি ক্রেতার আস্থা কমিয়ে নিজের শ্রেষ্ঠত্ব দেখানো।</li>
-        </ul>`
-      },
-      {
-        id: 'S-19', section: 'S', num: '১৯',
-        question: 'প্রমোশনের (Promotion) প্রধান উপাদানগুলো সংক্ষেপে লিখুন।',
-        answer: oneLiner('Promotion Mix-এর ৫টি প্রধান উপাদান হলো: Advertising, Sales Promotion, Personal Selling, Public Relations এবং Direct Marketing।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Advertising (বিজ্ঞাপন):</strong> টিভি, রেডিও, পত্রিকা বা অনলাইনে অর্থের বিনিময়ে নৈর্ব্যক্তিক প্রচার।</li>
-          <li><strong>Sales Promotion (বিক্রয় প্রসার):</strong> Discount, Coupon, Buy-1-Get-1 বা ফ্রি স্যাম্পল দিয়ে দ্রুত বিক্রি বাড়ানো।</li>
-          <li><strong>Personal Selling, PR ও Direct Marketing:</strong> বিক্রয়কর্মীর সরাসরি কথা (Personal Selling), মিডিয়ার মাধ্যমে সুনাম গড়া (PR) এবং SMS/Email-এ সরাসরি যোগাযোগ (Direct Marketing)।</li>
-        </ul>`
-      },
-      {
-        id: 'S-20', section: 'S', num: '২০',
-        question: 'নতুন পণ্যের মূল্য নির্ধারণের (New Product Pricing) কৌশলগুলো উল্লেখ করুন।',
-        answer: oneLiner('নতুন পণ্যের Price নির্ধারণের প্রধান ২টি কৌশল হলো: Market-Skimming Pricing (উচ্চ মূল্য) এবং Market-Penetration Pricing (নিম্ন মূল্য)।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Market-Skimming Pricing:</strong> নতুন ও উদ্ভাবনী পণ্যে শুরুতে অনেক বেশি দাম রাখা, যাতে দ্রুত গবেষণা খরচ উঠে আসে (যেমন: নতুন মডেলের iPhone)। পরে ধীরে ধীরে দাম কমানো হয়।</li>
-          <li><strong>Market-Penetration Pricing:</strong> শুরুতে খুব কম দাম রেখে দ্রুত বিশাল সংখ্যক ক্রেতা আকর্ষণ ও বড় বাজার দখল করা (যেমন: নতুন সিম কোম্পানি বা ইন্টারনেট প্যাকেজ)।</li>
-          <li>প্রতিষ্ঠানের লক্ষ্য ও প্রতিযোগিতার ধরন বুঝে এই দুটি কৌশলের একটি বেছে নেওয়া হয়।</li>
-        </ul>`
-      },
-      {
-        id: 'S-21', section: 'S', num: '২১',
-        question: 'ব্র্যান্ডের (Brand) প্রধান উপাদানগুলো কী কী? সংক্ষেপে লিখুন।',
-        answer: oneLiner('একটি Brand-এর প্রধান উপাদানগুলো হলো: Brand Name, Brand Mark (Logo), Tagline/Slogan, Colour/Typography এবং Trademark।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>Brand Name:</strong> ব্র্যান্ডের যে অংশটি মুখে উচ্চারণ করা যায় (যেমন: Nike, Walton, Bata)।</li>
-          <li><strong>Brand Mark (Logo/Symbol):</strong> যে চিহ্ন, নকশা বা ছবি দেখে ব্র্যান্ড চেনা যায় কিন্তু উচ্চারণ করা যায় না (যেমন: Apple-এর কামড়ানো আপেল)।</li>
-          <li><strong>Slogan ও Trademark:</strong> সংক্ষিপ্ত মনে রাখার মতো বাক্য (Slogan) এবং ব্র্যান্ডের আইনি সুরক্ষিত অংশ (Trademark)।</li>
-        </ul>`
-      },
-      {
-        id: 'S-22', section: 'S', num: '২২',
-        question: 'ভোক্তার ক্রয় প্রক্রিয়ার (Buying Process) ধাপগুলো ধারাবাহিকভাবে লিখুন।',
-        answer: oneLiner('ভোক্তার ক্রয় প্রক্রিয়া ৫টি ধারাবাহিক ধাপে সম্পন্ন হয়: ১. Need Recognition, ২. Information Search, ৩. Evaluation of Alternatives, ৪. Purchase Decision এবং ৫. Post-purchase Behaviour।') +
-        `<ol class="list-decimal pl-5 space-y-1">
-          <li><strong>Need Recognition:</strong> ক্রেতা কোনো অভাব বা সমস্যার কথা বুঝতে পারে (যেমন: একটি Laptop দরকার)।</li>
-          <li><strong>Information Search ও Evaluation:</strong> অনলাইন, বন্ধু বা দোকান থেকে তথ্য খুঁজে সেরা কয়েকটি Brand তুলনা করে।</li>
-          <li><strong>Purchase Decision ও Post-purchase Behaviour:</strong> সেরা পণ্যটি কিনে ফেলে এবং ব্যবহারের পর সন্তুষ্ট বা অসন্তুষ্ট হয়।</li>
-        </ol>`
-      },
-      {
-        id: 'S-23', section: 'S', num: '২৩',
-        question: 'ভোক্তার আচরণ (Consumer Behaviour) অধ্যয়নের গুরুত্ব সংক্ষেপে ব্যাখ্যা করুন।',
-        answer: oneLiner('ক্রেতার চাহিদা অনুযায়ী সঠিক Product তৈরি, সঠিক Price নির্ধারণ ও কার্যকর Promotion চালানোর জন্য Consumer Behaviour অধ্যয়ন করা অত্যন্ত জরুরি।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>ক্রেতার চাহিদা অনুধাবন:</strong> ক্রেতা কী চায়, কোন রঙ বা ডিজাইন পছন্দ করে তা আগে থেকেই জানা যায়।</li>
-          <li><strong>সঠিক Marketing Mix তৈরি:</strong> ক্রেতার ক্রয়ক্ষমতা ও পছন্দের মাধ্যম বুঝে দাম ও বিজ্ঞাপন ঠিক করা যায়।</li>
-          <li><strong>প্রতিযোগিতামূলক সুবিধা ও ক্রেতা ধরে রাখা:</strong> অসন্তুষ্টির কারণ দূর করে ক্রেতাদের স্থায়ী গ্রাহকে পরিণত করা যায়।</li>
-        </ul>`
-      },
-      {
-        id: 'S-24', section: 'S', num: '২৪',
-        question: 'অনলাইন মার্কেটিংয়ে নৈতিকতা বজায় রাখার কয়েকটি উপায় লিখুন।',
-        answer: oneLiner('সঠিক পণ্যের ছবি ও বিবরণ দেওয়া, ক্রেতার ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা এবং সহজ রিটার্ন নীতি মেনে চলার মাধ্যমে Online Marketing-এ নৈতিকতা বজায় রাখা যায়।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>স্বচ্ছ তথ্য ও আসল ছবি:</strong> ভুয়া রিভিউ বা এডিট করা ছবি না দিয়ে পণ্যের আসল মান ও দাম স্পষ্টভাবে লেখা।</li>
-          <li><strong>Data Privacy রক্ষা:</strong> ক্রেতার মোবাইল নম্বর, ঠিকানা ও কার্ডের তথ্য নিরাপদ রাখা এবং অনুমতি ছাড়া Spam message না পাঠানো।</li>
-          <li><strong>সঠিক ডেলিভারি ও Return Policy:</strong> প্রতিশ্রুত সময়ে আসল পণ্য পৌঁছে দেওয়া এবং ত্রুটি থাকলে সহজে ফেরত বা পরিবর্তনের সুযোগ রাখা।</li>
-        </ul>`
-      },
-      {
-        id: 'S-25', section: 'S', num: '২৫',
-        question: 'গ্রিন মার্কেটিং (Green Marketing) কী? এর দুটি সুবিধা লিখুন।',
-        answer: oneLiner('পরিবেশবান্ধব ও পুনর্ব্যবহারযোগ্য (Eco-friendly) Product তৈরি, প্যাকেজিং ও প্রচার করার প্রক্রিয়াকে Green Marketing বলে।') +
-        `<ul class="list-disc pl-5 space-y-1">
-          <li><strong>উদাহরণ:</strong> প্লাস্টিকের বদলে কাগজ বা পাটের ব্যাগ ব্যবহার, সৌরশক্তি চালিত পণ্য বা রিসাইকেল করা কাগজের প্যাকেট।</li>
-          <li><strong>সুবিধা ১ (পরিবেশ সুরক্ষা ও টেকসই উন্নয়ন):</strong> দূষণ কমায় এবং প্রাকৃতিক সম্পদ ভবিষ্যৎ প্রজন্মের জন্য সংরক্ষণ করে।</li>
-          <li><strong>সুবিধা ২ (Brand ভাবমূর্তি ও নতুন বাজার):</strong> পরিবেশ সচেতন ক্রেতাদের কাছে প্রতিষ্ঠানের সুনাম বাড়ে এবং দীর্ঘমেয়াদে খরচ কমে।</li>
-        </ul>`
+        </table>`
       },
 
-      // ================= গ. রচনামূলক প্রশ্ন (১০টি) =================
+      // ==================== গ. রচনামূলক প্রশ্ন (১ – ৪) ====================
       {
         id: 'B-1', section: 'B', num: '০১',
         question: 'মার্কেটিংয়ের সংজ্ঞা দিন। মার্কেটিংয়ের কার্যাবলি ও গুরুত্ব আলোচনা করুন। বিক্রয় ও মার্কেটিংয়ের মধ্যে পার্থক্য উদাহরণসহ তুলে ধরুন।',
-        answer: `<p><strong>Marketing-এর সংজ্ঞা:</strong> ক্রেতাদের প্রয়োজন ও চাহিদা শনাক্ত করে তাদের জন্য মূল্যবান Product বা Service তৈরি, মূল্য নির্ধারণ, প্রচার ও পৌঁছে দিয়ে ক্রেতার সন্তুষ্টি ও প্রতিষ্ঠানের মুনাফা অর্জনের সামগ্রিক প্রক্রিয়াকে Marketing বলে।</p>
-        <p class="mt-2"><strong>Marketing-এর প্রধান কার্যাবলি:</strong></p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>Market Research:</strong> ক্রেতার পছন্দ ও বাজারের চাহিদা সম্পর্কে তথ্য সংগ্রহ।</li>
-          <li><strong>Product Planning ও Standardization:</strong> চাহিদা অনুযায়ী পণ্য ডিজাইন এবং মান নির্ধারণ।</li>
-          <li><strong>Pricing, Packaging ও Branding:</strong> উপযুক্ত দাম ঠিক করা, আকর্ষণীয় মোড়ক ও Brand নাম দেওয়া।</li>
-          <li><strong>Promotion ও Distribution:</strong> বিজ্ঞাপন দেওয়া এবং পরিবহন ও গুদামজাতকরণের মাধ্যমে পণ্য পৌঁছে দেওয়া।</li>
-        </ul>
-        <p class="mt-2"><strong>Marketing-এর গুরুত্ব:</strong> এটি জীবনযাত্রার মান বাড়ায়, নতুন কর্মসংস্থান তৈরি করে, পণ্যের চাহিদা বাড়িয়ে উৎপাদন সচল রাখে এবং অর্থনীতিকে শক্তিশালী করে।</p>
-        <p class="mt-2"><strong>Selling ও Marketing-এর পার্থক্য (উদাহরণসহ):</strong></p>
-        <div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>Selling (বিক্রয়)</th><th>Marketing (মার্কেটিং)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>মূল লক্ষ্য</strong></td><td>তৈরি পণ্য বিক্রি করে দ্রুত টাকা আয় করা।</td><td>ক্রেতার চাহিদা বুঝে পণ্য তৈরি ও সন্তুষ্টি অর্জন।</td></tr>
-            <tr><td><strong>সময়কাল</strong></td><td>স্বল্পমেয়াদি দৃষ্টিভঙ্গি।</td><td>দীর্ঘমেয়াদি সম্পর্ক ও ব্র্যান্ড আনুগত্য গঠন।</td></tr>
-            <tr><td><strong>উদাহরণ</strong></td><td>কোনো দোকানদারের জোর করে পুরোনো মডেলের ফোন বিক্রি করা।</td><td>Samsung-এর ক্রেতার চাহিদা বুঝে ভালো ক্যামেরার ফোন বানানো ও ওয়ারেন্টি সেবা দেওয়া।</td></tr>
-          </tbody>
-        </table></div>`
+        answer: `
+          <div class="space-y-2.5">
+            <div>
+              <h4 class="font-bold text-primary mb-1">সংজ্ঞা</h4>
+              <p>ক্রেতার অভাব ও চাহিদা চিহ্নিত করে মূল্যবান পণ্য বা সেবা সৃষ্টি, বিতরণ ও বিনিময়ের মাধ্যমে গ্রাহকসন্তুষ্টি ও মুনাফা অর্জনের প্রক্রিয়াকে মার্কেটিং বলে। (<strong>কটলার:</strong> “লাভজনকভাবে চাহিদা পূরণ করাই মার্কেটিং”।)</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">মার্কেটিংয়ের কার্যাবলি (৩ ভাগ)</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>বিনিময়মূলক:</strong> ১. ক্রয় ও ২. বিক্রয়।</li>
+                <li><strong>ভৌত সরবরাহমূলক:</strong> ৩. পরিবহন (স্থানগত উপযোগ) ও ৪. গুদামজাতকরণ (সময়গত উপযোগ)।</li>
+                <li><strong>সহায়ক কাজ:</strong> ৫. প্রমিতকরণ-পর্যায়িতকরণ, ৬. অর্থসংস্থান, ৭. ঝুঁকি গ্রহণ, ৮. বাজার তথ্য সংগ্রহ।</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">গুরুত্ব</h4>
+              <p>১. ক্রেতার চাহিদা পূরণ, ২. প্রতিষ্ঠানের মুনাফা বৃদ্ধি, ৩. উপযোগ সৃষ্টি, ৪. কর্মসংস্থান তৈরি, ৫. নতুন পণ্য উদ্ভাবন এবং ৬. জাতীয় অর্থনৈতিক উন্নয়ন।</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">বিক্রয় ও মার্কেটিংয়ের পার্থক্য</h4>
+              <table class="answer-table">
+                <thead><tr><th>বিষয়</th><th>বিক্রয়</th><th>মার্কেটিং</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>কেন্দ্রবিন্দু ও শুরু</strong></td><td>পণ্য; উৎপাদনের পরে শুরু।</td><td>ক্রেতা; উৎপাদনের আগে গবেষণা দিয়ে শুরু।</td></tr>
+                  <tr><td><strong>উদ্দেশ্য ও মেয়াদ</strong></td><td>বিক্রি বাড়ানো; স্বল্পমেয়াদি।</td><td>ক্রেতাসন্তুষ্টি; দীর্ঘমেয়াদি সম্পর্ক।</td></tr>
+                  <tr><td><strong>পরিধি ও কৌশল</strong></td><td>সংকীর্ণ; জোরালো প্রচার।</td><td>ব্যাপক; সমন্বিত 4P কৌশল।</td></tr>
+                </tbody>
+              </table>
+              <p><strong>উদাহরণ:</strong> আগে জুতা বানিয়ে জোর করে বিক্রি করা <strong>বিক্রয়</strong>; আর ক্রেতার চাহিদা জেনে হালকা স্পোর্টস জুতা বানিয়ে সঠিক দাম ও স্থানে পৌঁছে দেওয়া <strong>মার্কেটিং</strong>।</p>
+            </div>
+          </div>`
       },
       {
         id: 'B-2', section: 'B', num: '০২',
-        question: 'মার্কেটিংয়ের মূল ধারণা ও কৌশলগুলো ব্যাখ্যা করুন। SWOT বিশ্লেষণ কীভাবে একটি প্রতিষ্ঠানের মার্কেটিং পরিকল্পনা প্রণয়নে সহায়তা করে—উদাহরণসহ আলোচনা করুন।',
-        answer: `<p><strong>Marketing-এর ৫টি মূল ধারণা (Core Concepts):</strong> ১. Needs, Wants ও Demands; ২. Market Offerings (Product, Service); ৩. Customer Value ও Satisfaction; ৪. Exchange ও Relationships; এবং ৫. Markets।</p>
-        <p class="mt-1.5"><strong>প্রধান Marketing কৌশল:</strong> লক্ষ্যভিত্তিক বাজার বাছাই (STP: Segmentation, Targeting, Positioning) এবং ক্রেতা-কেন্দ্রিক 4P বা 7P Marketing Mix সাজানো।</p>
-        ${SVGS.swot}
-        <p><strong>Marketing পরিকল্পনায় SWOT Analysis-এর ভূমিকা (উদাহরণসহ):</strong></p>
-        <ul class="list-disc pl-5 space-y-1.5 mt-1">
-          <li><strong>Strengths (শক্তি) কাজে লাগানো:</strong> ধরুন, একটি দেশীয় জুতার কোম্পানির নিজস্ব দক্ষ কারিগর ও কম উৎপাদন খরচ আছে—এটি ব্যবহার করে তারা সাশ্রয়ী দামে ভালো জুতা আনতে পারে।</li>
-          <li><strong>Weaknesses (দুর্বলতা) দূর করা:</strong> তাদের অনলাইন বিক্রি না থাকলে দ্রুত ওয়েবসাইট ও ফেসবুক পেজ খুলে দুর্বলতা কাটাতে পারে।</li>
-          <li><strong>Opportunities (সুযোগ) গ্রহণ:</strong> ঈদ বা পহেলা বৈশাখে বাড়তি চাহিদার সুযোগ কাজে লাগিয়ে বিশেষ কালেকশন ও অফার চালু করা।</li>
-          <li><strong>Threats (হুমকি) মোকাবিলা:</strong> বিদেশি ব্র্যান্ডের প্রতিযোগিতা মোকাবিলায় ভালো ডিজাইন ও কাস্টমার সার্ভিস নিশ্চিত করা।</li>
-        </ul>`
+        question: 'মার্কেটিংয়ের মূল ধারণা ও কৌশলগুলো ব্যাখ্যা করুন। SWOT বিশ্লেষণ কীভাবে একটি প্রতিষ্ঠানের মার্কেটিং পরিকল্পনা প্রণয়নে সহায়তা করে — উদাহরণসহ আলোচনা করুন।',
+        answer: `
+          <div class="space-y-2.5">
+            <div>
+              <h4 class="font-bold text-primary mb-1">মূল ধারণা ও দর্শন</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>৫টি Core Concept:</strong> (১) অভাব-চাহিদা-প্রত্যাশা, (২) বাজার অফার, (৩) মূল্য ও সন্তুষ্টি, (৪) বিনিময় ও সম্পর্ক, (৫) বাজার।</li>
+                <li><strong>৫টি দর্শন:</strong> উৎপাদন ধারণা, পণ্য ধারণা, বিক্রয় ধারণা, মার্কেটিং ধারণা ও সামাজিক মার্কেটিং ধারণা।</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">মার্কেটিং কৌশল</h4>
+              <p>১. <strong>Segmentation</strong> (বাজার ভাগ করা), ২. <strong>Targeting</strong> (লক্ষ্য বাজার বাছাই), ৩. <strong>Positioning</strong> (ক্রেতার মনে আলাদা অবস্থান), ৪. <strong>Marketing Mix (4P)</strong>।</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">SWOT বিশ্লেষণ ও পরিকল্পনা (উদাহরণ: দেশীয় বেকারি)</h4>
+              <table class="answer-table">
+                <tbody>
+                  <tr>
+                    <td><strong>S (শক্তি):</strong> ভালো স্বাদ, পরিচিত নাম, কম খরচ।</td>
+                    <td><strong>W (দুর্বলতা):</strong> অনলাইন নেই, দুর্বল প্যাকেজিং।</td>
+                  </tr>
+                  <tr>
+                    <td><strong>O (সুযোগ):</strong> অনলাইন ডেলিভারি ও স্বাস্থ্যকর খাবারের চাহিদা।</td>
+                    <td><strong>T (হুমকি):</strong> বড় ব্র্যান্ডের প্রতিযোগিতা ও কাঁচামালের দাম বৃদ্ধি।</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p><strong>পরিকল্পনায় ভূমিকা:</strong> SWOT দিয়ে বাস্তব অবস্থা বুঝে (১) শক্তি দিয়ে সুযোগ নেওয়া (SO — ফুড অ্যাপে বিক্রি), (২) দুর্বলতা দূর করা (WO — প্যাকেজিং উন্নয়ন), (৩) সাশ্রয়ী দামে হুমকি মোকাবিলা (ST) এবং সঠিক বাজেট ও ঝুঁকি নিয়ন্ত্রণ করা যায়।</p>
+            </div>
+          </div>`
       },
       {
         id: 'B-3', section: 'B', num: '০৩',
         question: 'মার্কেটিং পরিবেশের সংজ্ঞা দিন। মাইক্রো ও ম্যাক্রো পরিবেশের উপাদানগুলো উদাহরণসহ আলোচনা করুন। আন্তর্জাতিক মার্কেটিংয়ে প্রবেশের পদ্ধতিগুলো বর্ণনা করুন।',
-        answer: `<p><strong>Marketing Environment:</strong> প্রতিষ্ঠানের ভেতরে ও বাইরে থাকা যেসব পক্ষ বা শক্তি ক্রেতাদের সাথে সফল সম্পর্ক গড়ে তোলার ক্ষমতাকে প্রভাবিত করে, তাদের সমষ্টিকে Marketing Environment বলে। এটি ২ প্রকার:</p>
-        <p class="mt-1.5"><strong>১. Micro Environment (নিয়ন্ত্রণযোগ্য বা কাছাকাছি শক্তি):</strong></p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>Company ও Suppliers:</strong> প্রতিষ্ঠানের নিজস্ব দল ও কাঁচামাল সরবরাহকারী (যেমন: গার্মেন্টসের কাপড় সরবরাহকারী)।</li>
-          <li><strong>Intermediaries, Customers, Competitors ও Publics:</strong> ডিলার/রিটেইলার, ক্রেতা, প্রতিযোগী (যেমন: Pepsi-র জন্য Coca-Cola) এবং মিডিয়া বা সাধারণ মানুষ।</li>
-        </ul>
-        <p class="mt-2"><strong>২. Macro Environment (বৃহত্তর অনিয়ন্ত্রণযোগ্য শক্তি):</strong></p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>Demographic ও Economic:</strong> জনসংখ্যার ধরন ও মানুষের আয়/মুদ্রাস্ফীতি।</li>
-          <li><strong>Natural ও Technological:</strong> পরিবেশ, কাঁচামালের প্রাপ্যতা এবং AI বা E-commerce প্রযুক্তি।</li>
-          <li><strong>Political ও Cultural:</strong> সরকারি কর নীতি, আইন এবং মানুষের ধর্মীয় ও সামাজিক উৎসব-সংস্কৃতি।</li>
-        </ul>
-        <p class="mt-2"><strong>আন্তর্জাতিক বাজারে প্রবেশের পদ্ধতি:</strong></p>
-        <ol class="list-decimal pl-5 space-y-1 mt-1">
-          <li><strong>Exporting:</strong> দেশে বানিয়ে বিদেশে রপ্তানি করা।</li>
-          <li><strong>Licensing / Franchising:</strong> বিদেশি প্রতিষ্ঠানকে ব্র্যান্ড ও ফর্মুলা ব্যবহারের অনুমতি দেওয়া।</li>
-          <li><strong>Joint Venture:</strong> বিদেশি অংশীদারের সাথে মিলে যৌথভাবে কোম্পানি খোলা।</li>
-          <li><strong>Direct Investment:</strong> বিদেশে নিজস্ব কারখানা বা শাখা স্থাপন করা।</li>
-        </ol>`
+        answer: `
+          <div class="space-y-2.5">
+            <div>
+              <h4 class="font-bold text-primary mb-1">মার্কেটিং পরিবেশ</h4>
+              <p>প্রতিষ্ঠানের ভেতরের ও বাইরের যেসব শক্তি গ্রাহক-সম্পর্ককে প্রভাবিত করে, তাদের সমষ্টিকে মার্কেটিং পরিবেশ বলে। এটি দুই প্রকার: মাইক্রো ও ম্যাক্রো।</p>
+              ${SVGS.env}
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">মাইক্রো ও ম্যাক্রো উপাদান</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>মাইক্রো (৬টি):</strong> প্রতিষ্ঠান নিজে, সরবরাহকারী (কাঁচামাল), মধ্যস্থ ব্যবসায়ী (পাইকার/খুচরা), গ্রাহক (ভোক্তা), প্রতিযোগী (গ্রামীণফোন বনাম রবি) ও জনগোষ্ঠী (গণমাধ্যম/সরকার)।</li>
+                <li><strong>ম্যাক্রো (৬টি):</strong> জনসংখ্যাতাত্ত্বিক (তরুণ ক্রেতা), অর্থনৈতিক (মূল্যস্ফীতি), প্রাকৃতিক (জলবায়ু), প্রযুক্তিগত (বিকাশ/মোবাইল ব্যাংকিং), রাজনৈতিক-আইনগত (শুল্ক) ও সামাজিক-সাংস্কৃতিক (ঈদ বাজার)।</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">আন্তর্জাতিক মার্কেটিংয়ে প্রবেশের পদ্ধতি</h4>
+              ${SVGS.intl}
+              <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>রপ্তানি:</strong> দেশে বানিয়ে বিদেশে বিক্রি (পোশাক রপ্তানি — কম ঝুঁকি)।</li>
+                <li><strong>লাইসেন্সিং ও ফ্র্যাঞ্চাইজিং:</strong> ফি-এর বিনিময়ে ব্র্যান্ড/পদ্ধতি ব্যবহারের অনুমতি (KFC)।</li>
+                <li><strong>চুক্তিভিত্তিক উৎপাদন:</strong> বিদেশি কারখানায় চুক্তিতে পণ্য তৈরি।</li>
+                <li><strong>যৌথ উদ্যোগ:</strong> বিদেশি প্রতিষ্ঠানের সঙ্গে পুঁজি ও মালিকানা ভাগাভাগি।</li>
+                <li><strong>প্রত্যক্ষ বিনিয়োগ:</strong> বিদেশে নিজস্ব কারখানা স্থাপন (ইউনিলিভার — সর্বোচ্চ ঝুঁকি ও নিয়ন্ত্রণ)।</li>
+              </ol>
+            </div>
+          </div>`
       },
       {
         id: 'B-4', section: 'B', num: '০৪',
         question: 'পণ্য ও সেবার সংজ্ঞা দিন। পণ্যের শ্রেণিবিভাগ এবং পণ্যের জীবনচক্রের বিভিন্ন ধাপ চিত্রসহ ব্যাখ্যা করুন। পণ্য ও সেবার মধ্যে পার্থক্য লিখুন।',
-        answer: `<p><strong>পণ্য (Product) ও সেবা (Service):</strong> ক্রেতার অভাব মেটানোর জন্য বাজারে দেওয়া দৃশ্যমান বা অদৃশ্যমান যা কিছু ভোগ করা যায় তা Product, আর অদৃশ্যমান কাজ বা সুবিধাকে Service বলে।</p>
-        <p class="mt-1.5"><strong>পণ্যের শ্রেণিবিভাগ:</strong> ১. <strong>ভোগ্যপণ্য (Consumer Products):</strong> Convenience (চাল, সাবান), Shopping (পোশাক, ফোন), Specialty (বিলাসবহুল গাড়ি), Unsought (জীবন বীমা)। ২. <strong>শিল্পপণ্য (Industrial Products):</strong> কাঁচামাল, যন্ত্রপাতি ও সরবরাহ সামগ্রী।</p>
-        ${SVGS.plc}
-        ${imgCard('https://www.twi-global.com/CachedImage.axd?ImageName=Product-Life-Cycle-Diagram.jpg&ImageWidth=800&ImageHeight=611&ImageVersionID=107543&ImageModified=20210621110712', 'Product Life Cycle Stages', 'TWI Global')}
-        <p><strong>Product Life Cycle-এর ৪টি ধাপ:</strong> ১. <strong>Introduction</strong> (নতুন পণ্য, বিক্রি কম, প্রচার বেশি), ২. <strong>Growth</strong> (বিক্রি ও লাভ দ্রুত বাড়ে), ৩. <strong>Maturity</strong> (বিক্রি সর্বোচ্চ হয়ে স্থির হয়, তীব্র প্রতিযোগিতা) এবং ৪. <strong>Decline</strong> (নতুন পণ্যের কারণে বিক্রি কমে যায়)।</p>
-        <div class="overflow-x-auto"><table class="answer-table">
-          <thead><tr><th>বিষয়</th><th>পণ্য (Product)</th><th>সেবা (Service)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>স্পর্শযোগ্যতা</strong></td><td>দৃশ্যমান ও স্পর্শ করা যায়।</td><td>অদৃশ্যমান, স্পর্শ করা যায় না।</td></tr>
-            <tr><td><strong>সংরক্ষণ</strong></td><td>ভবিষ্যতের জন্য গুদামে রাখা যায়।</td><td>সংরক্ষণ করা যায় না, সাথে সাথেই শেষ হয়।</td></tr>
-            <tr><td><strong>মানের স্থিরতা</strong></td><td>কারখানায় তৈরি পণ্যের মান একই থাকে।</td><td>সেবাদাতা ও সময়ের সাথে মান বদলাতে পারে।</td></tr>
-          </tbody>
-        </table></div>`
-      },
-      {
-        id: 'B-5', section: 'B', num: '০৫',
-        question: 'বিতরণ কাকে বলে? মার্কেটিংয়ে বিতরণের প্রয়োজনীয়তা আলোচনা করুন। বিভিন্ন ধরনের বিতরণ চ্যানেল চিত্রসহ ব্যাখ্যা করুন।',
-        answer: `<p><strong>বিতরণ (Distribution):</strong> উৎপাদকের কাছ থেকে পণ্য সংগ্রহ করে সঠিক সময়ে, সঠিক স্থানে ও নিরাপদ অবস্থায় চূড়ান্ত ক্রেতার কাছে পৌঁছে দেওয়ার প্রক্রিয়াকে Distribution বলে।</p>
-        <p class="mt-1.5"><strong>প্রয়োজনীয়তা:</strong> এটি স্থানগত ও সময়গত উপযোগ তৈরি করে, পণ্যকে ক্রেতার হাতের নাগালে সহজলভ্য করে, গুদামজাতকরণ ও পরিবহনের মাধ্যমে পণ্যের গুণমান রক্ষা করে এবং বিক্রয় বৃদ্ধি করে।</p>
-        ${SVGS.channels}
-        <p><strong>বিভিন্ন ধরনের Distribution Channel:</strong></p>
-        <ul class="list-disc pl-5 space-y-1.5 mt-1">
-          <li><strong>০-স্তর বা প্রত্যক্ষ চ্যানেল (Producer → Consumer):</strong> কোনো মধ্যস্থতাকারী থাকে না; যেমন কোম্পানির নিজস্ব ওয়েবসাইট বা শোরুম থেকে সরাসরি বিক্রি।</li>
-          <li><strong>১-স্তর চ্যানেল (Producer → Retailer → Consumer):</strong> বড় খুচরা বিক্রেতা বা সুপারশপের (যেমন স্বপ্ন, আগোরা) মাধ্যমে বিক্রি।</li>
-          <li><strong>২-স্তর চ্যানেল (Producer → Wholesaler → Retailer → Consumer):</strong> ভোগ্যপণ্যের (সাবান, বিস্কুট, তেল) ক্ষেত্রে সবচেয়ে জনপ্রিয় চ্যানেল।</li>
-          <li><strong>৩-স্তর চ্যানেল (Producer → Agent → Wholesaler → Retailer → Consumer):</strong> বড় বা আন্তর্জাতিক বাজারে এজেন্ট যুক্ত করে পণ্য ছড়িয়ে দেওয়া হয়।</li>
-        </ul>`
-      },
-      {
-        id: 'B-6', section: 'B', num: '০৬',
-        question: 'বাজার বিভক্তিকরণ, টার্গেটিং ও পজিশনিংয়ের ধারণা ব্যাখ্যা করুন। ভোক্তা বাজার বিভক্তিকরণের ভিত্তি এবং টার্গেটিংয়ের কৌশলগুলো আলোচনা করুন।',
-        answer: `<p><strong>STP মডেল:</strong> আধুনিক Marketing-এর মূল ভিত্তি হলো STP—</p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>Market Segmentation:</strong> পুরো বাজারকে ক্রেতাদের মিল অনুযায়ী ছোট ছোট দলে ভাগ করা।</li>
-          <li><strong>Targeting:</strong> ভাগ করা দলগুলোর মধ্য থেকে সবচেয়ে লাভজনক এক বা একাধিক দলকে বেছে নেওয়া।</li>
-          <li><strong>Positioning:</strong> বেছে নেওয়া ক্রেতাদের মনে নিজ পণ্যের একটি স্বতন্ত্র ও আকর্ষণীয় ছবি তৈরি করা।</li>
-        </ul>
-        <p class="mt-2"><strong>ভোক্তা বাজার বিভক্তিকরণের ৪টি ভিত্তি:</strong> ১. <strong>Geographic</strong> (এলাকা, শহর/গ্রাম, আবহাওয়া), ২. <strong>Demographic</strong> (বয়স, লিঙ্গ, আয়, পেশা), ৩. <strong>Psychographic</strong> (জীবনধারা, ব্যক্তিত্ব, সামাজিক শ্রেণি) এবং ৪. <strong>Behavioral</strong> (ব্যবহারের হার, ব্র্যান্ড আনুগত্য, বিশেষ উপলক্ষ)।</p>
-        <p class="mt-2"><strong>Targeting-এর ৪টি কৌশল:</strong> ১. <strong>Undifferentiated Marketing</strong> (সবার জন্য একই পণ্য), ২. <strong>Differentiated Marketing</strong> (ভিন্ন ভিন্ন দলের জন্য ভিন্ন পণ্য), ৩. <strong>Concentrated Marketing</strong> (একটি ছোট বিশেষ বাজারে মনোযোগ) এবং ৪. <strong>Micromarketing</strong> (ব্যক্তিগত বা স্থানীয় চাহিদা অনুযায়ী সেবা)।</p>`
-      },
-      {
-        id: 'B-7', section: 'B', num: '০৭',
-        question: 'প্রমোশন ও মূল্য নির্ধারণের সংজ্ঞা দিন। প্রমোশন মিক্সের উপাদানগুলো আলোচনা করুন। নতুন পণ্যের মূল্য নির্ধারণ এবং প্রতিযোগীদের সঙ্গে সামঞ্জস্য রেখে মূল্য সমন্বয়ের কৌশল ব্যাখ্যা করুন।',
-        answer: `<p><strong>Promotion ও Price:</strong> ক্রেতাকে পণ্যের তথ্য জানিয়ে কেনার জন্য উদ্বুদ্ধ করাই Promotion, আর পণ্যের বিনিময়ে ক্রেতার দেওয়া অর্থই Price।</p>
-        <p class="mt-1.5"><strong>Promotion Mix-এর ৫টি উপাদান:</strong> ১. <strong>Advertising</strong> (টিভি/অনলাইন বিজ্ঞাপন), ২. <strong>Sales Promotion</strong> (ছাড়, কুপন, উপহার), ৩. <strong>Personal Selling</strong> (বিক্রয়কর্মীর মাধ্যমে সরাসরি বিক্রি), ৪. <strong>Public Relations</strong> (প্রেস রিলিজ ও সুনাম রক্ষা) এবং ৫. <strong>Direct Marketing</strong> (SMS, Email বা টেলিফোনে সরাসরি প্রচার)।</p>
-        <p class="mt-2"><strong>নতুন পণ্যের Price নির্ধারণের কৌশল:</strong></p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>Market-Skimming Pricing:</strong> শুরুতে উচ্চ মূল্য ধরে প্রিমিয়াম ক্রেতাদের থেকে বেশি লাভ তুলে নেওয়া, পরে দাম কমানো।</li>
-          <li><strong>Market-Penetration Pricing:</strong> শুরুতে কম দাম রেখে দ্রুত বিশাল বাজার দখল করা।</li>
-        </ul>
-        <p class="mt-2"><strong>প্রতিযোগীদের সাথে সামঞ্জস্য রেখে মূল্য সমন্বয়ের কৌশল:</strong> প্রতিযোগীরা দাম কমালে Discount বা Cashback দেওয়া, পণ্যের সাথে ফ্রি গিফট বা বান্ডিল অফার (Product Bundling) দেওয়া, কিস্তিতে কেনার সুবিধা (EMI) চালু করা অথবা মান বাড়িয়ে উচ্চ মূল্য বজায় রাখা।</p>`
-      },
-      {
-        id: 'B-8', section: 'B', num: '০৮',
-        question: 'ব্র্যান্ডিং কী? একটি সফল ব্র্যান্ড তৈরির প্রয়োজনীয়তা, ব্র্যান্ডের উপাদান এবং ব্র্যান্ড তৈরির ধাপগুলো বিস্তারিত আলোচনা করুন।',
-        answer: `<p><strong>Branding:</strong> কোনো পণ্যকে প্রতিযোগীদের থেকে আলাদা ও স্মরণীয় করে তুলতে স্বতন্ত্র নাম, Logo, ডিজাইন ও প্রতিশ্রুতি তৈরির প্রক্রিয়াকে Branding বলে।</p>
-        <p class="mt-1.5"><strong>সফল Brand তৈরির প্রয়োজনীয়তা:</strong> পণ্যের সহজ পরিচিতি দেয়, ক্রেতাদের আস্থা ও আনুগত্য (Brand Loyalty) বাড়ায়, নকল পণ্য থেকে সুরক্ষা দেয় এবং বাজারে বেশি দাম পাওয়ার সুযোগ তৈরি করে।</p>
-        <p class="mt-1.5"><strong>Brand-এর প্রধান উপাদান:</strong> Brand Name, Brand Mark (Logo), Slogan/Tagline, Brand Colour ও Packaging এবং Trademark।</p>
-        <p class="mt-1.5"><strong>সফল Brand তৈরির ধাপসমূহ:</strong></p>
-        <ol class="list-decimal pl-5 space-y-1 mt-1">
-          <li><strong>Target Audience ও বাজার গবেষণা:</strong> ক্রেতারা কী চায় ও কারা ক্রেতা তা নির্ধারণ করা।</li>
-          <li><strong>Brand Positioning ঠিক করা:</strong> পণ্যটি কোন বিশেষ গুণের জন্য পরিচিত হবে তা ঠিক করা।</li>
-          <li><strong>Brand Identity তৈরি:</strong> সহজ ও আকর্ষণীয় নাম, Logo, রঙ এবং Slogan নির্বাচন করা।</li>
-          <li><strong>ধারাবাহিক Promotion ও অভিজ্ঞতা:</strong> বিজ্ঞাপন ও মানসম্মত সেবার মাধ্যমে ক্রেতাদের মনে Brand-টি স্থায়ী করা।</li>
-        </ol>`
-      },
-      {
-        id: 'B-9', section: 'B', num: '০৯',
-        question: 'ভোক্তার আচরণ কী? ভোক্তার ক্রয় সিদ্ধান্ত গ্রহণ প্রক্রিয়ার ধাপগুলো উদাহরণসহ আলোচনা করুন। মার্কেটিং পরিকল্পনায় ভোক্তার আচরণ অধ্যয়নের গুরুত্ব ব্যাখ্যা করুন।',
-        answer: `<p><strong>Consumer Behaviour:</strong> চূড়ান্ত ভোক্তারা ব্যক্তিগত বা পারিবারিক ব্যবহারের জন্য পণ্য বাছাই, ক্রয় ও ব্যবহারের সময় যে আচরণ করে, তাকে Consumer Behaviour বলে।</p>
-        <p class="mt-1.5"><strong>ক্রয় সিদ্ধান্ত গ্রহণ প্রক্রিয়ার ৫টি ধাপ (উদাহরণ: একটি Smartphone কেনা):</strong></p>
-        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
-          <li><strong>Need Recognition (প্রয়োজন অনুভব):</strong> পুরোনো ফোন নষ্ট হওয়ায় বা অনলাইন ক্লাসের জন্য ক্রেতা নতুন ফোনের প্রয়োজন অনুভব করে।</li>
-          <li><strong>Information Search (তথ্য অনুসন্ধান):</strong> YouTube রিভিউ দেখে, দোকানে গিয়ে ও বন্ধুদের জিজ্ঞাসা করে বিভিন্ন ফোনের তথ্য সংগ্রহ করে।</li>
-          <li><strong>Evaluation of Alternatives (বিকল্প মূল্যায়ন):</strong> বাজেট, ক্যামেরা ও ব্যাটারি অনুযায়ী ২–৩টি ব্র্যান্ডের (যেমন Samsung, Xiaomi, Realme) মধ্যে তুলনা করে।</li>
-          <li><strong>Purchase Decision (ক্রয় সিদ্ধান্ত):</strong> সব দিক বিবেচনা করে সেরা ফোনটি দোকান বা অনলাইন থেকে কিনে ফেলে।</li>
-          <li><strong>Post-purchase Behaviour (ক্রয়-পরবর্তী আচরণ):</strong> ব্যবহার করে ভালো লাগলে সন্তুষ্ট হয় ও অন্যকে সুপারিশ করে; খারাপ লাগলে অসন্তুষ্ট হয়।</li>
-        </ol>
-        <p class="mt-2"><strong>গুরুত্ব:</strong> ভোক্তার আচরণ বুঝলে সঠিক পণ্য তৈরি, উপযুক্ত দাম ও বিজ্ঞাপনের ভাষা ঠিক করা যায়, যা বিক্রয় ও ক্রেতা সন্তুষ্টি বহুগুণে বাড়িয়ে দেয়।</p>`
-      },
-      {
-        id: 'B-10', section: 'B', num: '১০',
-        question: 'মার্কেটিং নৈতিকতা ও করপোরেট সামাজিক দায়বদ্ধতা (CSR) কী? অনলাইন ও সামাজিক যোগাযোগমাধ্যমে নৈতিক মার্কেটিংয়ের নীতিমালা আলোচনা করুন। গ্রিন মার্কেটিংয়ের গুরুত্ব ও অনৈতিক মার্কেটিংয়ের পরিণতি ব্যাখ্যা করুন।',
-        answer: `<p><strong>Marketing Ethics ও CSR:</strong> সততা ও নৈতিক নিয়ম মেনে বাজারজাতকরণ করাকে Marketing Ethics বলে, আর মুনাফার পাশাপাশি সমাজ ও পরিবেশের কল্যাণে কাজ করাকে CSR (Corporate Social Responsibility) বলে।</p>
-        <p class="mt-1.5"><strong>অনলাইন ও Social Media-তে নৈতিক Marketing-এর নীতিমালা:</strong></p>
-        <ul class="list-disc pl-5 space-y-1 mt-1">
-          <li><strong>সততা ও স্বচ্ছতা:</strong> ভুয়া রিভিউ বা বিভ্রান্তিকর অফার না দিয়ে পণ্যের আসল ছবি, দাম ও শর্ত স্পষ্ট বলা।</li>
-          <li><strong>Data Privacy:</strong> ক্রেতাদের ব্যক্তিগত তথ্য (ফোন নম্বর, ঠিকানা) অনুমতি ছাড়া অন্য কোথাও শেয়ার না করা।</li>
-          <li><strong>মেধাস্বত্ব ও সম্মান:</strong> অন্যের কনটেন্ট চুরি না করা এবং সমাজের মূল্যবোধে আঘাত করে এমন বিজ্ঞাপন না দেওয়া।</li>
-        </ul>
-        <p class="mt-2"><strong>Green Marketing-এর গুরুত্ব:</strong> পরিবেশবান্ধব ও রিসাইকেলযোগ্য পণ্য ব্যবহারের ফলে পরিবেশ দূষণ কমে, প্রাকৃতিক সম্পদ বাঁচে এবং পরিবেশ-সচেতন ক্রেতাদের কাছে কোম্পানির সুনাম ও বিক্রয় বৃদ্ধি পায়।</p>
-        <p class="mt-2"><strong>অনৈতিক Marketing-এর পরিণতি:</strong> ক্রেতাদের বিশ্বাস নষ্ট হয়, আইনি শাস্তি ও জরিমানা হতে পারে, Social Media-তে বয়কটের মুখে পড়তে হয় এবং দীর্ঘমেয়াদে প্রতিষ্ঠানটি বাজার থেকে হারিয়ে যায়।</p>`
+        answer: `
+          <div class="space-y-2.5">
+            <div>
+              <h4 class="font-bold text-primary mb-1">সংজ্ঞা ও শ্রেণিবিভাগ</h4>
+              <p><strong>পণ্য:</strong> চাহিদা পূরণে বাজারে উপস্থাপিত দৃশ্যমান বা অদৃশ্যমান বস্তু (সাবান, ফোন)। <strong>সেবা:</strong> অস্পৃশ্য কাজ বা সুবিধা যাতে মালিকানা হস্তান্তর হয় না (ব্যাংকিং, চিকিৎসা)।</p>
+              <ul class="list-disc pl-5 space-y-1 mt-1">
+                <li><strong>ভোগ্যপণ্য (৪ প্রকার):</strong> সুবিধাজনক (লবণ), শপিং (পোশাক), বিশেষ (দামি ঘড়ি) ও অপ্রত্যাশিত (জীবনবিমা)।</li>
+                <li><strong>শিল্পপণ্য (৩ প্রকার):</strong> উপকরণ ও যন্ত্রাংশ (তুলা), মূলধনী দ্রব্য (মেশিন) এবং সরবরাহ ও সেবা (মেরামত)।</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">পণ্যের জীবনচক্র (PLC)</h4>
+              ${SVGS.plc}
+              <table class="answer-table">
+                <thead><tr><th>ধাপ</th><th>বিক্রয় ও মুনাফা</th><th>কৌশল</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>১. প্রবর্তন</strong></td><td>বিক্রি কম, খরচ বেশি (লোকসান)।</td><td>পরিচিতি ও প্রচার।</td></tr>
+                  <tr><td><strong>২. বৃদ্ধি</strong></td><td>বিক্রি ও মুনাফা দ্রুত বাড়ে।</td><td>মান উন্নয়ন ও বিতরণ বৃদ্ধি।</td></tr>
+                  <tr><td><strong>৩. পরিপক্বতা</strong></td><td>বিক্রি সর্বোচ্চ, তীব্র প্রতিযোগিতা।</td><td>দাম কমানো ও নতুন বাজার খোঁজা।</td></tr>
+                  <tr><td><strong>৪. পতন</strong></td><td>বিক্রি ও মুনাফা কমে।</td><td>খরচ কমানো বা প্রত্যাহার (যেমন বাটন ফোন)।</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h4 class="font-bold text-primary mb-1">পণ্য ও সেবার পার্থক্য</h4>
+              <p><strong>পণ্য:</strong> স্পৃশ্য (Tangible), আগে উৎপাদন পরে ভোগ, মান একই থাকে, মজুত করা যায়, মালিকানা পাওয়া যায় ও ফেরতযোগ্য। <strong>সেবা:</strong> অস্পৃশ্য (Intangible), উৎপাদন ও ভোগ একসাথে, মান বদলায়, মজুত বা ফেরতযোগ্য নয় এবং মালিকানা হস্তান্তর হয় না।</p>
+            </div>
+          </div>`
       }
     ];
     };
@@ -5775,14 +5507,14 @@ SELECT name FROM eee_students;</pre>`
         id: 'marketing',
         name: 'Principles of Marketing',
         icon: 'trending-up',
-        subtitle: 'বিষয় কোড: ২৫৮৫১ • ৬০টি প্রশ্ন',
-        summary: 'অতি সংক্ষিপ্ত (২৫), সংক্ষিপ্ত (২৫) ও রচনামূলক (১০) • মোট ৬০টি প্রশ্নের সহজ বাংলা ও English Technical Terms-সহ উত্তর',
+        subtitle: 'বিষয় কোড: ২৫৮৫১ • ৩৯টি প্রশ্ন',
+        summary: 'অতি সংক্ষিপ্ত (২২), সংক্ষিপ্ত (১৩) ও রচনামূলক (৪) • মোট ৩৯টি প্রশ্নের শিক্ষকের নির্ধারিত উত্তর ও চিত্র',
         searchPlaceholder: 'প্রশ্ন খুঁজুন (যেমন: SWOT, 7P, Branding, CSR, Segmentation)...',
         tabs: [
-          { id: 'all', label: 'সব প্রশ্ন (৬০)' },
-          { id: 'VS', label: 'অতি সংক্ষিপ্ত (২৫)' },
-          { id: 'S', label: 'সংক্ষিপ্ত (২৫)' },
-          { id: 'B', label: 'রচনামূলক (১০)' }
+          { id: 'all', label: 'সব প্রশ্ন (৩৯)' },
+          { id: 'VS', label: 'অতি সংক্ষিপ্ত (২২)' },
+          { id: 'S', label: 'সংক্ষিপ্ত (১৩)' },
+          { id: 'B', label: 'রচনামূলক (৪)' }
         ],
         tabColsClass: 'grid-cols-2 sm:grid-cols-4',
         filters: [
