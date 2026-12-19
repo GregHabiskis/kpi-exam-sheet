@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Study Hub — All 5 Subjects</title>
+  <title>Study Hub — All 7 Subjects</title>
   <style>
     *, ::before, ::after {
       box-sizing: border-box;
@@ -383,7 +383,7 @@
         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <i data-lucide="book-open" class="h-4 w-4"></i>
         </div>
-        <span class="text-sm font-bold truncate">Subjects (৫টি বিষয়)</span>
+        <span class="text-sm font-bold truncate">Subjects (৭টি বিষয়)</span>
       </div>
       <button id="closeSidebarBtn" type="button" aria-label="Sidebar বন্ধ করুন" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background hover:bg-accent text-foreground transition-colors">
         <i data-lucide="x" class="h-4 w-4"></i>
@@ -522,6 +522,8 @@
       'database': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
       'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
       'cctv': '<path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/>',
+      'briefcase': '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+      'wifi': '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
       'network': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>'
     };
 
@@ -5721,6 +5723,1358 @@ SELECT name FROM eee_students;</pre>`
     ];
     };
 
+
+    const buildIotQuestions = () => {
+      const SVGS = {
+        iotLayers: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: 4-Layer IoT Architecture</p>
+            <svg viewBox="0 0 560 190" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="12" width="500" height="36" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="280" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">4. Application Layer (Smart Home, Smart Farming, Dashboard, Mobile App)</text>
+              <rect x="30" y="56" width="500" height="36" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="280" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3. Processing / Middleware Layer (Cloud, Edge Computing, AI, Database)</text>
+              <rect x="30" y="100" width="500" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="280" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">2. Network / Transport Layer (Wi-Fi, Bluetooth, Zigbee, 5G, MQTT, CoAP)</text>
+              <rect x="30" y="144" width="500" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="280" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1. Perception / Sensing Layer (Sensors, Actuators, RFID, Camera, Node)</text>
+            </svg>
+          </div>`,
+        iotFlow: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: IoT Working Process</p>
+            <svg viewBox="0 0 560 110" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="iotArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+                </marker>
+              </defs>
+              <rect x="8" y="24" width="115" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+              <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">1. Data Collect</text>
+              <text x="65" y="66" text-anchor="middle" font-size="10" fill="#166534">Sensors / Devices</text>
+              <line x1="123" y1="54" x2="147" y2="54" stroke="#475569" stroke-width="2" marker-end="url(#iotArr)"/>
+              <rect x="149" y="24" width="115" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="206" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">2. Connectivity</text>
+              <text x="206" y="66" text-anchor="middle" font-size="10" fill="#92400e">Wi-Fi / 5G / MQTT</text>
+              <line x1="264" y1="54" x2="288" y2="54" stroke="#475569" stroke-width="2" marker-end="url(#iotArr)"/>
+              <rect x="290" y="24" width="118" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+              <text x="349" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">3. Processing</text>
+              <text x="349" y="66" text-anchor="middle" font-size="10" fill="#1e40af">Edge / Cloud / AI</text>
+              <line x1="408" y1="54" x2="432" y2="54" stroke="#475569" stroke-width="2" marker-end="url(#iotArr)"/>
+              <rect x="434" y="24" width="118" height="60" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="493" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">4. Action &amp; UI</text>
+              <text x="493" y="66" text-anchor="middle" font-size="10" fill="#5b21b6">Actuator / Alert</text>
+            </svg>
+          </div>`,
+        rpiGpio: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3 overflow-x-auto">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Raspberry Pi 40-Pin GPIO Header (Key Pins)</p>
+            <svg viewBox="0 0 540 165" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="180" y="15" width="180" height="135" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <text x="270" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">40-Pin Header (3.3V Logic)</text>
+              <g font-size="10" fill="#e2e8f0">
+                <text x="195" y="60">Pin 1: 3.3V</text><text x="345" y="60" text-anchor="end">Pin 2: 5V</text>
+                <text x="195" y="78">Pin 3: GPIO2 (SDA)</text><text x="345" y="78" text-anchor="end">Pin 4: 5V</text>
+                <text x="195" y="96">Pin 5: GPIO3 (SCL)</text><text x="345" y="96" text-anchor="end">Pin 6: GND</text>
+                <text x="195" y="114">Pin 19: MOSI (SPI)</text><text x="345" y="114" text-anchor="end">Pin 8: TXD (UART)</text>
+                <text x="195" y="132">Pin 23: SCLK (SPI)</text><text x="345" y="132" text-anchor="end">Pin 10: RXD (UART)</text>
+              </g>
+              <rect x="15" y="32" width="145" height="98" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+              <text x="87" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Pin Summary</text>
+              <text x="87" y="72" text-anchor="middle" font-size="10" fill="#166534">26 Programmable GPIO</text>
+              <text x="87" y="88" text-anchor="middle" font-size="10" fill="#166534">2× 5V, 2× 3.3V, 8× GND</text>
+              <text x="87" y="104" text-anchor="middle" font-size="10" fill="#166534">2× ID EEPROM (0, 1)</text>
+              <rect x="380" y="32" width="145" height="98" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+              <text x="452" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Safety Rule</text>
+              <text x="452" y="74" text-anchor="middle" font-size="10" fill="#991b1b">Max 3.3V Input!</text>
+              <text x="452" y="90" text-anchor="middle" font-size="10" fill="#991b1b">Not 5V Tolerant</text>
+              <text x="452" y="106" text-anchor="middle" font-size="10" fill="#991b1b">Use Level Shifter</text>
+            </svg>
+          </div>`,
+        arduinoArch: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Arduino Uno Architecture (ATmega328P)</p>
+            <svg viewBox="0 0 540 165" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="180" y="30" width="180" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="270" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">ATmega328P MCU</text>
+              <text x="270" y="78" text-anchor="middle" font-size="10" fill="#1e40af">16 MHz Clock • 8-bit CPU</text>
+              <text x="270" y="95" text-anchor="middle" font-size="10" fill="#1e40af">32 KB Flash • 2 KB SRAM</text>
+              <text x="270" y="112" text-anchor="middle" font-size="10" fill="#1e40af">1 KB EEPROM</text>
+              <rect x="15" y="25" width="135" height="45" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="82" y="51" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">USB / UART Bridge</text>
+              <line x1="150" y1="48" x2="180" y2="58" stroke="#475569" stroke-width="1.6"/>
+              <rect x="15" y="90" width="135" height="45" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="82" y="116" text-anchor="middle" font-size="10" font-weight="600" fill="#7f1d1d">Power Regulator (5V/3.3V)</text>
+              <line x1="150" y1="112" x2="180" y2="105" stroke="#475569" stroke-width="1.6"/>
+              <rect x="390" y="25" width="135" height="45" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="457" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">14 Digital I/O Pins</text>
+              <text x="457" y="60" text-anchor="middle" font-size="9" fill="#166534">(D0–D13, 6 PWM)</text>
+              <line x1="360" y1="58" x2="390" y2="48" stroke="#475569" stroke-width="1.6"/>
+              <rect x="390" y="90" width="135" height="45" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="457" y="110" text-anchor="middle" font-size="10" font-weight="600" fill="#4c1d95">6 Analog Input Pins</text>
+              <text x="457" y="125" text-anchor="middle" font-size="9" fill="#5b21b6">(A0–A5, 10-bit ADC)</text>
+              <line x1="360" y1="105" x2="390" y2="112" stroke="#475569" stroke-width="1.6"/>
+            </svg>
+          </div>`,
+        rpiArch: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Raspberry Pi Architecture (Single-Board Computer)</p>
+            <svg viewBox="0 0 540 175" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="175" y="40" width="190" height="86" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="270" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Broadcom SoC</text>
+              <text x="270" y="86" text-anchor="middle" font-size="10" fill="#1e40af">ARM CPU + GPU + RAM</text>
+              <text x="270" y="104" text-anchor="middle" font-size="10" fill="#1e40af">Runs Linux OS (Raspberry Pi OS)</text>
+              <rect x="15" y="20" width="130" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+              <text x="80" y="44" text-anchor="middle" font-size="10" font-weight="600" fill="#78350f">microSD / OS Storage</text>
+              <line x1="145" y1="40" x2="175" y2="58" stroke="#475569" stroke-width="1.5"/>
+              <rect x="15" y="72" width="130" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+              <text x="80" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#7f1d1d">USB-C Power (5V)</text>
+              <line x1="145" y1="92" x2="175" y2="90" stroke="#475569" stroke-width="1.5"/>
+              <rect x="15" y="124" width="130" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+              <text x="80" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">CSI Camera / DSI Display</text>
+              <line x1="145" y1="142" x2="175" y2="112" stroke="#475569" stroke-width="1.5"/>
+              <rect x="395" y="20" width="130" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+              <text x="460" y="44" text-anchor="middle" font-size="10" font-weight="600" fill="#4c1d95">Wi-Fi / BT / Ethernet</text>
+              <line x1="365" y1="58" x2="395" y2="40" stroke="#475569" stroke-width="1.5"/>
+              <rect x="395" y="72" width="130" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+              <text x="460" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#14532d">40-Pin GPIO Header</text>
+              <line x1="365" y1="90" x2="395" y2="92" stroke="#475569" stroke-width="1.5"/>
+              <rect x="395" y="124" width="130" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+              <text x="460" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">HDMI + USB Ports</text>
+              <line x1="365" y1="112" x2="395" y2="142" stroke="#475569" stroke-width="1.5"/>
+            </svg>
+          </div>`,
+        dataCollect: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Sensor-Based Data Collection Pipeline</p>
+            <svg viewBox="0 0 560 105" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="dcArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+                </marker>
+              </defs>
+              <rect x="8" y="22" width="95" height="58" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="55" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Physical World</text>
+              <text x="55" y="64" text-anchor="middle" font-size="9" fill="#166534">Temp, Light, Gas</text>
+              <line x1="103" y1="51" x2="120" y2="51" stroke="#475569" stroke-width="1.8" marker-end="url(#dcArr)"/>
+              <rect x="122" y="22" width="95" height="58" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="169" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Sensor</text>
+              <text x="169" y="64" text-anchor="middle" font-size="9" fill="#92400e">Analog Signal</text>
+              <line x1="217" y1="51" x2="234" y2="51" stroke="#475569" stroke-width="1.8" marker-end="url(#dcArr)"/>
+              <rect x="236" y="22" width="95" height="58" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="283" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Condition + ADC</text>
+              <text x="283" y="64" text-anchor="middle" font-size="9" fill="#991b1b">Filter &amp; Digitalize</text>
+              <line x1="331" y1="51" x2="348" y2="51" stroke="#475569" stroke-width="1.8" marker-end="url(#dcArr)"/>
+              <rect x="350" y="22" width="95" height="58" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="397" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">MCU / Gateway</text>
+              <text x="397" y="64" text-anchor="middle" font-size="9" fill="#1e40af">Arduino / RPi</text>
+              <line x1="445" y1="51" x2="462" y2="51" stroke="#475569" stroke-width="1.8" marker-end="url(#dcArr)"/>
+              <rect x="464" y="22" width="88" height="58" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="508" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">Cloud DB</text>
+              <text x="508" y="64" text-anchor="middle" font-size="9" fill="#5b21b6">Store &amp; Analyze</text>
+            </svg>
+          </div>`
+      };
+      return [
+      // ==================== অতি সংক্ষিপ্ত প্রশ্ন (VS: 32) ====================
+      {
+        id: 'VS-1', type: 'VS', num: '০১',
+        question: 'IoT বলতে কী বুঝায়?',
+        answer: oneLiner('IoT (Internet of Things) হলো এমন একটি Network যেখানে physical Devices, Sensors ও machines Internet-এর মাধ্যমে connected থেকে automatically Data exchange করে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>প্রতিটি Device-এ Sensor, Software এবং Connectivity module যুক্ত থাকে।</li>
+          <li>মানুষের সরাসরি হস্তক্ষেপ ছাড়াই remote monitoring ও auto control সম্ভব হয়।</li>
+          <li>Example: Smart Home, Smart Watch, Smart Agriculture ও Connected Car।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-2', type: 'VS', num: '০২',
+        question: 'Sensor কী?',
+        answer: oneLiner('Sensor হলো এমন একটি electronic Device যা পরিবেশের physical পরিবর্তন (যেমন তাপ, আলো, চাপ, আর্দ্রতা) detect করে electrical বা Digital Signal-এ রূপান্তর করে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি IoT System-এর প্রধান Input component হিসেবে কাজ করে।</li>
+          <li>সংগৃহীত Data Microcontroller বা Cloud-এ পাঠিয়ে সিদ্ধান্ত নিতে সাহায্য করে।</li>
+          <li>Example: Temperature Sensor (DHT11), Gas Sensor (MQ-2), Ultrasonic Sensor।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-3', type: 'VS', num: '০৩',
+        question: 'Cloud Computing কী?',
+        answer: oneLiner('Internet-এর মাধ্যমে remote Server থেকে চাহিদা অনুযায়ী Storage, Database, Software ও Computing Power ব্যবহারের প্রযুক্তিকে Cloud Computing বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>নিজের Computer-এ বড় Server বা Storage কিনতে হয় না (pay-as-you-go মডেল)।</li>
+          <li>IoT Device থেকে আসা বিপুল Data সংরক্ষণ ও AI analysis-এ এটি ব্যবহৃত হয়।</li>
+          <li>Example: AWS IoT, Google Cloud, Microsoft Azure ও Blynk Cloud।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-4', type: 'VS', num: '০৪',
+        question: 'Cloud Computing-এর মূল components লেখ।',
+        answer: oneLiner('Cloud Computing-এর মূল components হলো: Client Device, Internet/Network, Data Center (Servers), Storage এবং Cloud Software/Services।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Front-end (Client):</strong> Browser, Mobile App বা IoT Gateway যা সেবা ব্যবহার করে।</li>
+          <li><strong>Back-end:</strong> Physical Servers, Virtual Machines (VM), Storage ও Database।</li>
+          <li><strong>Middleware ও Security:</strong> API, Virtualization, Authentication ও Encryption।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-5', type: 'VS', num: '০৫',
+        question: 'CoAP কী?',
+        answer: oneLiner('CoAP (Constrained Application Protocol) হলো কম Power ও কম Memory-যুক্ত IoT Device-এর জন্য তৈরি একটি lightweight Web Transfer Protocol।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি UDP Protocol-এর ওপর চলে এবং RESTful HTTP-এর মতো (GET, POST, PUT, DELETE) কাজ করে।</li>
+          <li>Header খুব ছোট হওয়ায় Bandwidth ও Battery সাশ্রয় হয়।</li>
+          <li>Smart Lighting, Sensor Node এবং Machine-to-Machine (M2M) যোগাযোগে ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-6', type: 'VS', num: '০৬',
+        question: 'MQTT কী?',
+        answer: oneLiner('MQTT (Message Queuing Telemetry Transport) হলো Publish-Subscribe model-ভিত্তিক একটি অত্যন্ত lightweight IoT messaging Protocol।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি TCP/IP-এর ওপর চলে এবং একটি central Broker-এর মাধ্যমে Data exchange করে।</li>
+          <li>দুর্বল Network ও কম Bandwidth-এও reliable Data delivery নিশ্চিত করে।</li>
+          <li>QoS (Quality of Service) এর ৩টি স্তর (0, 1, 2) support করে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-7', type: 'VS', num: '০৭',
+        question: '৫টি IoT Sensor-এর নাম লেখ।',
+        answer: oneLiner('জনপ্রিয় ৫টি IoT Sensor হলো: Temperature Sensor, Humidity Sensor, Motion (PIR) Sensor, Ultrasonic Sensor এবং Gas Sensor।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>DHT11 / DHT22:</strong> তাপমাত্রা ও আর্দ্রতা (Temperature &amp; Humidity) মাপে।</li>
+          <li><strong>PIR Sensor ও Ultrasonic (HC-SR04):</strong> মানুষের চলাচল (Motion) ও দূরত্ব (Distance) মাপে।</li>
+          <li><strong>MQ-2 Gas Sensor ও LDR:</strong> ধোঁয়া/গ্যাস শনাক্তকরণ ও আলোর তীব্রতা মাপে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-8', type: 'VS', num: '০৮',
+        question: 'Wearable Device কাকে বলে?',
+        answer: oneLiner('শরীরে পরিধান করে ব্যবহারযোগ্য Sensor ও Connectivity-যুক্ত Smart Electronic Device-কে Wearable Device বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি বাস্তব সময়ে Heart Rate, Steps, Sleep বা Blood Oxygen (SpO₂) monitor করে।</li>
+          <li>Bluetooth বা Wi-Fi দিয়ে Smartphone-এর সাথে connected থেকে Data sync করে।</li>
+          <li>Example: Smart Watch, Fitness Band, Smart Glasses ও Hearing Aid।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-9', type: 'VS', num: '০৯',
+        question: 'Raspberry Pi কী?',
+        answer: oneLiner('Raspberry Pi হলো Credit Card আকারের একটি সাশ্রয়ী Single-Board Computer (SBC), যা Linux OS চালিয়ে IoT, Robotics ও Programming শেখায়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে ARM CPU, RAM, USB, HDMI, Wi-Fi, Bluetooth এবং 40-pin GPIO Header থাকে।</li>
+          <li>Python বা C++ ব্যবহার করে Sensor ও Actuator নিয়ন্ত্রণ করা যায়।</li>
+          <li>এটি IoT Gateway ও Edge Computing Node হিসেবে বহুল ব্যবহৃত।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-10', type: 'VS', num: '১০',
+        question: 'Microcontroller কী?',
+        answer: oneLiner('একটি single IC chip-এ CPU, RAM, Flash/ROM Memory, Timer এবং I/O Port একসাথে যুক্ত থাকলে তাকে Microcontroller বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি নির্দিষ্ট Embedded বা IoT কাজ automatically control করার জন্য তৈরি।</li>
+          <li>দাম কম, আকার ছোট এবং Battery-তে দীর্ঘদিন চলে (low power)।</li>
+          <li>Example: ATmega328P, PIC16F877A, ESP32 ও ESP8266।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-11', type: 'VS', num: '১১',
+        question: 'Arduino কী?',
+        answer: oneLiner('Arduino হলো একটি Open-source Electronics Prototyping Platform, যা সহজ Hardware board ও Arduino IDE Software নিয়ে গঠিত।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি C/C++-ভিত্তিক সহজ code দিয়ে Sensor পড়া ও Motor/LED control করতে দেয়।</li>
+          <li>USB Cable দিয়েই PC থেকে code upload করা যায়।</li>
+          <li>জনপ্রিয় board: Arduino Uno, Nano, Mega এবং Leonardo।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-12', type: 'VS', num: '১২',
+        question: 'Raspberry Pi-তে কয়টি Pin রয়েছে?',
+        answer: oneLiner('আধুনিক Raspberry Pi model-গুলোতে (B+, 2, 3, 4, 5) মোট 40টি GPIO Header Pin রয়েছে (পুরোনো model-এ 26টি ছিল)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Programmable GPIO:</strong> 26টি pin, যা Digital Input/Output, PWM, I²C, SPI ও UART support করে।</li>
+          <li><strong>Power ও GND:</strong> 2টি 5V pin, 2টি 3.3V pin এবং 8টি Ground (GND) pin।</li>
+          <li><strong>EEPROM:</strong> 2টি pin (ID_SD, ID_SC) HAT detection-এর জন্য ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-13', type: 'VS', num: '১৩',
+        question: 'GPIO-এর সংজ্ঞা লেখ।',
+        answer: oneLiner('GPIO (General Purpose Input/Output) হলো Microcontroller বা Raspberry Pi-এর এমন programmable Pin, যাকে Software দিয়ে Input বা Output হিসেবে সেট করা যায়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Input হিসেবে:</strong> Button চাপা বা Digital Sensor থেকে Signal পড়ে।</li>
+          <li><strong>Output হিসেবে:</strong> LED জ্বালানো, Buzzer বা Relay চালানোর জন্য HIGH/LOW Signal পাঠায়।</li>
+          <li>Raspberry Pi-তে GPIO সবসময় 3.3V logic-এ চলে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-14', type: 'VS', num: '১৪',
+        question: 'I²C কী?',
+        answer: oneLiner('I²C (Inter-Integrated Circuit) হলো মাত্র দুটি তার—SDA (Data) ও SCL (Clock)—দিয়ে একাধিক Device যুক্ত করার একটি synchronous Serial Communication Protocol।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে Master-Slave architecture চলে এবং প্রতিটি Slave Device-এর আলাদা Address থাকে।</li>
+          <li>কম pin খরচ করেই LCD Display, RTC Module ও অনেক Sensor একসাথে যুক্ত করা যায়।</li>
+          <li>কম দূরত্বের PCB বা board-level যোগাযোগের জন্য এটি খুবই জনপ্রিয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-15', type: 'VS', num: '১৫',
+        question: 'IIoT-এর সংজ্ঞা লেখ।',
+        answer: oneLiner('IIoT (Industrial Internet of Things) হলো শিল্প-কারখানা, উৎপাদন, শক্তি ও লজিস্টিক্স খাতে connected Sensors ও machines ব্যবহার করে auto monitoring ও control ব্যবস্থা।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>সাধারণ IoT-র চেয়ে এতে high reliability, strict security ও low latency বেশি জরুরি।</li>
+          <li>Predictive maintenance-এর মাধ্যমে Machine নষ্ট হওয়ার আগেই সতর্কতা পাওয়া যায়।</li>
+          <li>এটি Industry 4.0 এবং Smart Factory-র মূল ভিত্তি।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-16', type: 'VS', num: '১৬',
+        question: 'Smart Manufacturing কী?',
+        answer: oneLiner('IoT, AI, Robotics, Cloud ও real-time Data analysis ব্যবহার করে কারখানার উৎপাদন প্রক্রিয়াকে auto, fast ও দক্ষ করার পদ্ধতিকে Smart Manufacturing বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>Sensors থেকে পাওয়া live Data দেখে উৎপাদন ও মান (Quality) control করা হয়।</li>
+          <li>অপচয়, বিদ্যুৎ খরচ এবং Machine downtime অনেক কমে যায়।</li>
+          <li>চাহিদা অনুযায়ী দ্রুত পণ্যের নকশা ও উৎপাদন পরিবর্তন করা সম্ভব হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-17', type: 'VS', num: '১৭',
+        question: 'চতুর্থ শিল্প বিপ্লব (4IR / Industry 4.0) কী?',
+        answer: oneLiner('Physical, Digital এবং Biological প্রযুক্তির—যেমন AI, IoT, Robotics, Big Data ও Cloud—সমন্বয়ে শিল্প ও সমাজের আমূল পরিবর্তনকে Fourth Industrial Revolution (4IR) বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি আগের Steam (1IR), Electricity (2IR) ও Computer/Automation (3IR) বিপ্লবের পরবর্তী ধাপ।</li>
+          <li>এখানে Machine-গুলো নিজেরাই connected হয়ে Data-র ভিত্তিতে সিদ্ধান্ত নিতে পারে।</li>
+          <li>Smart Factory, Autonomous Vehicle এবং Precision Farming এর বড় উদাহরণ।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-18', type: 'VS', num: '১৮',
+        question: 'শিল্পক্ষেত্রে IoT প্রযুক্তির pros কী কী?',
+        answer: oneLiner('শিল্পক্ষেত্রে IoT ব্যবহারের প্রধান pros হলো: Predictive Maintenance, উৎপাদনশীলতা বৃদ্ধি, খরচ সাশ্রয়, Quality Control এবং worker safety নিশ্চিতকরণ।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Predictive Maintenance:</strong> Vibration ও Temperature Sensor দিয়ে Machine নষ্ট হওয়ার আগেই fault ধরা যায়।</li>
+          <li><strong>Energy ও খরচ সাশ্রয়:</strong> অপ্রয়োজনীয় বিদ্যুৎ ব্যবহার বন্ধ করে অপচয় কমায়।</li>
+          <li><strong>Real-time Tracking:</strong> কাঁচামাল থেকে finished product পর্যন্ত Supply Chain track করা যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-19', type: 'VS', num: '১৯',
+        question: 'যথার্থ চাষ (Precision Farming) এর সংজ্ঞা দাও।',
+        answer: oneLiner('GPS, GIS, Sensors ও Data analytics ব্যবহার করে জমির প্রতিটি অংশের মাটি ও ফসলের চাহিদা অনুযায়ী সঠিক পরিমাণে পানি, সার ও কীটনাশক প্রয়োগের পদ্ধতিকে Precision Farming বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে পুরো জমিতে সমানভাবে উপকরণ না দিয়ে যেখানে যতটুকু দরকার সেখানেই দেওয়া হয়।</li>
+          <li>ফলে পানি, সার ও খরচ বাঁচে এবং ফসলের ফলন (Yield) বাড়ে।</li>
+          <li>পরিবেশ দূষণ কমিয়ে টেকসই কৃষি (Sustainable Agriculture) গড়ে তোলে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-20', type: 'VS', num: '২০',
+        question: 'Smart Agriculture (Smart কৃষি) বলতে কী বুঝায়?',
+        answer: oneLiner('IoT Sensor, Drone, Weather Data ও Automation প্রযুক্তি ব্যবহার করে আধুনিক ও Data-ভিত্তিক উপায়ে চাষাবাদ করাকে Smart Agriculture বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>Soil Moisture Sensor দিয়ে মাটির আর্দ্রতা মেপে automatically সেচ (Irrigation) দেওয়া হয়।</li>
+          <li>Mobile App দিয়ে দূর থেকেই ক্ষেতের অবস্থা monitoring করা যায়।</li>
+          <li>এতে শ্রম কম লাগে এবং উৎপাদন ও মুনাফা দুটোই বৃদ্ধি পায়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-21', type: 'VS', num: '২১',
+        question: 'Agricultural Automation (কৃষি অটোমেশন) কাকে বলে?',
+        answer: oneLiner('মানুষের শারীরিক শ্রম কমিয়ে Sensor, Robotics, Auto Tractor ও Smart Irrigation ব্যবহার করে কৃষিকাজ automatically সম্পন্ন করার প্রক্রিয়াকে Agricultural Automation বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>বীজ বপন, পানি দেওয়া, সার ছিটানো এবং ফসল কাটা auto machine দিয়ে করা হয়।</li>
+          <li>Greenhouse-এ তাপমাত্রা ও আর্দ্রতা নিজে থেকেই control হয়।</li>
+          <li>বড় খামারে সময় সাশ্রয় ও নির্ভুল কাজ নিশ্চিত করে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-22', type: 'VS', num: '২২',
+        question: 'GIS ও GPS-এর full form লেখ।',
+        answer: oneLiner('GIS = Geographic Information System এবং GPS = Global Positioning System।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>GIS (Geographic Information System):</strong> ভৌগোলিক Data ও Map সংরক্ষণ, analysis এবং প্রদর্শনের Software System।</li>
+          <li><strong>GPS (Global Positioning System):</strong> Satellite-ভিত্তিক Navigation System, যা পৃথিবীর যেকোনো স্থানের সঠিক Location (Latitude, Longitude) নির্ণয় করে।</li>
+          <li>Precision Farming-এ জমির Map বানাতে ও Drone/Tractor পরিচালনায় দুটোই একসাথে ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-23', type: 'VS', num: '২৩',
+        question: 'RFID কী?',
+        answer: oneLiner('RFID (Radio Frequency Identification) হলো একটি Wireless প্রযুক্তি, যা Radio Wave ব্যবহার করে Tag ও Reader-এর মাধ্যমে বস্তু বা ব্যক্তি শনাক্ত ও track করে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে Barcode-এর মতো সরাসরি line-of-sight লাগে না; দূর থেকেই দ্রুত পড়া যায়।</li>
+          <li>Tag দুই প্রকার: <strong>Passive Tag</strong> (Battery ছাড়া) এবং <strong>Active Tag</strong> (Battery-সহ)।</li>
+          <li>Access Control, Library, Toll Plaza ও Warehouse tracking-এ ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-24', type: 'VS', num: '২৪',
+        question: 'Bluetooth কী?',
+        answer: oneLiner('Bluetooth হলো স্বল্প দূরত্বের (প্রায় ১০–১০০ মিটার) মধ্যে low power-এ Data exchange করার একটি Wireless Personal Area Network (WPAN) প্রযুক্তি (IEEE 802.15.1)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি 2.4 GHz ISM Band ব্যবহার করে কাজ করে।</li>
+          <li>আধুনিক IoT Device-এ কম Battery খরচের জন্য BLE (Bluetooth Low Energy) ব্যবহৃত হয়।</li>
+          <li>Headphone, Smart Watch, Speaker এবং Health Sensor যুক্ত করতে জনপ্রিয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-25', type: 'VS', num: '২৫',
+        question: 'NFC বলতে কী বুঝায়?',
+        answer: oneLiner('NFC (Near Field Communication) হলো খুব কম দূরত্বের (সাধারণত ৪–১০ সেমি) মধ্যে দুটি Device-কে কাছাকাছি এনে নিরাপদ Data exchange করার Wireless প্রযুক্তি।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি 13.56 MHz Frequency-তে চলে এবং RFID প্রযুক্তির ওপর ভিত্তি করে তৈরি।</li>
+          <li>কোনো pairing ঝামেলা ছাড়াই মুহূর্তেই সংযোগ তৈরি হয়।</li>
+          <li>Contactless Payment (Tap-to-Pay), Metro Card ও Smart Tag-এ ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-26', type: 'VS', num: '২৬',
+        question: 'Wireless Network কী?',
+        answer: oneLiner('কোনো physical Cable ছাড়াই Radio Wave, Microwave বা Infrared Signal ব্যবহার করে একাধিক Device-কে connected করার ব্যবস্থাকে Wireless Network বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি mobility ও সহজে Network সম্প্রসারণের সুবিধা দেয়।</li>
+          <li>IoT-তে Wi-Fi, Bluetooth, Zigbee, LoRaWAN ও 4G/5G জনপ্রিয় Wireless Network।</li>
+          <li>Cable খরচ কমে, তবে encryption না থাকলে security ঝুঁকি থাকে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-27', type: 'VS', num: '২৭',
+        question: 'Scalability ও Reliability-র মূল ধারণা কী?',
+        answer: oneLiner('Scalability হলো চাহিদা বাড়লে System নষ্ট না করে সহজে বড় করার ক্ষমতা, আর Reliability হলো System দীর্ঘ সময় ত্রুটিমুক্তভাবে সঠিকভাবে কাজ করার নিশ্চয়তা।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Scalability:</strong> ১০টি Sensor থেকে ১০,০০০টি Sensor যুক্ত করলেও IoT Cloud যেন মসৃণভাবে চলে।</li>
+          <li><strong>Reliability:</strong> Network বা Hardware সমস্যার মাঝেও যেন সঠিক Data ও uninterrupted service পাওয়া যায়।</li>
+          <li>Industrial IoT (IIoT)-তে দুটো গুণই অত্যন্ত গুরুত্বপূর্ণ।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-28', type: 'VS', num: '২৮',
+        question: 'UART কী?',
+        answer: oneLiner('UART (Universal Asynchronous Receiver-Transmitter) হলো আলাদা Clock line ছাড়াই TX ও RX দুটি তারে Serial Data exchange করার একটি Hardware Communication Protocol।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>উভয় Device-কে একই Baud Rate (যেমন 9600 বা 115200 bps)-এ সেট করতে হয়।</li>
+          <li>Data packet Start bit, Data bits এবং Stop bit আকারে পাঠানো হয়।</li>
+          <li>Arduino-র সাথে GPS, GSM বা Bluetooth (HC-05) module যুক্ত করতে বহুল ব্যবহৃত।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-29', type: 'VS', num: '২৯',
+        question: 'Optical Sensor বলতে কী বুঝায়?',
+        answer: oneLiner('যে Sensor আলোক রশ্মি বা আলোর তীব্রতা পরিবর্তন detect করে electrical Signal-এ রূপান্তর করে, তাকে Optical Sensor বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি বস্তুর উপস্থিতি, রঙ, দূরত্ব বা উজ্জ্বলতা পরিমাপ করতে পারে।</li>
+          <li>Common example: LDR (Photoresistor), Photodiode, IR Sensor এবং CCD/CMOS Image Sensor।</li>
+          <li>Auto Street Light, Barcode Scanner ও Optical Mouse-এ ব্যবহৃত হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-30', type: 'VS', num: '৩০',
+        question: 'Edge Computing কী?',
+        answer: oneLiner('সব Data দূরে Cloud Server-এ না পাঠিয়ে Data তৈরির উৎসের কাছেই (Gateway বা local Device-এ) দ্রুত process করার প্রযুক্তিকে Edge Computing বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে Latency (বিলম্ব) অনেক কমে এবং real-time সিদ্ধান্ত নেওয়া যায়।</li>
+          <li>অপ্রয়োজনীয় Data বাদ দিয়ে শুধু দরকারি Data Cloud-এ পাঠানোয় Bandwidth সাশ্রয় হয়।</li>
+          <li>Autonomous Car, Smart Factory ও CCTV AI Camera-তে এটি অপরিহার্য।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-31', type: 'VS', num: '৩১',
+        question: 'CCD কি?',
+        answer: oneLiner('CCD (Charge-Coupled Device) হলো একটি অত্যন্ত সংবেদনশীল Optical Image Sensor, যা আলোক কণাকে (Photon) electric charge-এ রূপান্তর করে পরিষ্কার Digital ছবি তৈরি করে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে অসংখ্য ক্ষুদ্র Pixel থাকে যা আলো গ্রহণ করে charge হিসেবে জমা রাখে এবং সারিবদ্ধভাবে পড়ে নেয়।</li>
+          <li>Noise খুব কম এবং ছবির clarity ও color accuracy অনেক ভালো হয়।</li>
+          <li>পুরোনো CCTV Camera, Medical Imaging, Scanner ও Astronomy Telescope-এ বহুল ব্যবহৃত।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-32', type: 'VS', num: '৩২',
+        question: 'Smart Factories বলতে কি বোঝায়?',
+        answer: oneLiner('যে আধুনিক কারখানায় IoT Sensor, IIoT, AI, Robotics ও Cloud connected থেকে উৎপাদন প্রক্রিয়াকে auto monitoring ও self-optimize করে, তাকে Smart Factory বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি Industry 4.0 বা চতুর্থ শিল্প বিপ্লবের বাস্তব রূপ।</li>
+          <li>Machines নিজেরাই fault detect করে maintenance alert পাঠায়।</li>
+          <li>কম সময় ও কম অপচয়ে সর্বোচ্চ মানের পণ্য উৎপাদন নিশ্চিত করে।</li>
+        </ul>`
+      },
+
+      // ==================== সংক্ষিপ্ত প্রশ্ন (S: 24) ====================
+      {
+        id: 'S-1', type: 'S', num: '০১',
+        question: 'IoT-এর ব্যবহার লেখ।',
+        answer: oneLiner('Smart Home, Healthcare, Smart Agriculture, Industry 4.0, Smart City এবং Transport ব্যবস্থায় IoT ব্যাপকভাবে ব্যবহৃত হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Smart Home ও Wearable:</strong> Auto Light/AC control, Smart Lock এবং Fitness Tracker দিয়ে health monitoring।</li>
+          <li><strong>Healthcare ও Agriculture:</strong> Remote patient monitoring এবং auto irrigation ও crop health tracking।</li>
+          <li><strong>Industrial ও Smart City:</strong> Predictive maintenance, smart street lighting, traffic control ও waste management।</li>
+        </ul>`
+      },
+      {
+        id: 'S-2', type: 'S', num: '০২',
+        question: 'Edge Computing ও Cloud Computing-এর মধ্যে difference লেখ।',
+        answer: oneLiner('Edge Computing উৎসের কাছেই fast ও low-latency processing করে, আর Cloud Computing কেন্দ্রীয় remote Server-এ বড় Storage ও heavy analysis করে।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>Edge Computing</th><th>Cloud Computing</th></tr></thead>
+          <tbody>
+            <tr><td><strong>অবস্থান</strong></td><td>IoT Device বা local Gateway-র কাছে।</td><td>দূরবর্তী central Data Center-এ।</td></tr>
+            <tr><td><strong>Latency (বিলম্ব)</strong></td><td>অত্যন্ত কম (real-time)।</td><td>Internet গতির কারণে তুলনামূলক বেশি।</td></tr>
+            <tr><td><strong>Bandwidth</strong></td><td>কম Bandwidth লাগে।</td><td>বেশি Data পাঠাতে বেশি Bandwidth লাগে।</td></tr>
+            <tr><td><strong>Storage ও Power</strong></td><td>সীমিত Processing ও Storage।</td><td>বিশাল Storage ও উচ্চ Computing Power।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-3', type: 'S', num: '০৩',
+        question: 'IoT-এর বিভিন্ন Topology-সমূহ লেখ।',
+        answer: oneLiner('IoT Network-এ প্রধানত Point-to-Point, Star, Mesh, Ring এবং Tree Topology ব্যবহৃত হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Point-to-Point ও Star:</strong> দুটি Device-এর সরাসরি সংযোগ হলো Point-to-Point; Star-এ সব Sensor একটি central Hub/Router-এ যুক্ত থাকে (Wi-Fi)।</li>
+          <li><strong>Mesh Topology:</strong> প্রতিটি Node একে অপরের সাথে যুক্ত থেকে Data relay করে (Zigbee, Thread — খুব reliable)।</li>
+          <li><strong>Tree ও Ring:</strong> বড় ভবন বা খামারে একাধিক Star মিলে Tree গঠন করে এবং বৃত্তাকার সংযোগ হলো Ring।</li>
+        </ul>`
+      },
+      {
+        id: 'S-4', type: 'S', num: '০৪',
+        question: 'MQTT ও CoAP-এর মধ্যে difference লেখ।',
+        answer: oneLiner('MQTT হলো TCP-ভিত্তিক Publish-Subscribe Protocol (Broker লাগে), আর CoAP হলো UDP-ভিত্তিক Request-Response Protocol (HTTP-এর মতো)।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>MQTT</th><th>CoAP</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Transport Layer</strong></td><td>TCP ব্যবহার করে।</td><td>UDP ব্যবহার করে।</td></tr>
+            <tr><td><strong>Architecture</strong></td><td>Publish-Subscribe (Broker থাকে)।</td><td>Client-Server (Request/Response)।</td></tr>
+            <tr><td><strong>Header Size</strong></td><td>খুব ছোট (ন্যূনতম 2 Byte)।</td><td>ছোট (4 Byte)।</td></tr>
+            <tr><td><strong>Reliability</strong></td><td>QoS 0, 1, 2 support করে।</td><td>Confirmable (CON) message দিয়ে করে।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-5', type: 'S', num: '০৫',
+        question: 'বিভিন্ন প্রকার Innovative IoT Device-এর নাম লেখ।',
+        answer: oneLiner('বর্তমানে Smart Speaker, Smart Watch, Smart Thermostat, Drone এবং Smart Security Camera হলো জনপ্রিয় Innovative IoT Device।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Smart Home Devices:</strong> Amazon Echo (Alexa), Google Nest Thermostat, Smart Bulb ও Smart Door Lock।</li>
+          <li><strong>Health &amp; Wearables:</strong> Apple Watch, Fitbit, Smart Glucose Monitor ও Fall Detection Band।</li>
+          <li><strong>Industrial ও Agriculture:</strong> Agricultural Drone, Smart Soil Probe এবং Autonomous Delivery Robot।</li>
+        </ul>`
+      },
+      {
+        id: 'S-6', type: 'S', num: '০৬',
+        question: 'Sensor ও Actuator-এর কাজের difference লেখ।',
+        answer: oneLiner('Sensor পরিবেশ থেকে তথ্য নিয়ে electrical Signal তৈরি করে (Input), আর Actuator electrical Signal নিয়ে বাস্তব কাজ বা নড়াচড়া ঘটায় (Output)।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>Sensor</th><th>Actuator</th></tr></thead>
+          <tbody>
+            <tr><td><strong>কাজের ধরন</strong></td><td>Input Device (Sense করে)।</td><td>Output Device (Action করে)।</td></tr>
+            <tr><td><strong>রূপান্তর</strong></td><td>Physical মান → Electrical Signal।</td><td>Electrical Signal → Mechanical/Physical কাজ।</td></tr>
+            <tr><td><strong>Example</strong></td><td>DHT11, LDR, PIR, Ultrasonic।</td><td>DC Motor, Servo, Relay, Solenoid Valve।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-7', type: 'S', num: '০৭',
+        question: 'Temperature Sensor (তাপমাত্রা সেন্সর) কী?',
+        answer: oneLiner('যে Sensor পরিবেশ বা কোনো বস্তুর তাপমাত্রা পরিমাপ করে তাকে readable electrical বা Digital Signal-এ রূপান্তর করে, তাকে Temperature Sensor বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>প্রকারভেদ:</strong> Thermistor (NTC/PTC), RTD (PT100), Thermocouple এবং Digital IC Sensor।</li>
+          <li><strong>জনপ্রিয় IoT Module:</strong> LM35 (Analog), DHT11/DHT22 এবং DS18B20 (Waterproof Digital)।</li>
+          <li><strong>ব্যবহার:</strong> Smart AC, Cold Storage, Greenhouse, Server Room এবং Medical Thermometer।</li>
+        </ul>`
+      },
+      {
+        id: 'S-8', type: 'S', num: '০৮',
+        question: 'Raspberry Pi-এর GPIO Pin চিহ্নিত কর।',
+        answer: oneLiner('Raspberry Pi-এর 40-pin Header-এ Power, Ground, standard Digital GPIO এবং Serial Protocol (I²C, SPI, UART) pin সাজানো থাকে।') +
+        SVGS.rpiGpio +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Power &amp; GND:</strong> 5V (Pin 2, 4), 3.3V (Pin 1, 17) এবং GND (Pin 6, 9, 14, 20, 25, 30, 34, 39)।</li>
+          <li><strong>Communication Pins:</strong> I²C (Pin 3 SDA, Pin 5 SCL), UART (Pin 8 TXD, Pin 10 RXD) এবং SPI (Pin 19, 21, 23, 24, 26)।</li>
+          <li><strong>সতর্কতা:</strong> সব GPIO 3.3V logic-এ চলে; সরাসরি 5V দিলে board নষ্ট হয়ে যাবে।</li>
+        </ul>`
+      },
+      {
+        id: 'S-9', type: 'S', num: '০৯',
+        question: 'Arduino কত প্রকার ও কী কী?',
+        answer: oneLiner('Architecture ও আকার অনুযায়ী Arduino board প্রধানত Entry-level, Enhanced/Mega, IoT-ready এবং Wearable—এই কয়েক ধরনের হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Arduino Uno ও Nano:</strong> ATmega328P-ভিত্তিক; শেখার জন্য ও ছোট Project-এর জন্য সবচেয়ে জনপ্রিয়।</li>
+          <li><strong>Arduino Mega 2560:</strong> 54টি Digital ও 16টি Analog pin থাকায় বড় Robotics project-এ ব্যবহৃত।</li>
+          <li><strong>IoT ও Wearable Boards:</strong> Wi-Fi/BLE-যুক্ত Arduino Nano 33 IoT / MKR WiFi 1010 এবং সেলাইযোগ্য LilyPad Arduino।</li>
+        </ul>`
+      },
+      {
+        id: 'S-10', type: 'S', num: '১০',
+        question: 'Smart Factories বলতে কী বুঝায়?',
+        answer: oneLiner('Smart Factory হলো এমন একটি digitised উৎপাদন কেন্দ্র যেখানে IIoT Sensors, AI, Cloud ও Robotics একত্রে auto ও self-optimizing উৎপাদন চালায়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Real-time Monitoring:</strong> প্রতিটি Machine-এর তাপ, চাপ ও গতি live dashboard-এ দেখা যায়।</li>
+          <li><strong>Predictive Maintenance:</strong> Machine বিকল হওয়ার আগেই সতর্কবার্তা দেয়, ফলে downtime কমে।</li>
+          <li><strong>Quality ও Flexibility:</strong> Computer Vision দিয়ে ত্রুটিপূর্ণ পণ্য আলাদা করা হয় এবং দ্রুত নতুন ডিজাইন উৎপাদন করা যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'S-11', type: 'S', num: '১১',
+        question: 'Crop Management-এ IoT-এর ব্যবহার লেখ।',
+        answer: oneLiner('Crop Management-এ IoT ব্যবহার করে মাটির আর্দ্রতা, আবহাওয়া, রোগবালাই ও সার-পানির সঠিক মাত্রা real-time monitor ও control করা যায়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Smart Irrigation:</strong> Soil Moisture Sensor শুষ্ক মাটি detect করলে auto water pump চালু হয়।</li>
+          <li><strong>Crop Health &amp; Drone:</strong> Multispectral camera-যুক্ত Drone দিয়ে ফসলের রোগ ও পোকা দ্রুত শনাক্ত করা হয়।</li>
+          <li><strong>Weather ও Soil Nutrient:</strong> NPK Sensor ও Weather Station দেখে সঠিক সময়ে সার ও ফসল কাটার সিদ্ধান্ত নেওয়া যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'S-12', type: 'S', num: '১২',
+        question: 'Wireless ও Wired Connectivity-র মধ্যে difference লেখ।',
+        answer: oneLiner('Wired Connectivity Cable দিয়ে উচ্চ গতি ও স্থিতিশীল সংযোগ দেয়, আর Wireless Connectivity Cable ছাড়াই mobility ও সহজ setup সুবিধা দেয়।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>Wired Connectivity</th><th>Wireless Connectivity</th></tr></thead>
+          <tbody>
+            <tr><td><strong>মাধ্যম</strong></td><td>Cat6, Fiber Optic বা Coaxial Cable।</td><td>Radio Wave (Wi-Fi, Zigbee, BLE, 5G)।</td></tr>
+            <tr><td><strong>গতি ও স্থিতিশীলতা</strong></td><td>খুব বেশি গতি ও কম interference।</td><td>দূরত্ব ও বাধায় গতি কমে যেতে পারে।</td></tr>
+            <tr><td><strong>Mobility ও Setup</strong></td><td>এক জায়গায় fixed; Cable খরচ বেশি।</td><td>যেখানে ইচ্ছা সরানো যায়; setup সহজ।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-13', type: 'S', num: '১৩',
+        question: 'Bluetooth ও Wi-Fi-এর মধ্যে difference আলোচনা কর।',
+        answer: oneLiner('Bluetooth স্বল্প দূরত্ব ও খুব কম Power-এর জন্য উপযুক্ত, আর Wi-Fi বেশি গতি, বড় Range ও সরাসরি Internet সংযোগের জন্য ব্যবহৃত হয়।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>Bluetooth (BLE)</th><th>Wi-Fi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Standard</strong></td><td>IEEE 802.15.1</td><td>IEEE 802.11</td></tr>
+            <tr><td><strong>Range ও গতি</strong></td><td>১০–৩০ মিটার; গতি কম (১–৩ Mbps)।</td><td>৩০–১০০ মিটার; গতি অনেক বেশি।</td></tr>
+            <tr><td><strong>Power খরচ</strong></td><td>খুবই কম (Battery-চালিত IoT-তে সেরা)।</td><td>তুলনামূলক বেশি Power লাগে।</td></tr>
+            <tr><td><strong>ব্যবহার</strong></td><td>Smart Watch, Audio, Health Sensor।</td><td>Smart Camera, Laptop, Home Automation।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-14', type: 'S', num: '১৪',
+        question: '5G Network প্রযুক্তির বর্ণনা দাও।',
+        answer: oneLiner('5G হলো ৫ম প্রজন্মের Wireless Mobile Network প্রযুক্তি, যা অত্যন্ত উচ্চ গতি (Gbps), অতি কম Latency (~1 ms) এবং বিপুল Device সংযোগ support করে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>তিনটি মূল স্তম্ভ:</strong> eMBB (দ্রুত Broadband), URLLC (অতি কম বিলম্ব) এবং mMTC (প্রতি বর্গকিমিতে লক্ষ লক্ষ IoT Device)।</li>
+          <li><strong>Frequency:</strong> Low-band, Mid-band এবং উচ্চ গতির Millimeter Wave (mmWave) ব্যবহার করে।</li>
+          <li><strong>IoT প্রয়োগ:</strong> Autonomous Vehicle, Remote Surgery এবং Smart Factory-তে গুরুত্বপূর্ণ।</li>
+        </ul>`
+      },
+      {
+        id: 'S-15', type: 'S', num: '১৫',
+        question: 'Zigbee সম্পর্কে আলোচনা কর।',
+        answer: oneLiner('Zigbee হলো IEEE 802.15.4 standard-ভিত্তিক একটি low-power, low-data-rate Wireless Mesh Network Protocol, যা Smart Home ও Sensor Network-এ ব্যবহৃত হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Frequency ও গতি:</strong> 2.4 GHz band-এ কাজ করে এবং Data rate প্রায় 250 kbps (Range ১০–১০০ মিটার)।</li>
+          <li><strong>Mesh Networking:</strong> প্রতিটি Node relay হিসেবে কাজ করতে পারে, ফলে একটি node নষ্ট হলেও অন্য পথ দিয়ে Data যায়।</li>
+          <li><strong>Battery Life:</strong> অত্যন্ত কম Power খরচ হওয়ায় একটি coin cell battery-তে মাস বা বছর ধরে চলে।</li>
+        </ul>`
+      },
+      {
+        id: 'S-16', type: 'S', num: '১৬',
+        question: '5G-এর pros ও cons আলোচনা কর।',
+        answer: oneLiner('5G-এর pros হলো অতি উচ্চ গতি, 1 ms Latency ও Massive IoT support; আর cons হলো উচ্চ স্থাপনা খরচ, ছোট Range (mmWave) ও battery/security চ্যালেঞ্জ।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Pros:</strong> ১০ Gbps পর্যন্ত peak speed, real-time control (URLLC) এবং এক সাথে অনেক IoT Device যুক্ত করার ক্ষমতা।</li>
+          <li><strong>Cons (খরচ ও Range):</strong> উচ্চ frequency দেয়াল ভেদ করতে দুর্বল হওয়ায় অনেক বেশি small cell tower লাগে।</li>
+          <li><strong>Device ও Security:</strong> পুরোনো ফোন support করে না এবং বেশি device যুক্ত হওয়ায় Cyber attack-এর ঝুঁকি বাড়ে।</li>
+        </ul>`
+      },
+      {
+        id: 'S-17', type: 'S', num: '১৭',
+        question: 'Smart Agriculture ব্যবস্থাপনার pros লেখ।',
+        answer: oneLiner('Smart Agriculture ব্যবহারে পানি ও সারের অপচয় কমে, ফসলের উৎপাদন বাড়ে, শ্রম খরচ সাশ্রয় হয় এবং real-time crop monitoring সহজ হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Resource সাশ্রয়:</strong> Soil Moisture ও NPK Sensor দেখে ঠিক যতটুকু পানি ও সার দরকার ততটুকুই দেওয়া যায়।</li>
+          <li><strong>উচ্চ ফলন ও মান:</strong> রোগবালাই ও আবহাওয়ার আগাম alert পেয়ে ফসল নষ্ট হওয়া রোধ করা যায়।</li>
+          <li><strong>পরিবেশবান্ধব ও শ্রম সাশ্রয়:</strong> অতিরিক্ত রাসায়নিক কীটনাশক কমে এবং Mobile App-এ দূর থেকে খামার নিয়ন্ত্রণ করা যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'S-18', type: 'S', num: '১৮',
+        question: 'Edge Computing প্রযুক্তির components লেখ।',
+        answer: oneLiner('Edge Computing System-এর মূল components হলো: IoT Devices/Sensors, Edge Nodes/Gateways, Local Network, Edge Software/AI এবং Cloud Backend।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Edge Devices ও Sensors:</strong> যারা পরিবেশ থেকে Data সংগ্রহ করে (Camera, Thermometer, PLC)।</li>
+          <li><strong>Edge Gateway / Server:</strong> যেখানে local filtering, compression ও AI inference করা হয় (Raspberry Pi, Jetson)।</li>
+          <li><strong>Connectivity ও Cloud Sync:</strong> LAN/Wi-Fi দিয়ে local কাজ শেষে সারাংশ Data নিরাপদে Cloud-এ পাঠানো হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'S-19', type: 'S', num: '১৯',
+        question: 'Arduino-এর ব্যবহারগুলো লেখ।',
+        answer: oneLiner('Robotics, Home Automation, IoT Prototyping, Smart Agriculture এবং STEM শিক্ষায় Arduino বহুল ব্যবহৃত।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>Home Automation:</strong> Mobile App বা Voice-এ Light, Fan, Door Lock এবং Security Alarm control করা।</li>
+          <li><strong>Robotics ও Drones:</strong> Line-following robot, obstacle-avoiding car এবং servo motor control।</li>
+          <li><strong>Weather ও Agriculture:</strong> Auto Irrigation, Soil Moisture monitoring এবং Weather Station তৈরি।</li>
+        </ul>`
+      },
+      {
+        id: 'S-20', type: 'S', num: '২০',
+        question: 'বিভিন্ন ধরনের Cloud Computing Model বর্ণনা কর।',
+        answer: oneLiner('Cloud Service Model ৩ প্রকার (IaaS, PaaS, SaaS) এবং Deployment Model প্রধানত ৪ প্রকার (Public, Private, Hybrid, Community)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>IaaS (Infrastructure as a Service):</strong> Virtual Server, Storage ও Network ভাড়া দেয় (যেমন AWS EC2)।</li>
+          <li><strong>PaaS (Platform as a Service):</strong> App বানানো ও চালানোর ready environment দেয় (যেমন Google App Engine)।</li>
+          <li><strong>SaaS (Software as a Service):</strong> সরাসরি Internet-এ Software ব্যবহার করা যায় (যেমন Gmail, Google Drive)।</li>
+        </ul>`
+      },
+      {
+        id: 'S-21', type: 'S', num: '২১',
+        question: 'IoT Architecture Layer কয়টি ও কি কি?',
+        answer: oneLiner('সাধারণত IoT Architecture ৪টি main Layer-এ গঠিত: Perception, Network, Processing (Middleware) এবং Application Layer।') +
+        SVGS.iotLayers +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Perception Layer:</strong> Sensors ও Actuators দিয়ে বাস্তব জগত থেকে Data সংগ্রহ করে।</li>
+          <li><strong>Network Layer:</strong> Wi-Fi, 5G, Zigbee ও MQTT/CoAP দিয়ে Data Server-এ পাঠায়।</li>
+          <li><strong>Processing ও Application Layer:</strong> Cloud/Edge-এ Data analysis করে Smart App-এ User-কে দেখায়।</li>
+        </ol>`
+      },
+      {
+        id: 'S-22', type: 'S', num: '২২',
+        question: 'চারটি IoT Sensor-এর নাম লেখো ও এদের দুইটি ব্যবহার উল্লেখ করো।',
+        answer: oneLiner('চারটি প্রধান IoT Sensor হলো: Temperature Sensor (DHT11), PIR Motion Sensor, Ultrasonic Sensor (HC-SR04) এবং Gas Sensor (MQ-2)।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>IoT Sensor</th><th>দুইটি প্রধান ব্যবহার</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Temperature Sensor (DHT11)</strong></td><td>১. Smart AC/Thermostat control, ২. Greenhouse ও Cold Storage monitoring।</td></tr>
+            <tr><td><strong>PIR Motion Sensor</strong></td><td>১. Auto Room Lighting, ২. Intruder Security Alarm System।</td></tr>
+            <tr><td><strong>Ultrasonic Sensor (HC-SR04)</strong></td><td>১. Water Tank level মাপা, ২. Smart Parking ও Obstacle-avoiding Robot।</td></tr>
+            <tr><td><strong>Gas Sensor (MQ-2)</strong></td><td>১. Kitchen LPG Leak detection, ২. Factory Smoke ও Fire Alarm।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-23', type: 'S', num: '২৩',
+        question: 'চতুর্থ শিল্প বিপ্লবের (4IR) টেকনোলজির components লেখো।',
+        answer: oneLiner('4IR-এর মূল প্রযুক্তিগত components হলো: IoT/IIoT, Artificial Intelligence (AI), Big Data, Cloud/Edge Computing, Robotics, 3D Printing এবং Cybersecurity।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>IoT, AI ও Big Data:</strong> Connected Sensor থেকে Data নিয়ে Machine Learning-এ smart সিদ্ধান্ত নেওয়া হয়।</li>
+          <li><strong>Robotics ও 3D Printing:</strong> Auto production line ও দ্রুত custom prototype তৈরি করা হয়।</li>
+          <li><strong>AR/VR, Blockchain ও Cybersecurity:</strong> Training, secure digital transaction ও factory data security নিশ্চিত করে।</li>
+        </ul>`
+      },
+      {
+        id: 'S-24', type: 'S', num: '২৪',
+        question: 'Smart Agriculture-এর কয়েকটি cons (অসুবিধা) লেখো।',
+        answer: oneLiner('Smart Agriculture-এর প্রধান cons হলো: উচ্চ প্রাথমিক খরচ, গ্রামীণ এলাকায় Internet সমস্যা, প্রযুক্তিগত জ্ঞানের অভাব এবং maintenance ও security ঝুঁকি।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>উচ্চ Setup খরচ:</strong> Sensor, Drone, Solar ও Controller কিনতে ছোট কৃষকের জন্য বড় পুঁজি লাগে।</li>
+          <li><strong>Internet ও বিদ্যুৎ নির্ভরতা:</strong> গ্রামে দুর্বল Network ও load-shedding হলে live monitoring ব্যাহত হয়।</li>
+          <li><strong>দক্ষতা ও Maintenance:</strong> কৃষকদের প্রশিক্ষণের অভাব এবং রোদ-বৃষ্টিতে Sensor নষ্ট হওয়ার ঝুঁকি থাকে।</li>
+        </ul>`
+      },
+
+      // ==================== রচনামূলক প্রশ্ন (B: 12) ====================
+      {
+        id: 'B-1', type: 'B', num: '০১',
+        question: 'IoT-এর বিভিন্ন Architecture Layer-এর বর্ণনা দাও।',
+        answer: `<p>একটি পূর্ণাঙ্গ <strong>IoT System</strong> সুশৃঙ্খলভাবে কাজ করার জন্য সাধারণত <strong>৪টি প্রধান Layer</strong> (কখনও Business Layer-সহ ৫টি) ব্যবহার করে।</p>
+        ${SVGS.iotLayers}
+        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
+          <li><strong>Perception / Sensing Layer:</strong> এটি সবচেয়ে নিচের physical স্তর। এতে Temperature, Humidity, Motion, Camera, RFID Tag ও Actuator যুক্ত থাকে, যা পরিবেশ থেকে Data সংগ্রহ করে।</li>
+          <li><strong>Network / Transport Layer:</strong> এটি Sensor থেকে পাওয়া Data নিরাপদে Processing স্তরে পৌঁছে দেয়। এতে Wi-Fi, Bluetooth, Zigbee, LoRaWAN, 4G/5G এবং MQTT/CoAP Protocol ব্যবহৃত হয়।</li>
+          <li><strong>Processing / Middleware Layer:</strong> এখানে Edge Gateway বা Cloud Server-এ Data সংরক্ষণ, filtering ও AI/Big Data analysis করা হয়, যাতে অর্থপূর্ণ তথ্য বের করা যায়।</li>
+          <li><strong>Application Layer:</strong> এটি User-এর দৃশ্যমান স্তর। Mobile App, Web Dashboard বা Auto Alert System-এর মাধ্যমে Smart Home, Healthcare, Smart Agriculture বা Factory সেবা প্রদান করে।</li>
+        </ol>`
+      },
+      {
+        id: 'B-2', type: 'B', num: '০২',
+        question: 'বিভিন্ন ধরনের Sensor-এর বর্ণনা দাও।',
+        answer: `<p>বাস্তব জগতের physical পরিবর্তন পরিমাপ করে Digital/Analog Signal তৈরির জন্য IoT-তে বিভিন্ন ধরনের <strong>Sensor</strong> ব্যবহৃত হয়:</p>
+        <div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>Sensor-এর ধরন</th><th>কাজ ও Example</th><th>IoT প্রয়োগ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Temperature &amp; Humidity</strong></td><td>তাপমাত্রা ও আর্দ্রতা মাপে (DHT11, DHT22, LM35)।</td><td>Smart AC, Greenhouse, Cold Storage।</td></tr>
+            <tr><td><strong>Proximity &amp; Distance</strong></td><td>বস্তুর দূরত্ব বা উপস্থিতি মাপে (Ultrasonic HC-SR04, IR)।</td><td>Smart Parking, Water Level, Robotics।</td></tr>
+            <tr><td><strong>Motion Sensor</strong></td><td>মানুষ বা প্রাণীর চলাচল detect করে (PIR, Accelerometer)।</td><td>Security Alarm, Auto Light, Wearable।</td></tr>
+            <tr><td><strong>Gas &amp; Smoke</strong></td><td>LPG, CO বা ধোঁয়া শনাক্ত করে (MQ-2, MQ-135)।</td><td>Fire Alarm, Air Quality Monitor।</td></tr>
+            <tr><td><strong>Optical / Light</strong></td><td>আলোর তীব্রতা ও ছবি ধারণ করে (LDR, CCD, CMOS)।</td><td>Auto Street Light, CCTV, Camera।</td></tr>
+            <tr><td><strong>Soil Moisture</strong></td><td>মাটির পানির পরিমাণ মাপে (Capacitive/Resistive Probe)।</td><td>Smart Irrigation ও Precision Farming।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'B-3', type: 'B', num: '০৩',
+        question: 'Arduino-এর Architecture-এর বর্ণনা দাও।',
+        answer: `<p>জনপ্রিয় <strong>Arduino Uno</strong> board-এর মূল মস্তিষ্ক হলো <strong>ATmega328P</strong> 8-bit Microcontroller। এর প্রধান Hardware Architecture অংশগুলো নিচে দেওয়া হলো:</p>
+        ${SVGS.arduinoArch}
+        <ul class="list-disc pl-5 space-y-1.5 mt-1">
+          <li><strong>Microcontroller (ATmega328P):</strong> 16 MHz clock-এ চলে; এতে 32 KB Flash (Program-এর জন্য), 2 KB SRAM (অস্থায়ী Data) এবং 1 KB EEPROM থাকে।</li>
+          <li><strong>Digital I/O Pins (D0–D13):</strong> মোট 14টি Digital pin; এর মধ্যে 6টি PWM (<code>~</code> চিহ্নিত) output দেয় এবং D0/D1 UART (RX/TX) যোগাযোগ করে।</li>
+          <li><strong>Analog Input Pins (A0–A5):</strong> 6টি Analog pin, যা built-in 10-bit ADC ব্যবহার করে 0–5V signal-কে 0–1023 Digital মানে রূপান্তর করে।</li>
+          <li><strong>Power &amp; USB Section:</strong> USB বা 7–12V DC barrel jack থেকে Power নেয় এবং onboard regulator দিয়ে 5V ও 3.3V সরবরাহ করে।</li>
+          <li><strong>Communication Support:</strong> I²C (A4/A5), SPI (D10–D13) এবং UART serial protocol built-in থাকে।</li>
+        </ul>`
+      },
+      {
+        id: 'B-4', type: 'B', num: '০৪',
+        question: 'IoT ও IIoT-এর Regulatory Landscape সম্পর্কে আলোচনা কর।',
+        answer: `<p>IoT ও IIoT Device কোটি কোটি ব্যক্তিগত ও শিল্প Data সংগ্রহ করে বলে বিশ্বব্যাপী কঠোর আইন ও Security Standard তৈরি হয়েছে:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Data Privacy Laws (যেমন GDPR):</strong> ইউরোপের General Data Protection Regulation (GDPR) অনুযায়ী ব্যক্তিগত IoT Data সংগ্রহে User-এর অনুমতি, Privacy-by-Design এবং নিরাপদ সংরক্ষণ বাধ্যতামূলক।</li>
+          <li><strong>Cybersecurity Frameworks (NIST ও CRA):</strong> যুক্তরাষ্ট্রের <strong>NIST Cybersecurity for IoT (NISTIR 8259 / 8425)</strong> ও IoT Cybersecurity Improvement Act এবং ইউরোপের <strong>Cyber Resilience Act (CRA)</strong> ও <strong>NIS2</strong> অনুযায়ী default password বাদ দেওয়া, encryption ও regular security update নিশ্চিত করতে হয়।</li>
+          <li><strong>Industry &amp; Wireless Standards:</strong> Radio frequency ব্যবহারের জন্য FCC (US), ETSI (Europe) এবং বাংলাদেশে <strong>BTRC</strong>-এর spectrum নিয়ম মেনে চলতে হয়।</li>
+          <li><strong>IIoT Safety Compliance:</strong> কারখানায় worker safety ও critical infrastructure রক্ষায় IEC 62443 এবং ISO/IEC 27001 মানদণ্ড অনুসরণ করা হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'B-5', type: 'B', num: '০৫',
+        question: 'বাংলাদেশের কৃষিক্ষেত্রে IoT ব্যবহারের pros ও cons আলোচনা কর।',
+        answer: `<p>কৃষিপ্রধান বাংলাদেশের খাদ্য নিরাপত্তা ও উৎপাদন বাড়াতে <strong>IoT</strong> বড় সম্ভাবনা তৈরি করেছে, তবে মাঠপর্যায়ে কিছু সীমাবদ্ধতাও রয়েছে:</p>
+        <div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>সুবিধাসমূহ (Pros)</th><th>অসুবিধাসমূহ (Cons)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>১. পানি ও সার সাশ্রয়:</strong> Soil Moisture Sensor-ভিত্তিক auto সেচে ভূগর্ভস্থ পানির অপচয় কমে।</td><td><strong>১. উচ্চ খরচ:</strong> প্রান্তিক কৃষকের পক্ষে Sensor, Solar ও Controller কেনা ব্যয়বহুল।</td></tr>
+            <tr><td><strong>২. রোগবালাই ও আবহাওয়া সতর্কতা:</strong> আগাম weather alert পেয়ে বন্যা বা পোকার ক্ষতি কমানো যায়।</td><td><strong>২. Internet ও বিদ্যুৎ ঘাটতি:</strong> অনেক গ্রামে stable broadband ও uninterrupted বিদ্যুৎ নেই।</td></tr>
+            <tr><td><strong>৩. ফলন ও আয় বৃদ্ধি:</strong> সঠিক মাত্রায় পরিচর্যার ফলে ধান, সবজি ও মাছ চাষে (Biofloc) উৎপাদন বাড়ে।</td><td><strong>৩. প্রযুক্তিগত অদক্ষতা:</strong> কৃষকদের জন্য সহজ বাংলা App ও প্রশিক্ষণের অভাব রয়েছে।</td></tr>
+            <tr><td><strong>৪. মধ্যস্বত্বভোগী কমানো:</strong> Online platform ও Cold Chain tracking-এ ন্যায্য দাম পাওয়া সহজ হয়।</td><td><strong>৪. রক্ষণাবেক্ষণ সমস্যা:</strong> বর্ষা বা কাদায় Sensor নষ্ট হলে local repair কেন্দ্র কম পাওয়া যায়।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'B-6', type: 'B', num: '০৬',
+        question: 'কৃষিক্ষেত্রে IoT ব্যবহারের challenge এবং সুযোগ-সুবিধাগুলো বর্ণনা কর।',
+        answer: `<p>আধুনিক কৃষিতে <strong>IoT</strong> যেমন বিশাল সুযোগ এনেছে, তেমনি এর বিস্তারে কয়েকটি বাস্তব challenge মোকাবিলা করতে হয়:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>প্রধান সুযোগ-সুবিধা:</strong> (১) <em>Precision Farming</em>—মাটির সঠিক প্রয়োজন জেনে চাষ; (২) <em>Livestock ও Aquaculture Monitoring</em>—গবাদিপশুর স্বাস্থ্য ও পুকুরের pH/অক্সিজেন মাপা; (৩) <em>Supply Chain Tracking</em>—ফসল তোলার পর থেকে বাজার পর্যন্ত তাপমাত্রা ও মান রক্ষা করা।</li>
+          <li><strong>প্রধান Challenge-সমূহ:</strong> (১) উচ্চ প্রাথমিক বিনিয়োগ; (২) গ্রামীণ Connectivity ও Power সংকট; (৩) বিভিন্ন কোম্পানির Sensor-এর মধ্যে <em>Interoperability</em> অভাব; (৪) কৃষকদের Digital সাক্ষরতা ও Data Security ঝুঁকি।</li>
+          <li><strong>সমাধানের উপায়:</strong> সরকারি ভর্তুকি, low-power LoRaWAN network, solar-powered weatherproof sensor এবং সহজ বাংলা mobile dashboard।</li>
+        </ul>`
+      },
+      {
+        id: 'B-7', type: 'B', num: '০৭',
+        question: 'Industry 4.0-এর প্রযুক্তিগত বিষয়গুলো আলোচনা কর।',
+        answer: `<p><strong>Industry 4.0 (চতুর্থ শিল্প বিপ্লব)</strong>-কে এগিয়ে নেওয়া প্রধান প্রযুক্তিগত স্তম্ভগুলো নিচে বর্ণনা করা হলো:</p>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>IIoT (Industrial IoT):</strong> Factory-র প্রতিটি Machine-এ Sensor যুক্ত করে live status ও Data সংগ্রহ করে।</li>
+          <li><strong>Artificial Intelligence (AI) ও Machine Learning:</strong> সংগৃহীত Data analyze করে defect detection ও predictive maintenance সম্পন্ন করে।</li>
+          <li><strong>Big Data Analytics:</strong> বিশাল উৎপাদন ও market Data বিশ্লেষণ করে দ্রুত ব্যবসায়িক সিদ্ধান্ত নেয়।</li>
+          <li><strong>Cloud ও Edge Computing:</strong> দ্রুত সিদ্ধান্তের জন্য Edge এবং বড় Storage-এর জন্য Cloud ব্যবহার করে।</li>
+          <li><strong>Autonomous Robotics ও Digital Twin:</strong> Robots ঝুঁকিপূর্ণ কাজ করে এবং Digital Twin-এ আসল কারখানার virtual model পরীক্ষা করা হয়।</li>
+          <li><strong>3D Printing ও Cybersecurity:</strong> চাহিদা অনুযায়ী দ্রুত যন্ত্রাংশ তৈরি এবং cyber attack থেকে factory রক্ষা করে।</li>
+        </ol>`
+      },
+      {
+        id: 'B-8', type: 'B', num: '০৮',
+        question: 'Arduino-এর সাথে I/O Interfacing বর্ণনা কর।',
+        answer: `<p><strong>Arduino</strong>-তে বাইরের Sensor (Input) এবং Actuator/LED (Output) যুক্ত করার প্রক্রিয়াকে <strong>I/O Interfacing</strong> বলে। এটি প্রধানত ৩টি পদ্ধতিতে করা হয়:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>১. Digital I/O:</strong> <code>pinMode(pin, INPUT/OUTPUT)</code> দিয়ে pin সেট করে <code>digitalRead()</code> (Button, PIR) ও <code>digitalWrite()</code> (LED, Relay) ব্যবহার করা হয়।</li>
+          <li><strong>২. Analog Input ও PWM Output:</strong> <code>analogRead(A0)</code> দিয়ে 0–1023 মান পড়া হয় (LM35, LDR) এবং <code>analogWrite(pin, 0–255)</code> দিয়ে LED brightness বা Motor speed নিয়ন্ত্রণ করা হয়।</li>
+          <li><strong>৩. Serial Communication:</strong> <strong>I²C</strong> (LCD Display, A4/A5), <strong>SPI</strong> (SD Card, RFID) এবং <strong>UART</strong> (Bluetooth/GPS) ব্যবহার করে উন্নত module interface করা হয়।</li>
+        </ul>
+        <pre class="code-block">void setup() {
+  pinMode(2, INPUT);   // PIR Sensor Input
+  pinMode(13, OUTPUT); // LED / Relay Output
+}
+void loop() {
+  int val = digitalRead(2);
+  digitalWrite(13, val); // Motion detect হলে LED জ্বলবে
+}</pre>`
+      },
+      {
+        id: 'B-9', type: 'B', num: '০৯',
+        question: 'Raspberry Pi-এর Architecture বর্ণনা কর।',
+        answer: `<p><strong>Raspberry Pi</strong> হলো একটি পূর্ণাঙ্গ <strong>Single-Board Computer (SBC)</strong>, যা desktop computer-এর মতো Linux OS চালিয়ে IoT ও Edge Computing-এর কাজ করে।</p>
+        ${SVGS.rpiArch}
+        <ul class="list-disc pl-5 space-y-1.5 mt-1">
+          <li><strong>Broadcom SoC (CPU + GPU + RAM):</strong> ARM Cortex-based processor, VideoCore GPU এবং LPDDR RAM একসাথে বোর্ডে যুক্ত থাকে।</li>
+          <li><strong>Storage (microSD Card):</strong> এতে আলাদা Hard Disk থাকে না; microSD Card-এ Operating System (Raspberry Pi OS) ও user file থাকে।</li>
+          <li><strong>Connectivity &amp; Ports:</strong> Built-in Wi-Fi, Bluetooth, Ethernet, HDMI display output, USB ports এবং CSI Camera/DSI Display connector থাকে।</li>
+          <li><strong>40-Pin GPIO Header:</strong> Digital I/O, PWM, I²C, SPI এবং UART দিয়ে সরাসরি Sensor, Motor driver ও HAT board যুক্ত করা যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'B-10', type: 'B', num: '১০',
+        question: 'IoT-এর বিভিন্ন Communication Protocol-এর বর্ণনা দাও।',
+        answer: `<p>IoT Device-গুলো একে অপরের সাথে এবং Cloud Server-এর সাথে যোগাযোগের জন্য দূরত্ব ও Power চাহিদা অনুযায়ী ভিন্ন ভিন্ন <strong>Communication Protocol</strong> ব্যবহার করে:</p>
+        <div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>স্তর</th><th>Protocol</th><th>মূল বৈশিষ্ট্য ও ব্যবহার</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Application Layer</strong></td><td><strong>MQTT</strong></td><td>TCP-ভিত্তিক lightweight Publish-Subscribe; Sensor-to-Cloud messaging।</td></tr>
+            <tr><td><strong>Application Layer</strong></td><td><strong>CoAP</strong></td><td>UDP-ভিত্তিক RESTful; কম Power-যুক্ত Device-এ M2M যোগাযোগ।</td></tr>
+            <tr><td><strong>Application Layer</strong></td><td><strong>HTTP / HTTPS</strong></td><td>Standard Web API; বেশি Power ও Bandwidth-যুক্ত device-এ।</td></tr>
+            <tr><td><strong>Short Range Wireless</strong></td><td><strong>Wi-Fi &amp; BLE</strong></td><td>Wi-Fi (High speed Smart Home); BLE (Ultra low-power Wearable)।</td></tr>
+            <tr><td><strong>Mesh Wireless</strong></td><td><strong>Zigbee</strong></td><td>IEEE 802.15.4 Mesh Network; Smart Lighting ও Home Automation।</td></tr>
+            <tr><td><strong>Long Range (LPWAN)</strong></td><td><strong>LoRaWAN &amp; 5G</strong></td><td>LoRaWAN (কিলোমিটার দূরত্ব, Smart Farming); 5G (High speed, Low latency)।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'B-11', type: 'B', num: '১১',
+        question: 'IoT বলতে কি বোঝায়? IoT-র কার্যপদ্ধতি বর্ণনা করো।',
+        answer: `<p><strong>IoT (Internet of Things)</strong> হলো এমন একটি connected system যেখানে Sensors, Software ও Network-যুক্ত physical Devices মানুষের সরাসরি হস্তক্ষেপ ছাড়াই Internet-এর মাধ্যমে Data exchange ও auto সিদ্ধান্ত গ্রহণ করে।</p>
+        ${SVGS.iotFlow}
+        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
+          <li><strong>১. Data Collection (Sensors/Devices):</strong> প্রথমে physical পরিবেশ থেকে Sensors (যেমন Temperature, Humidity, Camera বা GPS) real-time Data সংগ্রহ করে।</li>
+          <li><strong>২. Connectivity (Data Transfer):</strong> সংগৃহীত Data Wi-Fi, Bluetooth, Zigbee, LoRaWAN বা 4G/5G এবং MQTT/CoAP Protocol-এর মাধ্যমে Cloud বা Edge Gateway-তে পাঠানো হয়।</li>
+          <li><strong>৩. Data Processing &amp; Analysis:</strong> Cloud বা Edge Server-এ Data check, filter ও analyze করা হয় (যেমন তাপমাত্রা ৩৫°C-এর বেশি কিনা দেখা)।</li>
+          <li><strong>৪. Action &amp; User Interface:</strong> বিশ্লেষণের ওপর ভিত্তি করে Actuator automatically কাজ করে (যেমন AC বা Water Pump চালু করা) এবং Mobile App/Dashboard-এ User-কে alert পাঠানো হয়।</li>
+        </ol>`
+      },
+      {
+        id: 'B-12', type: 'B', num: '১২',
+        question: 'Data collection পদ্ধতির ক্ষেত্রে Sensor প্রযুক্তির বর্ণনা দাও।',
+        answer: `<p>একটি IoT System-এর সাফল্য নির্ভর করে নির্ভুল <strong>Data Collection</strong>-এর ওপর। বাস্তব জগতের তথ্য সংগ্রহ করে Digital System-এ পৌঁছাতে Sensor প্রযুক্তি নিচের ধাপগুলোতে কাজ করে:</p>
+        ${SVGS.dataCollect}
+        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
+          <li><strong>Sensing (বাস্তব সংকেত গ্রহণ):</strong> Sensor (যেমন Thermistor, PIR, Ultrasonic বা Soil Probe) পরিবেশের তাপ, আলো, গতি বা আর্দ্রতা গ্রহণ করে দুর্বল Analog electrical signal তৈরি করে।</li>
+          <li><strong>Signal Conditioning:</strong> সংগৃহীত signal-এ noise বা অপ্রয়োজনীয় কম্পন থাকলে Amplifier ও Filter circuit তা পরিষ্কার ও উপযোগী করে তোলে।</li>
+          <li><strong>ADC (Analog-to-Digital Conversion):</strong> Microcontroller বা External ADC সেই Analog voltage-কে Digital সংখ্যায় (0 ও 1) রূপান্তর করে, যাতে Software তা বুঝতে পারে।</li>
+          <li><strong>Microcontroller / Gateway Aggregation:</strong> Arduino, ESP32 বা Raspberry Pi একাধিক Sensor থেকে আসা Data একত্র করে timestamp যোগ করে এবং local validation করে।</li>
+          <li><strong>Transmission &amp; Cloud Storage:</strong> Wi-Fi/5G/LoRaWAN ও MQTT ব্যবহার করে Data Database বা Cloud-এ store করা হয়, যেখান থেকে Dashboard ও AI analysis চলে।</li>
+        </ol>`
+      }
+    ];
+    };
+
+
+    const buildImQuestions = () => {
+      const SVGS = {
+        mgmtCycle: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Management Cycle (চলমান প্রক্রিয়া)</p>
+            <svg viewBox="0 0 560 95" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="imArr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#475569"/></marker></defs>
+              <rect x="8" y="24" width="90" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="53" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Planning</text>
+              <line x1="98" y1="46" x2="116" y2="46" stroke="#475569" stroke-width="1.6" marker-end="url(#imArr)"/>
+              <rect x="118" y="24" width="92" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="164" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Organizing</text>
+              <line x1="210" y1="46" x2="228" y2="46" stroke="#475569" stroke-width="1.6" marker-end="url(#imArr)"/>
+              <rect x="230" y="24" width="84" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="272" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Staffing</text>
+              <line x1="314" y1="46" x2="332" y2="46" stroke="#475569" stroke-width="1.6" marker-end="url(#imArr)"/>
+              <rect x="334" y="24" width="92" height="44" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="380" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">Directing</text>
+              <line x1="426" y1="46" x2="444" y2="46" stroke="#475569" stroke-width="1.6" marker-end="url(#imArr)"/>
+              <rect x="446" y="24" width="106" height="44" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="499" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Controlling</text>
+              <path d="M499,68 L499,83 L53,83 L53,70" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#imArr)"/>
+            </svg>
+          </div>`,
+        motivationCycle: `
+          <div class="my-3 rounded-lg border border-border bg-muted/40 p-3">
+            <p class="text-xs font-semibold text-center mb-2 text-muted-foreground">Diagram: Motivation Cycle (প্রেষণা চক্র)</p>
+            <svg viewBox="0 0 540 85" class="w-full h-auto max-w-full" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="mvArr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#475569"/></marker></defs>
+              <rect x="12" y="18" width="110" height="40" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="67" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">অভাব (Need)</text>
+              <line x1="122" y1="38" x2="146" y2="38" stroke="#475569" stroke-width="1.6" marker-end="url(#mvArr)"/>
+              <rect x="148" y="18" width="118" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="207" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">উদ্দীপনা (Drive)</text>
+              <line x1="266" y1="38" x2="290" y2="38" stroke="#475569" stroke-width="1.6" marker-end="url(#mvArr)"/>
+              <rect x="292" y="18" width="106" height="40" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="345" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">কাজ (Action)</text>
+              <line x1="398" y1="38" x2="422" y2="38" stroke="#475569" stroke-width="1.6" marker-end="url(#mvArr)"/>
+              <rect x="424" y="18" width="104" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="476" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">সন্তুষ্টি (Goal)</text>
+              <path d="M476,58 L476,74 L67,74 L67,60" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#mvArr)"/>
+            </svg>
+          </div>`
+      };
+      return [
+      // ==================== অতি সংক্ষিপ্ত প্রশ্ন (VS: 17) ====================
+      {
+        id: 'VS-1', type: 'VS', chapter: 'ch1', num: 'Chapter ১ • ০১',
+        question: 'সংগঠন (Organization) কী / কাকে বলে?',
+        answer: oneLiner('নির্দিষ্ট লক্ষ্য অর্জনের জন্য দায়িত্ব ও ক্ষমতা ভাগ করে একসাথে কাজ করা একদল মানুষের সমষ্টিকে Organization বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>অর্থ:</strong> সংগঠন = সম + গঠন (“সম” অর্থ একত্র), অর্থাৎ একত্রে গঠিত দল বা গ্রুপ।</li>
+          <li>এই দলগুলোর মধ্যে কাজ, দায়িত্ব ও ক্ষমতা নির্দিষ্টভাবে ভাগ করে দেওয়া হয়।</li>
+          <li><strong>Example:</strong> খুলনা পলিটেকনিক একটি প্রতিষ্ঠান; এটি পরিচালনার জন্য একত্রিত শিক্ষক-কর্মচারী মিলেই Organization।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-2', type: 'VS', chapter: 'ch1', num: 'Chapter ১ • ০২',
+        question: 'তদারকি বা তত্ত্বাবধান পরিসর (Span of Control) কাকে বলে?',
+        answer: oneLiner('একজন নির্বাহী বা পরিচালক তার অধীনস্থ যতজন কর্মচারীকে দক্ষতার সাথে তত্ত্বাবধান করতে পারেন, তার পরিমাপকে Span of Control বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এটি নির্দেশ করে একজন Boss সরাসরি কতজন কর্মীকে সঠিকভাবে manage করতে পারবেন।</li>
+          <li>কাজের জটিলতা ও কর্মীর দক্ষতার ওপর ভিত্তি করে এই সংখ্যা কম-বেশি হয়।</li>
+          <li>Span of Control সঠিক না হলে কাজে বিশৃঙ্খলা ও তদারকির ঘাটতি দেখা দেয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-3', type: 'VS', chapter: 'ch1', num: 'Chapter ১ • ০৩',
+        question: 'কাম্য তদারকি বা তত্ত্বাবধান পরিসর (Optimum Span of Control) কাকে বলে?',
+        answer: oneLiner('একজন নির্বাহী তার অধীনস্থ যে আদর্শ সংখ্যক কর্মচারীকে অত্যন্ত দক্ষতার সাথে তত্ত্বাবধান করতে পারেন, তাকে Optimum Span of Control বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এখানে “কাম্য” শব্দের অর্থ হলো আদর্শ বা সর্বোচ্চ উপযোগী পরিমাপ।</li>
+          <li>অতিরিক্ত কর্মী থাকলে control দুর্বল হয়, আর খুব কম থাকলে সময় ও খরচ নষ্ট হয়।</li>
+          <li>তাই দক্ষতা সর্বোচ্চ রাখতে একটি নির্দিষ্ট আদর্শ সংখ্যা বজায় রাখা জরুরি।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-4', type: 'VS', chapter: 'ch1', num: 'Chapter ১ • ০৪',
+        question: 'সংগঠনকে পিরামিডের সাথে তুলনা করা হয় কেন?',
+        answer: oneLiner('Organization Structure-এ ওপরের স্তরে কম লোক থাকে এবং নিচের দিকে ধীরে ধীরে কর্মচারীর সংখ্যা বাড়ে বলে একে Pyramid-এর সাথে তুলনা করা হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>শীর্ষে থাকেন প্রধান নির্বাহী (যেমন Principal বা CEO — সংখ্যায় মাত্র ১ জন)।</li>
+          <li>মাঝের স্তরে বিভাগীয় প্রধান বা Manager এবং নিচের স্তরে অনেক সাধারণ কর্মী থাকেন।</li>
+          <li>এই ধাপভিত্তিক আকারটি দেখতে ঠিক একটি Pyramid-এর মতো হয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-5', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০১',
+        question: 'ব্যবস্থাপনার মৌলিক উপকরণ বা 6M কী?',
+        answer: oneLiner('Management-এর ৬টি মৌলিক উপকরণ (6M) হলো: Men, Machine, Materials, Money, Market এবং Method।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এর প্রবক্তা হলেন <strong>Terry &amp; Franklin</strong>।</li>
+          <li>তাদের মতে, এই ৬টি উপকরণের কার্যকর ব্যবহারের মাধ্যমে প্রাতিষ্ঠানিক লক্ষ্য অর্জনের কর্মপ্রচেষ্টাই হলো Management।</li>
+          <li>উৎপাদন, খরচ control এবং ব্যবসায়িক সাফল্যের জন্য এই 6M অপরিহার্য।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-6', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০২',
+        question: 'প্রেষণা চক্র (Motivation Cycle) কী?',
+        answer: oneLiner('প্রাতিষ্ঠানিক লক্ষ্য অর্জনে ধারাবাহিক কার্যক্রমের মাধ্যমে কর্মীদের কাজে অনুপ্রাণিত করার চক্রকে Motivation Cycle বলে।') +
+        SVGS.motivationCycle +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>কর্মীর অভাববোধ থেকে এই প্রক্রিয়া শুরু হয় এবং সন্তুষ্টি অর্জনের মাধ্যমে শেষ হয়।</li>
+          <li>একটি অভাব পূরণ হলে নতুন অভাব সৃষ্টি হয়, তাই এটি চক্রাকারে চলতে থাকে।</li>
+          <li>ক্রম: অভাব → কাজের উদ্দীপনা → কাজ → সন্তুষ্টি → নতুন অভাব।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-7', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০৩',
+        question: 'Henry Fayol প্রদত্ত Management-এর সংজ্ঞা লেখ।',
+        answer: oneLiner('আধুনিক Management বিজ্ঞানের পথিকৃৎ Henry Fayol-এর মতে, “ব্যবস্থাপনা হচ্ছে পূর্বানুমান, পরিকল্পনা, সংগঠন, সমন্বয়সাধন ও নিয়ন্ত্রণের সমষ্টি।”') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এতে মূলত Forecasting, Planning, Organizing, Coordinating ও Controlling-এর ওপর জোর দেওয়া হয়েছে।</li>
+          <li>Henry Fayol-কে আধুনিক ব্যবস্থাপনা তত্ত্বের জনক বলা হয়।</li>
+          <li>তার এই সংজ্ঞাটি শিল্প ও অফিস—উভয় ক্ষেত্রেই সমানভাবে প্রযোজ্য।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-8', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০৪',
+        question: 'ব্যবস্থাপনা চক্র (Management Cycle) কী?',
+        answer: oneLiner('Management-এর মৌলিক কার্যাবলি একটি চলমান প্রক্রিয়ায় পর্যায়ক্রমে সাজালে যে চক্রের সৃষ্টি হয়, তাকে Management Cycle বলে।') +
+        SVGS.mgmtCycle +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>একটি কাজ শেষ হলেই আরেকটি কাজ শুরু হয় বলে Management থেমে থাকে না।</li>
+          <li>Planning থেকে শুরু হয়ে Controlling শেষে আবার নতুন Planning-এ ফিরে আসে।</li>
+          <li>এটি প্রতিষ্ঠানের ধারাবাহিক উন্নতি ও শৃঙ্খলা বজায় রাখে।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-9', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০৫',
+        question: 'POSDCORB-এর full form লেখ।',
+        answer: oneLiner('POSDCORB = Planning, Organizing, Staffing, Directing, Co-ordinating, Reporting এবং Budgeting।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>প্রবক্তা:</strong> Luther Gulick (L. Gulick) এই ৭টি মৌলিক Management কাজের সংক্ষিপ্ত রূপ দেন।</li>
+          <li>এটি একজন Manager-এর দৈনন্দিন দায়িত্বের সম্পূর্ণ কাঠামো প্রকাশ করে।</li>
+          <li>শিল্প ও প্রশাসন—উভয় ক্ষেত্রেই POSDCORB বহুল ব্যবহৃত।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-10', type: 'VS', chapter: 'ch2', num: 'Chapter ২ • ০৬',
+        question: 'ব্যবস্থাপনা সর্বজনীন (Universal)—ব্যাখ্যা করো।',
+        answer: oneLiner('জীবনের ও সমাজের সকল স্তরে এবং ছোট-বড় সব প্রতিষ্ঠানেই Management প্রয়োজন হয় বলে একে সর্বজনীন (Universal) বলা হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>পরিবার, স্কুল, হাসপাতাল, মসজিদ, খেলাধুলা বা বড় কারখানা—সবখানেই সুশৃঙ্খলভাবে কাজ করতে Management লাগে।</li>
+          <li>দেশ, সংস্কৃতি বা ব্যবসার ধরন বদলালেও Planning ও Controlling-এর মূলনীতি একই থাকে।</li>
+          <li>তাই Management কেবল শিল্পপ্রতিষ্ঠানে সীমাবদ্ধ নয়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-11', type: 'VS', chapter: 'ch4', num: 'Chapter ৪ • ০১',
+        question: 'Inventory কী?',
+        answer: oneLiner('বিক্রির উদ্দেশ্যে রাখা বা পণ্য তৈরিতে ব্যবহৃত কাঁচামাল, উপকরণ ও প্রস্তুত পণ্যের মজুদকে Inventory বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>মুদি দোকানের Example:</strong> তাক বা গুদামে থাকা চাল, ডাল, তেল ও সাবান হলো Inventory (কিন্তু ফ্রিজ বা ক্যাশ কাউন্টার নয়)।</li>
+          <li><strong>দর্জির দোকানের Example:</strong> গজ কাপড়, সুতা, বোতাম ও তৈরি করা নতুন জামা—সবই Inventory।</li>
+          <li>সঠিক Inventory control করলে অপচয় ও পণ্যের ঘাটতি—দুটোই এড়ানো যায়।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-12', type: 'VS', chapter: 'ch4', num: 'Chapter ৪ • ০২',
+        question: 'JIT-এর full form কী?',
+        answer: oneLiner('JIT-এর full form হলো Just In Time।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এর মূল কথা হলো ঠিক যে মুহূর্তে যতটুকু কাঁচামাল বা পণ্য দরকার, ঠিক তখনই তা সরবরাহ বা উৎপাদন করা।</li>
+          <li>এটি অতিরিক্ত Inventory ও গুদামজাত করার খরচ কমায়।</li>
+          <li>এটি Lean Manufacturing-এর একটি অত্যন্ত গুরুত্বপূর্ণ কৌশল।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-13', type: 'VS', chapter: 'ch4', num: 'Chapter ৪ • ০৩',
+        question: 'উৎপাদনের উপাদান (Factors of Production) কয়টি ও কী কী?',
+        answer: oneLiner('উৎপাদনের উপাদান ৪টি: ভূমি (Land), শ্রম (Labour), মূলধন (Capital) এবং সংগঠন (Organization)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>ভূমি ও শ্রম:</strong> প্রাকৃতিক সম্পদ/জায়গা (Land) এবং মানুষের শারীরিক ও মানসিক শ্রম (Labour)।</li>
+          <li><strong>মূলধন (Capital):</strong> অর্থ, যন্ত্রপাতি ও কাঁচামাল যা উৎপাদনে বিনিয়োগ করা হয়।</li>
+          <li><strong>সংগঠন (Organization):</strong> বাকি তিনটি উপাদানকে একত্রিত করে দক্ষভাবে পরিচালনা করা।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-14', type: 'VS', chapter: 'ch5', num: 'Chapter ৫ • ০১',
+        question: 'পরিকল্পনার নমনীয়তা (Flexibility of Planning) কাকে বলে?',
+        answer: oneLiner('পরিস্থিতির প্রয়োজনে পরিকল্পনায় পরিবর্তন বা সংশোধন আনার সুযোগ থাকাকে পরিকল্পনার নমনীয়তা বলে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>ব্যবসায়িক পরিবেশ ও বাজার চাহিদা যেকোনো সময় বদলে যেতে পারে।</li>
+          <li>নমনীয় পরিকল্পনা থাকলে বড় ক্ষতি ছাড়াই দ্রুত নতুন কৌশলে মানিয়ে নেওয়া যায়।</li>
+          <li>একটি উত্তম পরিকল্পনার অন্যতম প্রধান গুণ হলো Flexibility।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-15', type: 'VS', chapter: 'ch5', num: 'Chapter ৫ • ০২',
+        question: 'মেয়াদ বা সময়ের ওপর ভিত্তি করে পরিকল্পনার ধরন কী কী?',
+        answer: oneLiner('মেয়াদ বা সময়ের ওপর ভিত্তি করে পরিকল্পনা ৩ প্রকার: স্বল্পমেয়াদি (Short-term), মধ্যমেয়াদি (Medium-term) এবং দীর্ঘমেয়াদি (Long-term)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>স্বল্পমেয়াদি পরিকল্পনা:</strong> সাধারণত ১ বছর বা তার কম সময়ের জন্য (দৈনন্দিন বা বার্ষিক কাজ)।</li>
+          <li><strong>মধ্যমেয়াদি পরিকল্পনা:</strong> সাধারণত ১ থেকে ৫ বছরের জন্য তৈরি করা হয়।</li>
+          <li><strong>দীর্ঘমেয়াদি পরিকল্পনা:</strong> ৫ বছর বা তার বেশি সময়ের কৌশলগত লক্ষ্য অর্জনের জন্য।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-16', type: 'VS', chapter: 'ch5', num: 'Chapter ৫ • ০৩',
+        question: 'পরিকল্পনা সর্বদা ভবিষ্যৎমুখী—ব্যাখ্যা করো।',
+        answer: oneLiner('অতীতের অভিজ্ঞতা কাজে লাগিয়ে ভবিষ্যতে কী করা হবে, কখন ও কীভাবে করা হবে তা আগে থেকে ঠিক করা হয় বলে পরিকল্পনা সর্বদা ভবিষ্যৎমুখী।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>পরিকল্পনা কখনো অতীতের কাজ বদলাতে পারে না; এটি কেবল আগামী দিনের দিকনির্দেশনা দেয়।</li>
+          <li>ভবিষ্যতের সম্ভাব্য ঝুঁকি ও চাহিদা অনুমান (Forecasting) করে প্রস্তুতি নেওয়া হয়।</li>
+          <li>তাই ভবিষ্যতের লক্ষ্য ছাড়া কোনো পরিকল্পনা অর্থবহ হয় না।</li>
+        </ul>`
+      },
+      {
+        id: 'VS-17', type: 'VS', chapter: 'ch5', num: 'Chapter ৫ • ০৪',
+        question: 'স্থায়ী (Standing) ও সহায়ক (Auxiliary) পরিকল্পনা কী?',
+        answer: oneLiner('যে পরিকল্পনা বারবার পরিবর্তন না করে একই ধরনের কাজে বারবার ব্যবহৃত হয় তা স্থায়ী পরিকল্পনা, আর মূল পরিকল্পনা বাস্তবায়নের সহযোগী পরিকল্পনা হলো সহায়ক পরিকল্পনা।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>স্থায়ী পরিকল্পনা:</strong> প্রতিষ্ঠানের নীতিমালা, নিয়ম ও পদ্ধতি (যেমন ছুটি বা উপস্থিতির নিয়ম)।</li>
+          <li><strong>সহায়ক পরিকল্পনা:</strong> প্রধান লক্ষ্য পূরণে ছোট ছোট বিভাগীয় বা সমর্থনকারী পরিকল্পনা (যেমন কাঁচামাল ক্রয়ের পরিকল্পনা)।</li>
+          <li>দুটি পরিকল্পনাই প্রতিষ্ঠানের নিয়মানুবর্তিতা ও গতি বাড়ায়।</li>
+        </ul>`
+      },
+
+      // ==================== সংক্ষিপ্ত প্রশ্ন (S: 7) ====================
+      {
+        id: 'S-1', type: 'S', chapter: 'ch1', num: 'Chapter ১ • ০১',
+        question: 'অনানুষ্ঠানিক সংগঠন (Informal Organization) কীভাবে গঠিত বা সৃষ্টি হয় তা ব্যাখ্যা করো।',
+        answer: oneLiner('কর্তৃপক্ষের নির্দেশ বা নিয়ম ছাড়াই কর্মীদের পারস্পরিক সম্পর্ক, বন্ধুত্ব ও যোগাযোগের মাধ্যমে স্বতঃস্ফূর্তভাবে Informal Organization গড়ে ওঠে।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>১. বন্ধুত্ব:</strong> একই অফিসে কাজের সূত্রে কর্মীদের মধ্যে গড়ে ওঠা আন্তরিক সম্পর্ক।</li>
+          <li><strong>২. ব্যক্তিগত যোগাযোগ:</strong> কাজের বাইরে নিজেদের মধ্যে মতবিনিময় ও সহযোগিতা।</li>
+          <li><strong>৩. সামাজিক মেলামেশা:</strong> ধর্মীয়, ক্রীড়া বা সাংস্কৃতিক অনুষ্ঠানে একত্রিত হওয়া।</li>
+          <li><strong>৪. রাজনৈতিক মেলামেশা:</strong> অভিন্ন মতাদর্শ বা স্বার্থসংশ্লিষ্ট দলগত যোগাযোগ।</li>
+        </ul>`
+      },
+      {
+        id: 'S-2', type: 'S', chapter: 'ch1', num: 'Chapter ১ • ০২',
+        question: 'কর্তৃত্ব (Authority), কর্তব্য (Duty) ও দায়িত্ব (Responsibility) কাকে বলে? এদের মধ্যে difference লেখ।',
+        answer: oneLiner('Authority হলো আদেশ দেওয়ার ক্ষমতা, Duty হলো অবশ্য পালনীয় কাজ এবং Responsibility হলো কাজ সম্পাদনের বাধ্যবাধকতা ও জবাবদিহিতা।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>সংজ্ঞা ও মূল অর্থ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>কর্তৃত্ব (Authority)</strong></td><td>অন্যকে দিয়ে কাজ করিয়ে নেওয়ার আইনগত ও আনুষ্ঠানিক আদেশ দেওয়ার ক্ষমতা বা অধিকার।</td></tr>
+            <tr><td><strong>কর্তব্য (Duty)</strong></td><td>দায়িত্ব অর্পিত হওয়ার পর অবশ্য করণীয় বা পালনীয় কাজকে Duty বলে।</td></tr>
+            <tr><td><strong>দায়িত্ব (Responsibility)</strong></td><td>অর্পিত কাজ সঠিকভাবে সম্পাদনের বাধ্যবাধকতা এবং ঊর্ধ্বতন কর্মকর্তার নিকট জবাবদিহিতা।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-3', type: 'S', chapter: 'ch1', num: 'Chapter ১ • ০৩',
+        question: 'কর্তৃত্ব হস্তান্তর করা যায় কিন্তু দায়িত্ব হস্তান্তর করা যায় না—ব্যাখ্যা করো।',
+        answer: oneLiner('কাজ করানোর ক্ষমতা (Authority) অন্যকে দেওয়া গেলেও চূড়ান্ত জবাবদিহিতা বা মূল দায়িত্ব (Responsibility) প্রথম ব্যক্তির কাছেই থেকে যায়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>মালিক বা পরিচালক তার পরিবর্তে পরিচালনার ক্ষমতা (Authority) অন্য কোনো Manager-কে দিতে পারেন।</li>
+          <li>কিন্তু ঐ কাজ অন্যকে দিয়ে করাতে গিয়ে ভুল হলে ঊর্ধ্বতনের কাছে মূল ব্যক্তিকেই জবাবদিহি করতে হয়।</li>
+          <li>অর্থাৎ কাজ ভাগ করা গেলেও জবাবদিহিতা বা বাধ্যবাধকতা কখনো হস্তান্তর করা যায় না।</li>
+        </ul>`
+      },
+      {
+        id: 'S-4', type: 'S', chapter: 'ch2', num: 'Chapter ২ • ০১',
+        question: 'প্রশাসন (Administration), সংগঠন (Organization) ও ব্যবস্থাপনার (Management) মধ্যে সম্পর্ক ও difference আলোচনা করো।',
+        answer: oneLiner('Administration লক্ষ্য ও নীতি নির্ধারণ করে, Organization কাজের কাঠামো তৈরি করে এবং Management তা বাস্তবায়ন ও পরিচালনা করে।') +
+        `<div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>বিষয়</th><th>কাজ ও প্রকৃতি</th></tr></thead>
+          <tbody>
+            <tr><td><strong>প্রশাসন (Administration)</strong></td><td>লক্ষ্য-উদ্দেশ্য, নীতি, পরিকল্পনা ও বড় সিদ্ধান্ত গ্রহণ (চিন্তনীয় কাজ)।</td></tr>
+            <tr><td><strong>সংগঠন (Organization)</strong></td><td>প্রশাসনের পরিকল্পনা বাস্তবায়নের জন্য দায়িত্ব ও কাঠামো সাজানো।</td></tr>
+            <tr><td><strong>ব্যবস্থাপনা (Management)</strong></td><td>সংগঠন কাঠামোর মাধ্যমে কর্মীদের পরিচালনা, monitoring ও লক্ষ্য অর্জন।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'S-5', type: 'S', chapter: 'ch2', num: 'Chapter ২ • ০২',
+        question: '“প্রশাসন মস্তিষ্ক, সংগঠন হস্ত ও ব্যবস্থাপনা চক্ষু”—ব্যাখ্যা করো।',
+        answer: oneLiner('Administration ভাবনা ও সিদ্ধান্ত দেয় (মস্তিষ্ক), Organization তা গুছিয়ে কাঠামো বানায় (হাত) এবং Management সবকিছু পর্যবেক্ষণ করে (চোখ)।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li><strong>প্রশাসন (মস্তিষ্ক):</strong> শীর্ষ স্তরের মালিকপক্ষ বা পরিচালনা পর্ষদ পরিকল্পনা ও নীতি তৈরি করে।</li>
+          <li><strong>সংগঠন (হাত):</strong> প্রশাসনের পরিকল্পনা বাস্তবে রূপ দিতে কাজ ও দায়িত্ব ভাগ করে দেয়।</li>
+          <li><strong>ব্যবস্থাপনা (চোখ):</strong> সবকিছু সঠিকভাবে হচ্ছে কিনা তা তদারকি ও পরিচালনা করে প্রতিষ্ঠানকে সাফল্যের দিকে নেয়।</li>
+        </ul>`
+      },
+      {
+        id: 'S-6', type: 'S', chapter: 'ch3', num: 'Chapter ৩ • ০১',
+        question: "5P's বা Marketing Mix-এর ৫টি উপাদান আলোচনা করো।",
+        answer: oneLiner('পণ্য উৎপাদন থেকে ভোক্তার কাছে পৌঁছানো পর্যন্ত ৫টি প্রধান উপাদান হলো: Product, Price, Place, Promotion এবং People।') +
+        `<ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Product (পণ্য):</strong> বৈচিত্র্য, গুণগতমান, নকশা, Brand name, মোড়কীকরণ (Packaging) ও সেবা।</li>
+          <li><strong>Price (মূল্য):</strong> তালিকা মূল্য, বাট্টা (Discount) ও ছাড়।</li>
+          <li><strong>Place (স্থান):</strong> বিস্তৃতি, অবস্থান, মজুদ পণ্য, পরিবহন ও logistics সেবা।</li>
+          <li><strong>Promotion (প্রসার):</strong> বিজ্ঞাপন, Sales Promotion ও জনসংযোগ।</li>
+          <li><strong>People (মানুষ):</strong> বাজারজাতকরণে দক্ষ বিক্রয়কর্মী এবং ক্রেতা বা গ্রাহক।</li>
+        </ol>`
+      },
+      {
+        id: 'S-7', type: 'S', chapter: 'ch4', num: 'Chapter ৪ • ০১',
+        question: 'Just-in-Time (JIT) Manufacturing পদ্ধতি কী?',
+        answer: oneLiner('JIT (Just-in-Time) হলো এমন এক উৎপাদন পদ্ধতি যেখানে ঠিক যখন যতটুকু কাঁচামাল প্রয়োজন, ঠিক তখনই সরবরাহ ও উৎপাদন করা হয়।') +
+        `<ul class="list-disc pl-5 space-y-1">
+          <li>এর ফলে অতিরিক্ত কাঁচামাল আগেভাগে কিনে গুদামে জমিয়ে রাখতে হয় না।</li>
+          <li><strong>উদ্দেশ্য:</strong> অতিরিক্ত Inventory দূর করা, উৎপাদনের সময় কমানো ও গুদাম খরচ বাঁচানো।</li>
+          <li>এটি Lean Manufacturing-এর একটি প্রধান ভিত্তি হিসেবে পরিচিত।</li>
+        </ul>`
+      },
+
+      // ==================== রচনামূলক প্রশ্ন (B: 8) ====================
+      {
+        id: 'B-1', type: 'B', chapter: 'ch1', num: 'Chapter ১ • ০১',
+        question: 'সংগঠন কাঠামো (Organization Structure) কাকে বলে? বিভিন্ন ধরনের সংগঠন কাঠামো আলোচনা করো।',
+        answer: `<p>যে সাজানো কাঠামোর মাধ্যমে একটি প্রতিষ্ঠানে কে কী কাজ করবে, কার কী দায়িত্ব ও ক্ষমতা থাকবে এবং কার নির্দেশে কাজ করবে তা নির্ধারণ করা হয়, তাকে <strong>Organization Structure (বা Frame)</strong> বলে। (যেমন স্কুলে প্রধান শিক্ষক → শিক্ষক → দারোয়ান/ঝাড়ুদার)।</p>
+        <p class="mt-2"><strong>প্রধানত ২ প্রকার:</strong> (১) <strong>Formal (আনুষ্ঠানিক)</strong> — নিয়ম ও নীতিমালার ভিত্তিতে গঠিত; (২) <strong>Informal (অনানুষ্ঠানিক)</strong> — বন্ধুত্ব ও সামাজিক সম্পর্কের মাধ্যমে স্বতঃস্ফূর্তভাবে গঠিত।</p>
+        <p class="mt-2"><strong>Formal Organization Structure-এর ৬টি ধরন:</strong></p>
+        <div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>ধরন</th><th>মূল বৈশিষ্ট্য ও উদাহরণ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ক. সরলরৈখিক (Line)</strong></td><td>ক্ষমতা ওপর থেকে নিচে সরলরেখায় প্রবাহিত হয়; আদেশের ঐক্য বজায় থাকে।</td></tr>
+            <tr><td><strong>খ. সরলরৈখিক ও উপদেষ্টা (Line &amp; Staff)</strong></td><td>নির্বাহীদের পাশাপাশি পরামর্শ দেওয়ার জন্য বিশেষজ্ঞ উপদেষ্টা (Staff) থাকেন।</td></tr>
+            <tr><td><strong>গ. কার্যভিত্তিক (Functional)</strong></td><td>কাজের প্রকৃতি অনুযায়ী আলাদা বিভাগ করে বিশেষজ্ঞের ওপর দায়িত্ব দেওয়া হয় (যেমন পলিটেকনিকের বিভাগসমূহ)।</td></tr>
+            <tr><td><strong>ঘ. কমিটি (Committee)</strong></td><td>একজন সভাপতি ও বাকিদের সদস্য করে দলীয়ভাবে সিদ্ধান্ত নেওয়া হয়।</td></tr>
+            <tr><td><strong>ঙ. ম্যাট্রিক্স (Matrix)</strong></td><td>কর্মীদের একই সাথে প্রকল্প প্রধান ও নিজ প্রতিষ্ঠানের প্রধান—দুইজনের নির্দেশ মানতে হয়।</td></tr>
+            <tr><td><strong>চ. হাইব্রিড (Hybrid)</strong></td><td>একই সাথে সরলরৈখিক ও কার্যভিত্তিক—উভয় কাঠামোর সমন্বয় (যেমন পলিটেকনিক ইনস্টিটিউট)।</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'B-2', type: 'B', chapter: 'ch2', num: 'Chapter ২ • ০১',
+        question: 'ব্যবস্থাপনা (Management) কাকে বলে? এর মৌলিক কার্যাবলি আলোচনা করো।',
+        answer: `<p>প্রতিষ্ঠানের লক্ষ্য অর্জনের জন্য মানুষকে কৌশলে পরিচালনা করাকেই <strong>Management (ব্যবস্থাপনা)</strong> বলে।</p>
+        ${SVGS.mgmtCycle}
+        <p><strong>Management-এর ৭টি মৌলিক কার্যাবলি:</strong></p>
+        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
+          <li><strong>পরিকল্পনা (Planning):</strong> ভবিষ্যতে কী কাজ, কখন ও কীভাবে করা হবে তা আগে থেকে ঠিক করা।</li>
+          <li><strong>সংগঠন (Organizing):</strong> কাজ, দায়িত্ব ও ক্ষমতা ভাগ করে উপযুক্ত কাঠামো তৈরি করা।</li>
+          <li><strong>কর্মীসংস্থান (Staffing):</strong> সঠিক পদের জন্য যোগ্য কর্মী নিয়োগ ও প্রশিক্ষণ দেওয়া।</li>
+          <li><strong>নির্দেশনা (Directing):</strong> কর্মীদের সঠিকভাবে কাজ করার আদেশ ও দিকনির্দেশনা দেওয়া।</li>
+          <li><strong>প্রেষণা (Motivating):</strong> লক্ষ্য অর্জনে কর্মীদের উৎসাহ ও অনুপ্রেরণা জোগানো।</li>
+          <li><strong>সমন্বয় (Co-ordinating):</strong> বিভিন্ন দল বা ধাপের কাজকে সময় ও নিয়ম অনুযায়ী মিলিয়ে রাখা, যাতে বিশৃঙ্খলা না হয়। (যেমন পলিটেকনিকে সকাল ৭:৩০-এ পরিষ্কার-পরিচ্ছন্নতা এবং ৮:০০-টায় ক্লাস শুরু)।</li>
+          <li><strong>নিয়ন্ত্রণ (Controlling):</strong> পরিকল্পনার সাথে প্রকৃত কাজের ফলাফল মিলিয়ে ভুল সংশোধন করা।</li>
+        </ol>`
+      },
+      {
+        id: 'B-3', type: 'B', chapter: 'ch3', num: 'Chapter ৩ • ০১',
+        question: 'উৎপাদন ব্যবস্থাপনা (Production Management) কাকে বলে? এর functions আলোচনা করো।',
+        answer: `<p>কাঁচামালকে মানুষের ব্যবহার উপযোগী পণ্যে রূপান্তর করার কর্মকাণ্ডে পরিকল্পনা প্রণয়ন, সংগঠন, নির্দেশনা ও নিয়ন্ত্রণকে <strong>Production Management</strong> বলে।</p>
+        <p class="mt-2"><strong>Production Management-এর ১০টি প্রধান কাজ:</strong></p>
+        <ol class="list-decimal pl-5 space-y-1 mt-1">
+          <li><strong>পণ্যের নকশাকরণ:</strong> ডিজাইনার নকশা করেন এবং ব্যবস্থাপক তা অনুমোদন দেন।</li>
+          <li><strong>উৎপাদন পরিকল্পনা:</strong> চাহিদা অনুযায়ী কোন পণ্য, কতটুকু ও কীভাবে উৎপাদন হবে তা ঠিক করা।</li>
+          <li><strong>উৎপাদনের পরিমাণ পূর্বাভাস:</strong> জরিপ ও বাজার গবেষণা থেকে সম্ভাব্য চাহিদা অনুমান করা।</li>
+          <li><strong>কার্য গবেষণা (Work Study):</strong> ন্যূনতম খরচে মানসম্মত পণ্য তৈরির উপায় খোঁজা।</li>
+          <li><strong>উৎপাদন নিয়ন্ত্রণ:</strong> বেশি উৎপাদন (অপচয়) বা কম উৎপাদন (ঘাটতি) এড়াতে ভারসাম্য রাখা।</li>
+          <li><strong>মজুদ নিয়ন্ত্রণ (Inventory Control):</strong> সঠিক মাত্রায় মজুদ রাখা ও সংরক্ষণ করা।</li>
+          <li><strong>পণ্যের মান নিয়ন্ত্রণ (Quality Control):</strong> ক্রেতা ধরে রাখতে পণ্যের গুণগত মান বজায় রাখা।</li>
+          <li><strong>যন্ত্রপাতি রক্ষণাবেক্ষণ:</strong> নিয়মিত সার্ভিসিং ও মেরামত নিশ্চিত করা।</li>
+          <li><strong>উৎপাদন বাজেট প্রণয়ন:</strong> আয়-ব্যয়ের সঠিক হিসাব তৈরি করা।</li>
+          <li><strong>ক্রয়-সংক্রান্ত সিদ্ধান্ত:</strong> কোন কাঁচামাল, কোথা থেকে ও কখন কিনলে ভালো হবে তা ঠিক করা।</li>
+        </ol>`
+      },
+      {
+        id: 'B-4', type: 'B', chapter: 'ch3', num: 'Chapter ৩ • ০২',
+        question: "মান ব্যবস্থাপনার উপাদানসমূহ বা 7M's আলোচনা করো।",
+        answer: `<p>পণ্যের গুণগত মানের (Quality) ওপর প্রভাব ফেলা ৭টি প্রধান উপাদানের প্রথম অক্ষর <strong>M</strong> নিয়ে গঠিত <strong>7M's</strong> নিচে আলোচনা করা হলো:</p>
+        <ol class="list-decimal pl-5 space-y-1.5 mt-1">
+          <li><strong>Market (বাজার):</strong> ক্রেতারা কোন ধরনের বা কোন মানের পণ্য প্রত্যাশা করেন তার ওপর পণ্যের মান নির্ভর করে।</li>
+          <li><strong>Manpower (জনশক্তি):</strong> ক্রেতাদের প্রত্যাশা অনুযায়ী পণ্য বানাতে দক্ষ শ্রমিক ও কর্মী অপরিহার্য।</li>
+          <li><strong>Money (অর্থ):</strong> উন্নত যন্ত্রপাতি, উপকরণ ও গবেষণার জন্য পর্যাপ্ত অর্থ বা পুঁজি প্রয়োজন।</li>
+          <li><strong>Management (ব্যবস্থাপনা):</strong> উত্তম পরিকল্পনা, তত্ত্বাবধান ও মান নিয়ন্ত্রণের মাধ্যমে সুশৃঙ্খল ব্যবস্থাপনা নিশ্চিত হয়।</li>
+          <li><strong>Machineries (যন্ত্রপাতি):</strong> যত আধুনিক যন্ত্রপাতি ব্যবহার করা হয়, পণ্যের মান তত উন্নত হয়।</li>
+          <li><strong>Materials (Raw Materials / কাঁচামাল):</strong> কাঁচামাল ভালো মানের না হলে কখনোই উন্নত পণ্য তৈরি হয় না।</li>
+          <li><strong>Methods (পদ্ধতি):</strong> সনাতন পদ্ধতির চেয়ে আধুনিক উৎপাদন পদ্ধতিতে পণ্যের মান অনেক ভালো হয়।</li>
+        </ol>`
+      },
+      {
+        id: 'B-5', type: 'B', chapter: 'ch4', num: 'Chapter ৪ • ০১',
+        question: 'উৎপাদনশীলতা (Productivity) কাকে বলে? বিভিন্ন প্রকার উৎপাদনশীলতা নির্ণয়ের পদ্ধতি বর্ণনা করো।',
+        answer: `<p><strong>Productivity (উৎপাদনশীলতা):</strong> প্রতিষ্ঠানের উৎপাদন করার ক্ষমতা বা দক্ষতাকে (মোট Output ও Input-এর অনুপাতকে) উৎপাদনশীলতা বলে।</p>
+        <div class="overflow-x-auto"><table class="answer-table">
+          <thead><tr><th>উৎপাদনশীলতার ধরন</th><th>নির্ণয়ের সূত্র (Formula)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>১. মোট উৎপাদনশীলতা (Total)</strong></td><td>মোট উৎপাদনের মূল্য ÷ মোট উপকরণের মূল্য</td></tr>
+            <tr><td><strong>২. যন্ত্রের উৎপাদনশীলতা (Machine)</strong></td><td>মোট উৎপাদনের মূল্য ÷ যন্ত্রের ব্যয়</td></tr>
+            <tr><td><strong>৩. শ্রমের উৎপাদনশীলতা (Labour)</strong></td><td>মোট উৎপাদনের মূল্য ÷ শ্রমের ব্যয়</td></tr>
+            <tr><td><strong>৪. কাঁচামালের উৎপাদনশীলতা (Material)</strong></td><td>মোট উৎপাদনের মূল্য ÷ কাঁচামালের ব্যয়</td></tr>
+            <tr><td><strong>৫. মূলধনের উৎপাদনশীলতা (Capital)</strong></td><td>মোট উৎপাদনের মূল্য ÷ মোট মূলধনের পরিমাণ</td></tr>
+          </tbody>
+        </table></div>`
+      },
+      {
+        id: 'B-6', type: 'B', chapter: 'ch4', num: 'Chapter ৪ • ০২',
+        question: 'উৎপাদনশীলতায় (Productivity) প্রভাব বিস্তারকারী উপাদানসমূহ আলোচনা করো।',
+        answer: `<p>একটি শিল্পপ্রতিষ্ঠানের <strong>Productivity</strong> বৃদ্ধি বা হ্রাসের পেছনে প্রধান ১১টি উপাদান কাজ করে:</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>উৎপাদন পদ্ধতি:</strong> আধুনিক ও সহজ পদ্ধতি ব্যবহার করলে উৎপাদন দ্রুত হয়।</li>
+          <li><strong>কর্মীর দক্ষতা:</strong> প্রশিক্ষিত ও দক্ষ কর্মী কম সময়ে বেশি ও ভালো পণ্য তৈরি করেন।</li>
+          <li><strong>প্রযুক্তি:</strong> উন্নত automation ও যন্ত্রপাতি উৎপাদনশীলতা বহুগুণ বাড়ায়।</li>
+          <li><strong>ব্যবস্থাপনা:</strong> দক্ষ নেতৃত্ব ও সঠিক পরিকল্পনা অপচয় কমায়।</li>
+          <li><strong>অর্থের যোগান:</strong> পর্যাপ্ত মূলধন থাকলে উৎপাদন নিরবচ্ছিন্ন থাকে।</li>
+          <li><strong>মানসম্মত কাঁচামাল:</strong> ভালো কাঁচামালে নষ্ট পণ্যের (Defects) হার কমে।</li>
+          <li><strong>সরকারি বিধিবিধান:</strong> কর, নীতি ও শ্রম আইন উৎপাদনে সরাসরি প্রভাব ফেলে।</li>
+          <li><strong>কার্যপরিবেশ:</strong> নিরাপদ ও ভালো কর্মপরিবেশে কর্মীরা মন দিয়ে কাজ করেন।</li>
+          <li><strong>অবকাঠামো পরিস্থিতি:</strong> বিদ্যুৎ, গ্যাস ও ভালো যোগাযোগ ব্যবস্থা জরুরি।</li>
+          <li><strong>গবেষণা (R&amp;D):</strong> নতুন নকশা ও প্রক্রিয়া উদ্ভাবন গতি বাড়ায়।</li>
+          <li><strong>মালিক-শ্রমিক সম্পর্ক:</strong> সুসম্পর্ক থাকলে ধর্মঘট কমে ও কাজ মসৃণ হয়।</li>
+        </ol>`
+      },
+      {
+        id: 'B-7', type: 'B', chapter: 'ch4', num: 'Chapter ৪ • ০৩',
+        question: 'Lean Manufacturing কাকে বলে? এর পদ্ধতি ও ৭টি Waste বর্ণনা করো।',
+        answer: `<p><strong>Lean Manufacturing:</strong> এটি এমন একটি আধুনিক উৎপাদন পদ্ধতি যেখানে সকল ধরনের অপচয় (Waste) দূর করে কম সময় ও কম খরচে সর্বোচ্চ মানের পণ্য উৎপাদন করা হয়।</p>
+        <p class="mt-2"><strong>প্রধান Lean পদ্ধতিসমূহ:</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>ক. Just-in-Time (JIT):</strong> ঠিক যখন যতটুকু কাঁচামাল দরকার তখনই সরবরাহ করা।</li>
+          <li><strong>খ. Cellular Manufacturing:</strong> একটি পণ্য তৈরির সব মেশিন এক ইউনিট বা “Cell”-এ সাজানো (যেমন কাটিং, সেলাই, বোতাম, ইস্ত্রি একই রুমে), যাতে সময়, ভুল ও জায়গা কম লাগে।</li>
+          <li><strong>গ. Supply Chain Integration:</strong> সরবরাহকারী, প্রস্তুতকারক, পরিবেশক ও গ্রাহকের মধ্যে ঘনিষ্ঠ সমন্বয়।</li>
+          <li><strong>ঘ. Kaizen ও Kanban:</strong> ছোট ছোট পদক্ষেপে ক্রমাগত উন্নতি (Kaizen) এবং কার্ড/ভিজ্যুয়াল বোর্ডে কাজের হিসাব রাখা (Kanban)।</li>
+        </ul>
+        <p class="mt-2"><strong>Lean পদ্ধতিতে যে ৭টি Waste কমানো হয়:</strong></p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Overproduction:</strong> চাহিদার চেয়ে বেশি পণ্য বানিয়ে রাখা।</li>
+          <li><strong>Waiting:</strong> কাঁচামাল বা মেশিনের জন্য কর্মীদের বসে থাকা।</li>
+          <li><strong>Transportation:</strong> অকারণে মালামাল বারবার এদিক-ওদিক সরানো।</li>
+          <li><strong>Inventory:</strong> প্রয়োজনের চেয়ে বেশি কাঁচামাল বা পণ্য গুদামে জমানো।</li>
+          <li><strong>Motion:</strong> যন্ত্রপাতি আনতে কর্মীদের অপ্রয়োজনীয় যাতায়াত।</li>
+          <li><strong>Extra Processing:</strong> পণ্যের মান বাড়ায় না এমন বাড়তি কাজ করা।</li>
+          <li><strong>Defects:</strong> ভুলের কারণে পণ্য নষ্ট হওয়া বা Rework করার ঝামেলা।</li>
+        </ol>`
+      },
+      {
+        id: 'B-8', type: 'B', chapter: 'ch5', num: 'Chapter ৫ • ০১',
+        question: 'পরিকল্পনা (Planning) কাকে বলে? এর গুরুত্ব এবং প্রভাব বিস্তারকারী উপাদানসমূহ আলোচনা করো।',
+        answer: `<p>ভবিষ্যতে কী কাজ করতে হবে, কখন ও কীভাবে করতে হবে—তা আগে থেকে নির্ধারণ করার প্রক্রিয়াকে <strong>Planning (পরিকল্পনা)</strong> বলে।</p>
+        <p class="mt-2"><strong>পরিকল্পনার গুরুত্ব (৬টি):</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>ঝুঁকি হ্রাস, ভবিষ্যৎ দর্শন, ব্যয় হ্রাস, অপচয় রোধ, সহজে সমস্যার সমাধান এবং দক্ষতা বৃদ্ধি।</li>
+        </ul>
+        <p class="mt-2"><strong>পরিকল্পনার ওপর প্রভাব বিস্তারকারী ৯টি উপাদান:</strong></p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>প্রাতিষ্ঠানিক উদ্দেশ্য:</strong> প্রতিষ্ঠানের মূল লক্ষ্য অনুযায়ী পরিকল্পনা তৈরি হয়।</li>
+          <li><strong>নির্বাহীদের মনোমানসিকতা:</strong> ঝুঁকি নেওয়ার আগ্রহ ও দূরদর্শিতা।</li>
+          <li><strong>দেশের অর্থনৈতিক ও রাজনৈতিক অবস্থা:</strong> মুদ্রাস্ফীতি, বাজার ও সরকারি স্থিতিশীলতা।</li>
+          <li><strong>প্রাতিষ্ঠানিক অর্থনৈতিক অবস্থা:</strong> প্রতিষ্ঠানের নিজস্ব পুঁজি ও আর্থিক সক্ষমতা।</li>
+          <li><strong>প্রতিযোগীদের অবস্থা:</strong> বাজারের অন্যান্য প্রতিষ্ঠানের কৌশল ও শক্তি।</li>
+          <li><strong>অধস্তনদের মান ও অবস্থা:</strong> কর্মীদের দক্ষতা ও কাজের অভিজ্ঞতা।</li>
+          <li><strong>পূর্বে গৃহীত পরিকল্পনার কার্যকারিতা:</strong> আগের অভিজ্ঞতা থেকে শিক্ষা নেওয়া।</li>
+          <li><strong>তথ্য ও উপাত্ত (Information and Data):</strong> সঠিক ও নির্ভরযোগ্য তথ্য থাকা।</li>
+          <li><strong>ব্যবস্থাপনার দক্ষতা (Management Skills):</strong> পরিকল্পনা বাস্তবায়নকারীর যোগ্যতা।</li>
+        </ol>`
+      }
+    ];
+    };
+
     const SUBJECTS = [
       {
         id: 'pic',
@@ -5840,6 +7194,51 @@ SELECT name FROM eee_students;</pre>`
           { id: 'ch5', label: 'অধ্যায়-৫' }
         ],
         questions: buildNetworkingQuestions()
+      }      ,
+      {
+        id: 'iot',
+        name: 'Sensor and IoT System',
+        icon: 'wifi',
+        subtitle: 'Subject Code: 28563 • 68 Questions',
+        summary: 'অতি সংক্ষিপ্ত (৩২), সংক্ষিপ্ত (২৪) ও রচনামূলক (১২) • মোট ৬৮টি প্রশ্নের সহজ বাংলা ও English Technical Terms-সহ উত্তর',
+        searchPlaceholder: 'প্রশ্ন খুঁজুন (যেমন: MQTT, CoAP, Raspberry Pi, Arduino, CCD, Precision Farming)...',
+        tabs: [
+          { id: 'all', label: 'সব প্রশ্ন (৬৮)' },
+          { id: 'VS', label: 'অতি সংক্ষিপ্ত (৩২)' },
+          { id: 'S', label: 'সংক্ষিপ্ত (২৪)' },
+          { id: 'B', label: 'রচনামূলক (১২)' }
+        ],
+        tabColsClass: 'grid-cols-2 sm:grid-cols-4',
+        filters: [
+          { id: 'all', label: 'সবগুলো' },
+          { id: 'unread', label: 'পড়া বাকি' }
+        ],
+        questions: buildIotQuestions()
+      }      ,
+      {
+        id: 'im',
+        name: 'Industrial Management',
+        icon: 'briefcase',
+        subtitle: 'Subject Code: 25852 • Chapter ১–৫ • 32 Questions',
+        summary: 'অতি সংক্ষিপ্ত (১৭), সংক্ষিপ্ত (৭) ও রচনামূলক (৮) • মোট ৩২টি প্রশ্নের সাজানো ও সংশোধিত উত্তর',
+        searchPlaceholder: 'প্রশ্ন খুঁজুন (যেমন: Organization, POSDCORB, 6M, 7M, JIT, Lean, Productivity)...',
+        tabs: [
+          { id: 'all', label: 'সব প্রশ্ন (৩২)' },
+          { id: 'VS', label: 'অতি সংক্ষিপ্ত (১৭)' },
+          { id: 'S', label: 'সংক্ষিপ্ত (৭)' },
+          { id: 'B', label: 'রচনামূলক (৮)' }
+        ],
+        tabColsClass: 'grid-cols-2 sm:grid-cols-4',
+        filters: [
+          { id: 'all', label: 'সবগুলো' },
+          { id: 'unread', label: 'পড়া বাকি' },
+          { id: 'ch1', label: 'Chapter-১' },
+          { id: 'ch2', label: 'Chapter-২' },
+          { id: 'ch3', label: 'Chapter-৩' },
+          { id: 'ch4', label: 'Chapter-৪' },
+          { id: 'ch5', label: 'Chapter-৫' }
+        ],
+        questions: buildImQuestions()
       }
     ];
 
